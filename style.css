@@ -233,8 +233,44 @@ footer a:hover { color: var(--gold); text-decoration: underline; }
 
 /* Livro aberto: fotografia à esquerda, ficha à direita. */
 dialog { padding: 0; width: min(59rem, 94vw); max-height: 90vh; max-height: 90dvh; border: 1px solid var(--brass); color: var(--ink); background: var(--vellum); box-shadow: 0 2rem 5rem #0005; }
-dialog::backdrop { background: #060e1ce8; backdrop-filter: blur(4px); }
+dialog::backdrop { background: rgba(6, 14, 28, .91); backdrop-filter: blur(4px); transition: background-color .28s ease, backdrop-filter .28s ease; }
+dialog.has-invocation::backdrop { background: transparent; backdrop-filter: none; transition: none; }
+dialog.is-dissipating::backdrop { background: rgba(6, 14, 28, 0); backdrop-filter: none; transition: background-color .32s ease-in, backdrop-filter .32s ease-in; }
 body:has(dialog[open]) { overflow: hidden; }
+
+/* Palco modular de invocação e dissipação mágica. */
+.invocation-stage {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden;
+  pointer-events: none; z-index: 40;
+}
+.invocation-veil {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(16, 29, 50, .72), rgba(6, 14, 28, .93) 72%);
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  opacity: 0; transition: opacity .34s var(--ease-atelier);
+}
+.invocation-stage.is-opening .invocation-veil { opacity: 1; }
+.invocation-stage.is-closing .invocation-veil { opacity: 0; transition: none; }
+.invocation-sigil {
+  position: absolute; left: 50%; top: 50%;
+  width: min(76vmin, 30rem); height: min(76vmin, 30rem);
+  color: rgba(222, 194, 141, .82);
+  transform: translate(-50%, -50%) scale(.76); opacity: 0;
+  filter: drop-shadow(0 0 18px rgba(222, 194, 141, .35));
+}
+.invocation-sigil path, .invocation-sigil circle, .invocation-sigil rect { stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.invocation-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.product.is-invoking .specimen {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px var(--gold), 0 0 28px rgba(222, 194, 141, .52);
+  transform: translateY(-3px) scale(1.015);
+}
+.product.is-invoking .specimen::before {
+  opacity: 1;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 242, 207, .48), rgba(222, 194, 141, .16) 55%, transparent 78%);
+}
 .book-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .35rem 1rem; background: var(--vellum); border-bottom: 1px solid var(--rule); }
 .close, .gallery-controls button { min-width: 2.75rem; min-height: 2.75rem; background: transparent; border: 0; transition: color .2s ease, transform .2s var(--ease-atelier); }
 .close:hover, .entry a:hover { text-decoration: underline; }
@@ -326,7 +362,20 @@ body:has(dialog[open]) { overflow: hidden; }
   html.js-motion .chapter-head.visible .chapter-crest path { stroke-dashoffset: 0; }
 
   .product.card-enter { animation: card-enter .48s var(--ease-atelier) calc(var(--i, 0) * 55ms) both; }
-  dialog[open] { animation: dialog-enter .28s var(--ease-atelier) both; }
+  dialog[open].is-materializing { animation: dialog-materialize .56s var(--ease-atelier) both; }
+  dialog[open].is-materializing::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
+    background: radial-gradient(circle at 50% 45%, rgba(255, 244, 214, .48), rgba(222, 194, 141, .14) 52%, transparent 78%);
+    animation: veil-dissolve .56s var(--ease-atelier) both;
+  }
+  dialog[open].is-dissipating { animation: dialog-dissipate .28s var(--ease-atelier) both; }
+  dialog[open]:not(.is-materializing):not(.is-dissipating) { animation: dialog-enter .28s var(--ease-atelier) both; }
+  .invocation-stage.is-opening .invocation-sigil { animation: sigil-invoke .82s var(--ease-atelier) both; }
+  .invocation-stage.is-opening .sigil-outer { transform-box: view-box; transform-origin: 200px 200px; animation: spin-cw 18s linear infinite; }
+  .invocation-stage.is-opening .sigil-inner { transform-box: view-box; transform-origin: 200px 200px; animation: spin-ccw 14s linear infinite; }
+  .invocation-stage.is-opening .sigil-draw { stroke-dasharray: 102; stroke-dashoffset: 102; animation: sigil-trace .44s var(--ease-atelier) forwards; }
+  .invocation-stage.is-opening .sigil-core { stroke-dasharray: 102; stroke-dashoffset: 102; animation: sigil-trace .34s var(--ease-atelier) .14s forwards; }
+  .invocation-stage.is-closing .invocation-sigil { animation: sigil-echo .32s var(--ease-atelier) both; }
   #detail-img.is-changing { animation: photo-fade .26s ease-out both; }
 
   body.page-paused .cover::before,
@@ -357,11 +406,36 @@ body:has(dialog[open]) { overflow: hidden; }
 @keyframes levitate { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @keyframes card-enter { from { opacity: .2; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes dialog-enter { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes dialog-materialize {
+  0% { opacity: 0; transform: translateY(14px) scale(.9); filter: brightness(1.22); box-shadow: 0 0 4rem rgba(222, 194, 141, .55), 0 0 0 1px var(--gold); }
+  55% { opacity: 1; filter: brightness(1.06); box-shadow: 0 1.4rem 4rem rgba(222, 194, 141, .28), 0 2rem 5rem #0006; }
+  100% { opacity: 1; transform: none; filter: none; box-shadow: 0 2rem 5rem #0005; }
+}
+@keyframes veil-dissolve {
+  0% { opacity: .88; }
+  100% { opacity: 0; }
+}
+@keyframes dialog-dissipate {
+  0% { opacity: 1; transform: none; filter: none; }
+  40% { opacity: .75; filter: brightness(1.12); box-shadow: 0 0 3rem rgba(222, 194, 141, .45); }
+  100% { opacity: 0; transform: translateY(6px) scale(.93); filter: brightness(1.18); box-shadow: 0 0 4rem rgba(222, 194, 141, .15); }
+}
+@keyframes sigil-invoke {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.72); }
+  32% { opacity: .95; transform: translate(-50%, -50%) scale(1.02); }
+  72% { opacity: .68; transform: translate(-50%, -50%) scale(1.08); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.18); }
+}
+@keyframes sigil-echo {
+  0% { opacity: .55; transform: translate(-50%, -50%) scale(.98); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.12); }
+}
+@keyframes sigil-trace { to { stroke-dashoffset: 0; } }
 @keyframes photo-fade { from { opacity: .35; } to { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .atelier-dust, .cursor-trail { display: none !important; }
+  .atelier-dust, .cursor-trail, .invocation-stage { display: none !important; }
   .frontispiece, .plate-lines, .study-photo img { transform: none !important; }
 }
