@@ -1,0 +1,17 @@
+# Saída gerada e estado local do Netlify
+/dist/
+/.nimbus-build-*/
+/.netlify/
+
+# Ficheiros temporários, configuração local e cópias de segurança
+__pycache__/
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+/Nimbus3Dprint-backups/
+/INVENTARIO_V4_SHA256.csv
