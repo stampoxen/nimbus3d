@@ -1,0 +1,1 @@
+V4 — Natal Encantado. Abra index.html ou publique a pasta extraída no Netlify Drop. Configure o URL do Instagram em products.js. Fotografias reais redimensionadas e convertidas para WebP; sem retoques. Sem preços, pagamentos ou painel de administração. Confirme autorização para publicar nomes de clientes e empresas.
