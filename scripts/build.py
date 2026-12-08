@@ -1,5 +1,6 @@
 """Preparar a pasta pública da Nimbus3Dprint. Executar com Python 3."""
 
+import os
 from pathlib import Path
 from shutil import copyfile
 from tempfile import TemporaryDirectory
@@ -44,6 +45,12 @@ def build():
             allowed = {"assets", *PUBLIC_FILES}
             for entry in DIST.rglob("*"):
                 name = entry.relative_to(DIST).as_posix()
+                # Netlify pode colocar uma cópia da configuração na saída.
+                # Aceitar apenas este ficheiro regular no ambiente Netlify;
+                # a nova saída continua a ser construída pela lista pública.
+                if (name == "netlify.toml" and os.environ.get("NETLIFY") == "true"
+                        and not entry.is_symlink() and entry.is_file()):
+                    continue
                 if (name not in allowed or entry.is_symlink()
                         or entry.is_dir() != (name == "assets")):
                     raise SystemExit(f"Conteúdo inesperado em dist; pasta preservada: {name}")
