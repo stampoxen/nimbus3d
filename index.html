@@ -22,9 +22,11 @@
         <a href="#colecao">Coleção</a><a href="#atelier">Atelier</a><a href="#contacto">Contacto</a>
       </nav>
     </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
   <main>
     <section class="cover" aria-labelledby="cover-title">
+      <canvas class="atelier-dust" aria-hidden="true"></canvas>
       <div class="wrap cover-layout">
         <div class="cover-copy">
           <p class="kicker ruled">O livro do atelier</p>
@@ -35,15 +37,23 @@
         <figure class="frontispiece">
           <div class="plate">
             <svg class="plate-lines" viewBox="0 0 500 500" fill="none" aria-hidden="true">
-              <g stroke="currentColor">
-                <circle cx="250" cy="252" r="217" stroke-dasharray="1 9"/>
-                <circle cx="250" cy="252" r="207"/>
+              <g class="ring-outer" stroke="currentColor">
+                <circle cx="250" cy="252" r="224" stroke-dasharray="1 10"/>
+                <circle cx="250" cy="252" r="215" stroke-opacity=".55" stroke-dasharray="28 14 4 14"/>
+                <path d="M250 18v14m0 440v14M16 252h14m440 0h14" stroke-opacity=".8"/>
+                <path d="M84 86l10 10m312 312 10 10M416 86l-10 10M94 398l-10 10" stroke-opacity=".45"/>
+              </g>
+              <g class="ring-inner" stroke="currentColor">
+                <circle cx="250" cy="252" r="203"/>
                 <ellipse cx="250" cy="252" rx="233" ry="177" transform="rotate(-32 250 252)"/>
+                <ellipse cx="250" cy="252" rx="233" ry="177" stroke-opacity=".38" stroke-dasharray="2 8" transform="rotate(28 250 252)"/>
                 <path d="M5 252h58m374 0h58M250 10v40m0 402v39"/>
               </g>
-              <g fill="#e2c995">
-                <path d="m75 120 3 10 10 3-10 3-3 10-3-10-10-3 10-3zM428 345l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
-                <circle cx="458" cy="251" r="3"/><circle cx="108" cy="411" r="2"/>
+              <g class="plate-stars" fill="#e2c995">
+                <path class="star-a" d="m75 120 3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/>
+                <path class="star-b" d="m428 345 2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
+                <path class="star-b" d="m118 402 1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2-5.2-1.8 5.2-1.8z"/>
+                <circle class="star-a" cx="458" cy="251" r="3"/><circle class="star-b" cx="386" cy="96" r="2.2"/><circle class="star-a" cx="108" cy="411" r="2"/>
               </g>
             </svg>
             <div class="arch"><img src="assets/arvore-05.webp" width="1080" height="1350" fetchpriority="high" alt="Árvore branca com laço vermelho e uma bola suspensa personalizada com um nome"></div>
@@ -58,7 +68,15 @@
     <section id="colecao" class="chapter" aria-labelledby="chapter-title">
       <div class="wrap">
         <div class="chapter-head reveal">
-          <div><p class="kicker ruled">Capítulo I</p><h2 id="chapter-title">Natal <em>Encantado</em></h2></div>
+          <div class="chapter-title-wrap">
+            <svg class="chapter-crest" viewBox="0 0 40 48" width="32" height="38" fill="none" aria-hidden="true">
+              <path class="crest-star" pathLength="100" d="m20 2 3.2 9.8L32 15l-8.8 3.2L20 28l-3.2-9.8L8 15l8.8-3.2z"/>
+              <path class="crest-layer crest-l1" pathLength="100" d="m4 23 16 8 16-8"/>
+              <path class="crest-layer crest-l2" pathLength="100" d="m4 29 16 8 16-8"/>
+              <path class="crest-layer crest-l3" pathLength="100" d="m4 35 16 8 16-8"/>
+            </svg>
+            <div><p class="kicker ruled">Capítulo I</p><h2 id="chapter-title">Natal <em>Encantado</em></h2></div>
+          </div>
           <p>Um nome entre os ramos, uma mensagem na base. Quatro peças para descobrir ao pormenor.</p>
         </div>
         <div class="catalogue-bar">
@@ -84,7 +102,7 @@
           <p>Uma letra faz parte do desenho. Na árvore, o nome fica suspenso; numa bola, acompanha o contorno. É assim que uma mesma forma pode contar histórias diferentes.</p>
           <p>Na Nimbus3Dprint exploramos essas variações através da impressão 3D, camada a camada.</p>
         </div>
-        <figure class="study">
+        <figure class="study reveal">
           <div class="study-photo"><img loading="lazy" src="assets/capa-foto-08.webp" width="600" height="808" alt="Pormenor das inscrições em bolas de Natal de cores diferentes"></div>
           <figcaption><span class="kicker">Estudo de forma / 01</span><i>A letra como ornamento</i></figcaption>
         </figure>
