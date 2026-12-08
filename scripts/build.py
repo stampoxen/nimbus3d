@@ -8,14 +8,20 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 
-# Só estas séries fotográficas estão aprovadas para publicação.
+# Só estas séries fotográficas e os respetivos derivados estão aprovados.
+PHOTOS = (
+    *(f"arvore-{number:02}.webp" for number in range(1, 10)),
+    *(f"foto-{number:02}.webp" for number in range(1, 19)),
+)
 PUBLIC_FILES = (
     "index.html",
     "style.css",
     "products.js",
     "app.js",
-    *(f"assets/arvore-{number:02}.webp" for number in range(1, 10)),
-    *(f"assets/foto-{number:02}.webp" for number in range(1, 19)),
+    "assets/sinete.svg",
+    *(f"assets/{name}" for name in PHOTOS),
+    *(f"assets/mini-{name}" for name in PHOTOS),
+    *(f"assets/capa-foto-{number:02}.webp" for number in (3, 8, 11)),
 )
 
 

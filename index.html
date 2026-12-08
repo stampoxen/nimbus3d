@@ -1,9 +1,132 @@
-<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d1c"><title>Nimbus3Dprint — Objetos com significado</title><link rel="stylesheet" href="style.css"></head><body><canvas id="stars" aria-hidden="true"></canvas>
-<header><a class="logo" href="#">Nimbus<span>3Dprint</span></a><nav><a href="#colecao">Coleção</a><a href="#atelier">Atelier</a><a href="#contacto">Contacto ↗</a></nav><a class="pill top" href="#colecao">Explorar</a></header>
-<main><section class="hero"><div class="hero-copy"><div class="eyebrow"><i></i> ATELIER DE CRIAÇÃO · PORTUGAL</div><h1>Onde a magia<br>ganha <em>forma.</em></h1><p>Objetos extraordinários para momentos especiais. Criados camada a camada, com um toque de magia.</p><a class="pill primary" href="#colecao">Descobrir coleção <span>↘</span></a></div><div class="hero-art"><div class="orbit"></div><div class="sigil" aria-hidden="true">✧ · ✦ · ☾ · ✦ · ✧</div><img src="assets/arvore-05.webp" alt="Árvore de Natal personalizada Dora"><span class="art-label">01 / NATAL ENCANTADO</span><span class="art-note">UM TOQUE<br>DE MAGIA.</span></div></section>
-<div class="ticker"><div>A MAGIA GANHA FORMA ✳ PERSONALIZADO PARA TI ✳ CRIADO EM PORTUGAL ✳ A MAGIA GANHA FORMA ✳ PERSONALIZADO PARA TI ✳ CRIADO EM PORTUGAL ✳ </div></div>
-<section id="colecao" class="section"><div class="section-head reveal"><div><div class="eyebrow">01 / A COLEÇÃO</div><h2>Natal <em>Encantado.</em></h2></div><p>Objetos que contam a tua história.</p></div><div class="filters" aria-label="Categorias"><button class="active" data-filter="all">Todos</button><button data-filter="arvores">Árvores</button><button data-filter="bolas">Bolas</button><button data-filter="animais">Animais</button></div><div class="products" id="products"></div></section>
-<section id="atelier" class="atelier reveal"><div class="atelier-art"><img src="assets/foto-08.webp" alt="Bolas de Natal personalizadas"></div><div><div class="eyebrow">02 / O ATELIER</div><h2>Da imaginação<br>à <em>magia.</em></h2><p>Acreditamos que os pequenos detalhes fazem a diferença. Cada peça nasce de uma ideia e ganha forma através da impressão 3D.</p><a href="#contacto" class="pill">Conhecer a marca ↗</a></div></section>
-<section id="contacto" class="contact reveal"><div class="eyebrow">03 / VAMOS CONVERSAR</div><h2>Algo especial<br><em>em mente?</em></h2><p>Acompanha os nossos projetos e novidades no Instagram.</p><a id="instagram" class="pill primary" href="#contacto">Instagram ↗</a><small id="contact-note"></small></section></main>
-<footer><a class="logo" href="#">Nimbus<span>3Dprint</span></a><span>© <span id="year"></span> Nimbus3Dprint · Montra digital</span><a href="#">Voltar ao topo ↑</a></footer>
-<dialog id="detail"><button class="close" aria-label="Fechar">×</button><div class="gallery"><img id="detail-img" alt=""><div class="gallery-controls"><button id="prev" aria-label="Fotografia anterior">←</button><span id="photo-count" aria-live="polite"></span><button id="next" aria-label="Fotografia seguinte">→</button></div><div id="thumbs"></div></div><div><div class="eyebrow" id="detail-cat"></div><h2 id="detail-title"></h2><p id="detail-desc"></p><a class="pill primary" href="#contacto" id="detail-contact">Conhecer a marca ↗</a></div></dialog><script src="products.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d32">
+  <meta name="description" content="Abre o livro de coleções da Nimbus3Dprint. Descobre árvores, bolas e ornamentos de Natal personalizados através de impressão 3D em Portugal.">
+  <title>Nimbus3Dprint — O Livro do Atelier</title>
+  <link rel="icon" type="image/svg+xml" href="assets/sinete.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="products.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="topo">
+  <a class="skip" href="#colecao">Saltar para a coleção</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="logo" href="#topo" aria-label="Nimbus3Dprint — início">
+        <img src="assets/sinete.svg" width="38" height="44" alt="">Nimbus<span>3Dprint</span>
+      </a>
+      <nav aria-label="Principal">
+        <a href="#colecao">Coleção</a><a href="#atelier">Atelier</a><a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="cover" aria-labelledby="cover-title">
+      <div class="wrap cover-layout">
+        <div class="cover-copy">
+          <p class="kicker ruled">O livro do atelier</p>
+          <h1 id="cover-title">Onde a magia<br><em>ganha forma.</em></h1>
+          <p class="intro">Peças personalizadas em impressão 3D, criadas em Portugal. Do primeiro traço ao nome que torna cada peça tua.</p>
+          <a class="action" href="#colecao">Explorar a coleção <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="frontispiece">
+          <div class="plate">
+            <svg class="plate-lines" viewBox="0 0 500 500" fill="none" aria-hidden="true">
+              <g stroke="currentColor">
+                <circle cx="250" cy="252" r="217" stroke-dasharray="1 9"/>
+                <circle cx="250" cy="252" r="207"/>
+                <ellipse cx="250" cy="252" rx="233" ry="177" transform="rotate(-32 250 252)"/>
+                <path d="M5 252h58m374 0h58M250 10v40m0 402v39"/>
+              </g>
+              <g fill="#e2c995">
+                <path d="m75 120 3 10 10 3-10 3-3 10-3-10-10-3 10-3zM428 345l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
+                <circle cx="458" cy="251" r="3"/><circle cx="108" cy="411" r="2"/>
+              </g>
+            </svg>
+            <div class="arch"><img src="assets/arvore-05.webp" width="1080" height="1350" fetchpriority="high" alt="Árvore branca com laço vermelho e uma bola suspensa personalizada com um nome"></div>
+            <span class="plate-tag" aria-hidden="true">FIG. I</span>
+          </div>
+          <figcaption><span class="hairline"></span><i>Árvore Encantada</i><span class="hairline"></span></figcaption>
+        </figure>
+      </div>
+      <div class="wrap cover-foot"><span>Nimbus3Dprint · Portugal</span><span>Volume I <b aria-hidden="true">✧</b> Coleções</span></div>
+    </section>
+
+    <section id="colecao" class="chapter" aria-labelledby="chapter-title">
+      <div class="wrap">
+        <div class="chapter-head reveal">
+          <div><p class="kicker ruled">Capítulo I</p><h2 id="chapter-title">Natal <em>Encantado</em></h2></div>
+          <p>Um nome entre os ramos, uma mensagem na base. Quatro peças para descobrir ao pormenor.</p>
+        </div>
+        <div class="catalogue-bar">
+          <span class="kicker">Índice de peças</span>
+          <div class="filters" role="group" aria-label="Filtrar por categoria">
+            <button type="button" data-filter="all" aria-pressed="true">Todos</button>
+            <button type="button" data-filter="arvores" aria-pressed="false">Árvores</button>
+            <button type="button" data-filter="bolas" aria-pressed="false">Bolas</button>
+            <button type="button" data-filter="animais" aria-pressed="false">Animais</button>
+          </div>
+        </div>
+        <p id="result-count" class="sr-only" aria-live="polite"></p>
+        <div class="products" id="products"></div>
+        <noscript>Ativa o JavaScript para consultar as quatro fichas e as respetivas galerias.</noscript>
+      </div>
+    </section>
+
+    <section id="atelier" class="atelier" aria-labelledby="atelier-title">
+      <div class="wrap atelier-layout">
+        <div class="atelier-copy reveal">
+          <p class="kicker ruled">Notas do atelier</p>
+          <h2 id="atelier-title">A história está<br><em>no detalhe.</em></h2>
+          <p>Uma letra faz parte do desenho. Na árvore, o nome fica suspenso; numa bola, acompanha o contorno. É assim que uma mesma forma pode contar histórias diferentes.</p>
+          <p>Na Nimbus3Dprint exploramos essas variações através da impressão 3D, camada a camada.</p>
+        </div>
+        <figure class="study">
+          <div class="study-photo"><img loading="lazy" src="assets/capa-foto-08.webp" width="600" height="808" alt="Pormenor das inscrições em bolas de Natal de cores diferentes"></div>
+          <figcaption><span class="kicker">Estudo de forma / 01</span><i>A letra como ornamento</i></figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <footer id="contacto">
+    <div class="wrap">
+      <div class="colophon">
+        <div><p class="kicker ruled">Colofão</p><h2>Nimbus<em>3Dprint</em></h2><p>Atelier de impressão 3D personalizada · Portugal</p></div>
+        <div class="footer-index"><p class="kicker">Neste volume</p><a href="#colecao">I. Natal Encantado</a><a href="#atelier">Notas do atelier</a></div>
+        <div><p class="kicker">Contacto</p><a id="instagram" hidden>Instagram ↗</a><p id="contact-note">Instagram por disponibilizar.</p></div>
+      </div>
+      <div class="footer-base"><span>© <span id="year"></span> Nimbus3Dprint</span><a href="#topo">Voltar à capa ↑</a></div>
+    </div>
+  </footer>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="book-head"><span class="kicker">Gabinete de curiosidades</span><button class="close" type="button" autofocus aria-label="Fechar ficha">Fechar ×</button></div>
+    <div class="spread">
+      <div class="gallery">
+        <img id="detail-img" sizes="(max-width: 44rem) 90vw, (max-width: 60rem) 48vw, 480px" alt="">
+        <div class="gallery-controls">
+          <button id="prev" aria-label="Fotografia anterior">←</button><span id="photo-count" aria-live="polite"></span><button id="next" aria-label="Fotografia seguinte">→</button>
+        </div>
+        <div id="thumbs" role="group" aria-label="Escolher fotografia"></div>
+      </div>
+      <div class="entry">
+        <p class="kicker ruled" id="detail-cat"></p>
+        <h2 id="detail-title"></h2>
+        <p id="detail-desc"></p>
+        <dl><dt class="kicker">Personalização</dt><dd id="detail-label"></dd></dl>
+        <a id="original-photo" target="_blank" rel="noopener noreferrer">Abrir fotografia original <span aria-hidden="true">↗</span></a>
+        <a href="#contacto" id="detail-contact">Contacto do atelier <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </dialog>
+  <template id="product-template">
+    <button class="product" type="button" aria-haspopup="dialog">
+      <span class="specimen"><img loading="lazy" decoding="async" alt=""><span class="specimen-id" aria-hidden="true"></span></span>
+      <span class="card-caption"><span class="card-category kicker"></span><strong></strong><span class="card-label"></span><span class="open-mark" aria-hidden="true">↗</span></span>
+    </button>
+  </template>
+</body>
+</html>

@@ -1,3 +1,115 @@
-const grid=document.querySelector('#products'), dialog=document.querySelector('#detail');function render(filter){grid.replaceChildren();PRODUCTS.filter(p=>filter==='all'||p.category===filter).forEach((p,i)=>{const b=document.createElement('button');b.className='product';b.style.animationDelay=(i*80)+'ms';const pic=document.createElement('div');pic.className='product-image';pic.style.background=p.background;const img=document.createElement('img');img.src=p.image;img.alt=p.title;const arrow=document.createElement('b');arrow.textContent='↗';pic.append(img,arrow);const h=document.createElement('h3');h.textContent=p.title;const s=document.createElement('small');s.textContent=p.label;b.append(pic,h,s);b.onclick=()=>{openGallery(p);document.querySelector('#detail-title').textContent=p.title;document.querySelector('#detail-cat').textContent='Natal Encantado';document.querySelector('#detail-desc').textContent=p.description;dialog.showModal()};grid.append(b)})}render('all');document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});render(b.dataset.filter)});document.querySelector('.close').onclick=()=>dialog.close();document.querySelector('#detail-contact').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});document.querySelector('#year').textContent=new Date().getFullYear();const ig=document.querySelector('#instagram');if(CONFIG.instagram){ig.href=CONFIG.instagram;ig.target='_blank';ig.rel='noopener noreferrer'}else{ig.hidden=true;ig.style.display='none';document.querySelector('#contact-note').textContent='Ligação ao Instagram por configurar.'}if('IntersectionObserver'in window){const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pending');obs.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>{el.classList.add('pending');obs.observe(el)})}
-(()=>{const canvas=document.querySelector('#stars');if(!canvas||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const ctx=canvas.getContext('2d');let w,h,stars=[];function resize(){w=canvas.width=innerWidth;h=canvas.height=innerHeight;stars=Array.from({length:Math.min(110,Math.floor(w*h/9000))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.3,v:Math.random()*.22+.05,p:Math.random()*6.28}))}resize();addEventListener('resize',resize);function frame(t){ctx.clearRect(0,0,w,h);for(const s of stars){s.y-=s.v;if(s.y<0)s.y=h;ctx.globalAlpha=.15+.55*(.5+.5*Math.sin(t*.001+s.p));ctx.fillStyle='#f5d894';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()}requestAnimationFrame(frame)}requestAnimationFrame(frame)})();
-let currentProduct,photoIndex=0;function showPhoto(i){photoIndex=(i+currentProduct.photos.length)%currentProduct.photos.length;const img=document.querySelector('#detail-img');img.src=currentProduct.photos[photoIndex];img.alt=currentProduct.title+' — fotografia '+(photoIndex+1);document.querySelector('#photo-count').textContent=(photoIndex+1)+' / '+currentProduct.photos.length;document.querySelectorAll('#thumbs button').forEach((b,k)=>b.setAttribute('aria-current',String(k===photoIndex)));}function openGallery(p){currentProduct=p;const thumbs=document.querySelector('#thumbs');thumbs.replaceChildren();p.photos.forEach((src,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Ver fotografia '+(i+1));const img=document.createElement('img');img.src=src;img.alt='';img.loading='lazy';b.append(img);b.onclick=()=>showPhoto(i);thumbs.append(b)});showPhoto(0)}document.querySelector('#prev').onclick=()=>showPhoto(photoIndex-1);document.querySelector('#next').onclick=()=>showPhoto(photoIndex+1);dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showPhoto(photoIndex-1);if(e.key==='ArrowRight')showPhoto(photoIndex+1)});
+const grid = document.querySelector("#products");
+const template = document.querySelector("#product-template");
+const filters = [...document.querySelectorAll("[data-filter]")];
+const dialog = document.querySelector("#detail");
+const detailImage = document.querySelector("#detail-img");
+const thumbs = document.querySelector("#thumbs");
+let currentProduct;
+let photoIndex = 0;
+
+function showPhoto(index) {
+  const photos = currentProduct.photos;
+  photoIndex = (index + photos.length) % photos.length;
+  const source = photos[photoIndex];
+  detailImage.srcset = source === currentProduct.image && currentProduct.preview
+    ? `${currentProduct.preview} 600w, ${source} ${currentProduct.imageWidth}w`
+    : "";
+  detailImage.src = source;
+  document.querySelector("#original-photo").href = source;
+  detailImage.alt = `${currentProduct.title} — fotografia ${photoIndex + 1}`;
+  document.querySelector("#photo-count").textContent = `${photoIndex + 1} / ${photos.length}`;
+  for (const [i, button] of [...thumbs.children].entries()) {
+    button.setAttribute("aria-current", String(i === photoIndex));
+  }
+  const active = thumbs.children[photoIndex];
+  if (active.offsetLeft < thumbs.scrollLeft ||
+      active.offsetLeft + active.offsetWidth > thumbs.scrollLeft + thumbs.clientWidth) {
+    thumbs.scrollLeft = active.offsetLeft - (thumbs.clientWidth - active.offsetWidth) / 2;
+  }
+}
+
+function openGallery(product, number) {
+  currentProduct = product;
+  document.querySelector("#detail-cat").textContent = `Cap. ${CHAPTER.number} · ${CHAPTER.title} · Peça ${number}`;
+  document.querySelector("#detail-title").textContent = product.title;
+  document.querySelector("#detail-desc").textContent = product.description;
+  document.querySelector("#detail-label").textContent = product.label;
+  thumbs.replaceChildren();
+  product.photos.forEach((source, i) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("aria-label", `Ver fotografia ${i + 1}`);
+    const img = document.createElement("img");
+    img.src = source.replace(/[^/]+$/, "mini-$&");
+    img.alt = "";
+    img.loading = "lazy";
+    button.append(img);
+    button.addEventListener("click", () => showPhoto(i));
+    thumbs.append(button);
+  });
+  dialog.showModal();
+  dialog.scrollTop = 0;
+  showPhoto(0);
+}
+
+function render(filter) {
+  grid.replaceChildren();
+  PRODUCTS.forEach((product, index) => {
+    if (filter !== "all" && product.category !== filter) return;
+    const card = template.content.firstElementChild.cloneNode(true);
+    const number = String(index + 1).padStart(2, "0");
+    card.querySelector("img").src = product.preview || product.image;
+    card.querySelector(".specimen-id").textContent = `Fig. ${number}`;
+    card.querySelector(".card-category").textContent = filters.find(
+      button => button.dataset.filter === product.category
+    )?.textContent || product.category;
+    card.querySelector("strong").textContent = product.title;
+    card.querySelector(".card-label").textContent = product.label;
+    card.addEventListener("click", () => openGallery(product, number));
+    grid.append(card);
+  });
+  const count = grid.childElementCount;
+  document.querySelector("#result-count").textContent = `${count} ${count === 1 ? "peça" : "peças"}`;
+}
+
+filters.forEach(button => button.addEventListener("click", () => {
+  filters.forEach(other => other.setAttribute("aria-pressed", String(other === button)));
+  render(button.dataset.filter);
+}));
+render("all");
+
+document.querySelector("#prev").addEventListener("click", () => showPhoto(photoIndex - 1));
+document.querySelector("#next").addEventListener("click", () => showPhoto(photoIndex + 1));
+document.querySelector(".close").addEventListener("click", () => dialog.close());
+document.querySelector("#detail-contact").addEventListener("click", () => dialog.close());
+dialog.addEventListener("click", event => {
+  if (event.target === dialog) dialog.close();
+});
+dialog.addEventListener("keydown", event => {
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    showPhoto(photoIndex + (event.key === "ArrowLeft" ? -1 : 1));
+  }
+});
+
+document.querySelector("#year").textContent = new Date().getFullYear();
+if (CONFIG.instagram) {
+  const instagram = document.querySelector("#instagram");
+  instagram.href = CONFIG.instagram;
+  instagram.target = "_blank";
+  instagram.rel = "noopener noreferrer";
+  instagram.hidden = false;
+  document.querySelector("#contact-note").hidden = true;
+}
+
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+}
