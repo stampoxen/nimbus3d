@@ -3,11 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101d32">
-  <meta name="description" content="Abre o livro de coleções da Nimbus3Dprint. Descobre árvores, bolas e ornamentos de Natal personalizados através de impressão 3D em Portugal.">
-  <title>Nimbus3Dprint — O Livro do Atelier</title>
-  <link rel="icon" type="image/svg+xml" href="assets/sinete.svg">
+  <meta name="theme-color" content="#121738">
+  <meta name="description" content="Nimbus 3D Print — Atelier português de peças personalizadas em impressão 3D. Descobre árvores, bolas e ornamentos de Natal criados com o nome de quem mais importa.">
+  <title>Nimbus 3D Print — Atelier Encantado de Impressão 3D</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_PT">
+  <meta property="og:site_name" content="Nimbus 3D Print">
+  <meta property="og:title" content="Nimbus 3D Print — Peças Personalizadas em Impressão 3D">
+  <meta property="og:description" content="Árvores, bolas e decorações personalizadas camada a camada em Portugal. Escolhe a peça, indica o nome e cria uma recordação única.">
+  <meta property="og:image" content="assets/og-nimbus.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Nimbus 3D Print — Coleção Natal Encantado",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Árvore Encantada", "url": "#peca-arvore-encantada" },
+      { "@type": "ListItem", "position": 2, "name": "Bolas Encantadas", "url": "#peca-bolas-encantadas" },
+      { "@type": "ListItem", "position": 3, "name": "Patinhas Mágicas", "url": "#peca-patinhas-magicas" },
+      { "@type": "ListItem", "position": 4, "name": "Árvore da Família", "url": "#peca-arvore-da-familia" }
+    ]
+  }
+  </script>
   <script defer src="products.js"></script>
   <script defer src="app.js"></script>
 </head>
@@ -15,154 +37,268 @@
   <a class="skip" href="#colecao">Saltar para a coleção</a>
   <header class="masthead">
     <div class="wrap masthead-inner">
-      <a class="logo" href="#topo" aria-label="Nimbus3Dprint — início">
-        <img src="assets/sinete.svg" width="38" height="44" alt="">Nimbus<span>3Dprint</span>
+      <a class="logo" href="#topo" aria-label="Nimbus 3D Print — início">
+        <img class="brand-logo" data-brand-logo src="assets/logo-nimbus-natal.webp" width="460" height="224" alt="Nimbus 3D Print">
       </a>
       <nav aria-label="Principal">
-        <a href="#colecao">Coleção</a><a href="#atelier">Atelier</a><a href="#contacto">Contacto</a>
+        <a href="#colecao">Coleção</a>
+        <a href="#atelier">Atelier</a>
+        <a href="#contacto">Contacto</a>
       </nav>
     </div>
     <div class="scroll-progress" aria-hidden="true"></div>
   </header>
+
   <main>
     <section class="cover" aria-labelledby="cover-title">
       <canvas class="atelier-dust" aria-hidden="true"></canvas>
       <div class="wrap cover-layout">
         <div class="cover-copy">
-          <p class="kicker ruled">O livro do atelier</p>
+          <p class="kicker ruled">Atelier de impressão 3D · Portugal</p>
           <h1 id="cover-title">Onde a magia<br><em>ganha forma.</em></h1>
-          <p class="intro">Peças personalizadas em impressão 3D, criadas em Portugal. Do primeiro traço ao nome que torna cada peça tua.</p>
-          <a class="action" href="#colecao">Explorar a coleção <span aria-hidden="true">↓</span></a>
+          <p class="intro">Peças decorativas personalizadas camada a camada. Do primeiro filamento ao nome que transforma cada criação numa oferta única.</p>
+          <div class="cover-actions">
+            <a class="action" href="#colecao">Explorar coleção <span aria-hidden="true">↓</span></a>
+            <a class="action-ghost" href="#atelier">Como personalizar</a>
+          </div>
         </div>
         <figure class="frontispiece">
           <div class="plate">
-            <svg class="plate-lines" viewBox="0 0 500 500" fill="none" aria-hidden="true">
-              <g class="ring-outer" stroke="currentColor">
-                <circle cx="250" cy="252" r="224" stroke-dasharray="1 10"/>
-                <circle cx="250" cy="252" r="215" stroke-opacity=".55" stroke-dasharray="28 14 4 14"/>
-                <path d="M250 18v14m0 440v14M16 252h14m440 0h14" stroke-opacity=".8"/>
-                <path d="M84 86l10 10m312 312 10 10M416 86l-10 10M94 398l-10 10" stroke-opacity=".45"/>
-              </g>
-              <g class="ring-inner" stroke="currentColor">
-                <circle cx="250" cy="252" r="203"/>
-                <ellipse cx="250" cy="252" rx="233" ry="177" transform="rotate(-32 250 252)"/>
-                <ellipse cx="250" cy="252" rx="233" ry="177" stroke-opacity=".38" stroke-dasharray="2 8" transform="rotate(28 250 252)"/>
-                <path d="M5 252h58m374 0h58M250 10v40m0 402v39"/>
-              </g>
-              <g class="plate-stars" fill="#e2c995">
-                <path class="star-a" d="m75 120 3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/>
-                <path class="star-b" d="m428 345 2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
-                <path class="star-b" d="m118 402 1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2-5.2-1.8 5.2-1.8z"/>
-                <circle class="star-a" cx="458" cy="251" r="3"/><circle class="star-b" cx="386" cy="96" r="2.2"/><circle class="star-a" cx="108" cy="411" r="2"/>
-              </g>
+            <!-- Camadas SVG autónomas para rotação 100% em GPU sem recálculo de estilo -->
+            <svg class="plate-ring plate-ring-outer" viewBox="0 0 500 500" fill="none" aria-hidden="true">
+              <circle cx="250" cy="250" r="224" stroke="currentColor" stroke-dasharray="2 10"/>
+              <circle cx="250" cy="250" r="214" stroke="currentColor" stroke-opacity=".55" stroke-dasharray="28 14 4 14"/>
+              <path d="M250 16v16m0 436v16M16 250h16m436 0h16" stroke="currentColor" stroke-opacity=".8"/>
+              <path d="m78 118 3 10 10 3-10 3-3 10-3-10-10-3 10-3zM424 344l2.2 7 7 2.2-7 2.2-2.2 7-2.2-7-7-2.2 7-2.2z" fill="#f2d748"/>
+              <circle cx="388" cy="94" r="2.6" fill="#cdcfff"/>
             </svg>
-            <div class="arch"><img src="assets/arvore-05.webp" width="1080" height="1350" fetchpriority="high" alt="Árvore branca com laço vermelho e uma bola suspensa personalizada com um nome"></div>
-            <span class="plate-tag" aria-hidden="true">FIG. I</span>
+            <svg class="plate-ring plate-ring-inner" viewBox="0 0 500 500" fill="none" aria-hidden="true">
+              <circle cx="250" cy="250" r="201" stroke="currentColor"/>
+              <ellipse cx="250" cy="250" rx="232" ry="176" transform="rotate(-32 250 250)" stroke="currentColor"/>
+              <ellipse cx="250" cy="250" rx="232" ry="176" transform="rotate(28 250 250)" stroke="#cdcfff" stroke-opacity=".34" stroke-dasharray="3 9"/>
+              <circle cx="458" cy="250" r="3" fill="#f2d748"/>
+              <circle cx="106" cy="408" r="2.4" fill="#cdcfff"/>
+            </svg>
+            <div class="arch">
+              <img src="assets/arvore-05.webp" width="1080" height="1350" fetchpriority="high" alt="Árvore branca em impressão 3D com laço vermelho e bola suspensa personalizada com o nome Dora">
+            </div>
+            <span class="plate-tag">Destaque · Personalizável</span>
           </div>
           <figcaption><span class="hairline"></span><i>Árvore Encantada</i><span class="hairline"></span></figcaption>
         </figure>
       </div>
-      <div class="wrap cover-foot"><span>Nimbus3Dprint · Portugal</span><span>Volume I <b aria-hidden="true">✧</b> Coleções</span></div>
+      <div class="wrap cover-foot">
+        <span>Impressão 3D camada a camada</span>
+        <span>Coleção Natal Encantado <b aria-hidden="true">✧</b> Feito em Portugal</span>
+      </div>
     </section>
 
     <section id="colecao" class="chapter" aria-labelledby="chapter-title">
       <div class="wrap">
         <div class="chapter-head reveal">
           <div class="chapter-title-wrap">
-            <svg class="chapter-crest" viewBox="0 0 40 48" width="32" height="38" fill="none" aria-hidden="true">
+            <svg class="chapter-crest" viewBox="0 0 40 48" width="34" height="40" fill="none" aria-hidden="true">
               <path class="crest-star" pathLength="100" d="m20 2 3.2 9.8L32 15l-8.8 3.2L20 28l-3.2-9.8L8 15l8.8-3.2z"/>
               <path class="crest-layer crest-l1" pathLength="100" d="m4 23 16 8 16-8"/>
               <path class="crest-layer crest-l2" pathLength="100" d="m4 29 16 8 16-8"/>
               <path class="crest-layer crest-l3" pathLength="100" d="m4 35 16 8 16-8"/>
             </svg>
-            <div><p class="kicker ruled">Capítulo I</p><h2 id="chapter-title">Natal <em>Encantado</em></h2></div>
+            <div>
+              <p class="kicker ruled">Coleção em destaque</p>
+              <h2 id="chapter-title">Natal <em>Encantado</em></h2>
+            </div>
           </div>
-          <p>Um nome entre os ramos, uma mensagem na base. Quatro peças para descobrir ao pormenor.</p>
+          <p>Escolhe uma peça para ver todas as fotografias reais, ensaiar a inscrição personalizada e preparar o teu pedido.</p>
         </div>
+
         <div class="catalogue-bar">
-          <span class="kicker">Índice de peças</span>
+          <span class="kicker">Filtrar modelos</span>
           <div class="filters" role="group" aria-label="Filtrar por categoria">
-            <button type="button" data-filter="all" aria-pressed="true">Todos</button>
+            <button type="button" data-filter="all" aria-pressed="true">Todos (4)</button>
             <button type="button" data-filter="arvores" aria-pressed="false">Árvores</button>
             <button type="button" data-filter="bolas" aria-pressed="false">Bolas</button>
             <button type="button" data-filter="animais" aria-pressed="false">Animais</button>
           </div>
         </div>
-        <p id="result-count" class="sr-only" aria-live="polite"></p>
-        <div class="products" id="products"></div>
-        <noscript>Ativa o JavaScript para consultar as quatro fichas e as respetivas galerias.</noscript>
+
+        <p id="result-count" class="sr-only" aria-live="polite">4 peças disponíveis</p>
+
+        <!-- Catálogo pré-renderizado em HTML para disponibilidade imediata, SEO e resiliência sem JS -->
+        <div class="products" id="products">
+          <button class="product" type="button" data-product-id="arvore-encantada" data-category="arvores" aria-haspopup="dialog">
+            <span class="specimen">
+              <img src="assets/arvore-05.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="Árvore Encantada personalizada">
+              <span class="specimen-id">9 fotos</span>
+            </span>
+            <span class="card-caption">
+              <span class="card-category kicker">Árvores</span>
+              <strong>Árvore Encantada</strong>
+              <span class="card-label">Nome, mensagem e base personalizada</span>
+              <span class="card-cta">Ver fotos e personalizar <span class="open-mark" aria-hidden="true">→</span></span>
+            </span>
+          </button>
+
+          <button class="product" type="button" data-product-id="bolas-encantadas" data-category="bolas" aria-haspopup="dialog">
+            <span class="specimen">
+              <img src="assets/capa-foto-08.webp" srcset="assets/capa-foto-08.webp 600w, assets/foto-08.webp 1114w" sizes="(max-width: 44rem) 46vw, (max-width: 62rem) 45vw, 280px" width="600" height="808" loading="lazy" decoding="async" alt="Bolas Encantadas personalizadas em várias cores">
+              <span class="specimen-id">13 fotos</span>
+            </span>
+            <span class="card-caption">
+              <span class="card-category kicker">Bolas</span>
+              <strong>Bolas Encantadas</strong>
+              <span class="card-label">Várias cores e nomes</span>
+              <span class="card-swatches" aria-label="Exemplos de cores nas fotografias">
+                <i style="--sw:#d6b36a" title="Dourado"></i>
+                <i style="--sw:#1f6f4a" title="Verde"></i>
+                <i style="--sw:#d95b7a" title="Rosa"></i>
+                <i style="--sw:#f3efe6" title="Branco"></i>
+              </span>
+              <span class="card-cta">Ver fotos e personalizar <span class="open-mark" aria-hidden="true">→</span></span>
+            </span>
+          </button>
+
+          <button class="product" type="button" data-product-id="patinhas-magicas" data-category="animais" aria-haspopup="dialog">
+            <span class="specimen">
+              <img src="assets/capa-foto-03.webp" srcset="assets/capa-foto-03.webp 600w, assets/foto-03.webp 1114w" sizes="(max-width: 44rem) 46vw, (max-width: 62rem) 45vw, 280px" width="600" height="808" loading="lazy" decoding="async" alt="Patinhas Mágicas personalizadas com nome">
+              <span class="specimen-id">2 fotos</span>
+            </span>
+            <span class="card-caption">
+              <span class="card-category kicker">Animais</span>
+              <strong>Patinhas Mágicas</strong>
+              <span class="card-label">Nome na silhueta da patinha</span>
+              <span class="card-cta">Ver fotos e personalizar <span class="open-mark" aria-hidden="true">→</span></span>
+            </span>
+          </button>
+
+          <button class="product" type="button" data-product-id="arvore-da-familia" data-category="arvores" aria-haspopup="dialog">
+            <span class="specimen">
+              <img src="assets/capa-foto-11.webp" srcset="assets/capa-foto-11.webp 600w, assets/foto-11.webp 1114w" sizes="(max-width: 44rem) 46vw, (max-width: 62rem) 45vw, 280px" width="600" height="808" loading="lazy" decoding="async" alt="Árvore da Família personalizada com nomes de familiares e animais">
+              <span class="specimen-id">3 fotos</span>
+            </span>
+            <span class="card-caption">
+              <span class="card-category kicker">Árvores</span>
+              <strong>Árvore da Família</strong>
+              <span class="card-label">Nomes da família e dos animais</span>
+              <span class="card-cta">Ver fotos e personalizar <span class="open-mark" aria-hidden="true">→</span></span>
+            </span>
+          </button>
+        </div>
       </div>
     </section>
 
     <section id="atelier" class="atelier" aria-labelledby="atelier-title">
       <div class="wrap atelier-layout">
         <div class="atelier-copy reveal">
-          <p class="kicker ruled">Notas do atelier</p>
-          <h2 id="atelier-title">A história está<br><em>no detalhe.</em></h2>
-          <p>Uma letra faz parte do desenho. Na árvore, o nome fica suspenso; numa bola, acompanha o contorno. É assim que uma mesma forma pode contar histórias diferentes.</p>
-          <p>Na Nimbus3Dprint exploramos essas variações através da impressão 3D, camada a camada.</p>
+          <p class="kicker ruled">O processo no atelier</p>
+          <h2 id="atelier-title">A história está<br><em>em cada camada.</em></h2>
+          <p>Na Nimbus 3D Print, o nome não é colado depois: nasce integrado na própria geometria da peça durante a impressão 3D.</p>
+          <ol class="craft-steps">
+            <li><strong>01 · Escolhe o modelo</strong><span>Árvores decorativas, bolas suspensas ou patinhas dedicadas aos animais da casa.</span></li>
+            <li><strong>02 · Define a inscrição</strong><span>Indica os nomes próprios, apelido da família ou mensagem especial para a base.</span></li>
+            <li><strong>03 · Impressão 3D em Portugal</strong><span>Cada peça é produzida camada a camada com acabamento limpo, pronta a oferecer.</span></li>
+          </ol>
         </div>
         <figure class="study reveal">
-          <div class="study-photo"><img loading="lazy" src="assets/capa-foto-08.webp" width="600" height="808" alt="Pormenor das inscrições em bolas de Natal de cores diferentes"></div>
-          <figcaption><span class="kicker">Estudo de forma / 01</span><i>A letra como ornamento</i></figcaption>
+          <div class="study-photo">
+            <img loading="lazy" decoding="async" src="assets/capa-foto-15.webp" srcset="assets/capa-foto-15.webp 600w, assets/foto-15.webp 1000w" sizes="(max-width: 44rem) 90vw, 44vw" width="600" height="900" alt="Pormenor de duas bolas douradas impressas em 3D com os nomes António e Cláudia">
+          </div>
+          <figcaption><span class="kicker">Acabamento em filamento dourado</span><i>A letra desenhada como estrutura da peça</i></figcaption>
         </figure>
       </div>
     </section>
   </main>
+
   <footer id="contacto">
     <div class="wrap">
       <div class="colophon">
-        <div><p class="kicker ruled">Colofão</p><h2>Nimbus<em>3Dprint</em></h2><p>Atelier de impressão 3D personalizada · Portugal</p></div>
-        <div class="footer-index"><p class="kicker">Neste volume</p><a href="#colecao">I. Natal Encantado</a><a href="#atelier">Notas do atelier</a></div>
-        <div><p class="kicker">Contacto</p><a id="instagram" hidden>Instagram ↗</a><p id="contact-note">Instagram por disponibilizar.</p></div>
+        <div class="footer-brand">
+          <img class="brand-logo footer-logo" data-brand-logo src="assets/logo-nimbus-natal.webp" width="460" height="224" loading="lazy" alt="Nimbus 3D Print">
+          <p>Atelier de impressão 3D personalizada · Portugal</p>
+        </div>
+        <div class="footer-index">
+          <p class="kicker">Explorar</p>
+          <a href="#colecao">Coleção Natal Encantado</a>
+          <a href="#atelier">Como personalizar</a>
+        </div>
+        <div class="footer-contact">
+          <p class="kicker">Encomendas e contacto</p>
+          <a id="instagram" hidden>Mensagem no Instagram ↗</a>
+          <p id="contact-note">Canal oficial de Instagram em atualização. Ensaia e copia o resumo da tua peça em qualquer ficha do catálogo.</p>
+        </div>
       </div>
-      <div class="footer-base"><span>© <span id="year"></span> Nimbus3Dprint</span><a href="#topo">Voltar à capa ↑</a></div>
+      <div class="footer-base">
+        <span>© <span id="year">2026</span> Nimbus 3D Print</span>
+        <a href="#topo">Voltar ao topo ↑</a>
+      </div>
     </div>
   </footer>
 
   <dialog id="detail" aria-labelledby="detail-title">
-    <div class="book-head"><span class="kicker">Gabinete de curiosidades</span><button class="close" type="button" autofocus aria-label="Fechar ficha">Fechar ×</button></div>
+    <div class="book-head">
+      <span class="kicker" id="detail-cat">Coleção Natal Encantado</span>
+      <button class="close" type="button" autofocus aria-label="Fechar janela do produto">Fechar ×</button>
+    </div>
     <div class="spread">
       <div class="gallery">
-        <img id="detail-img" sizes="(max-width: 44rem) 90vw, (max-width: 60rem) 48vw, 480px" alt="">
+        <div class="gallery-stage" id="gallery-stage">
+          <img id="detail-img" src="assets/arvore-05.webp" width="1080" height="1350" sizes="(max-width: 44rem) 90vw, (max-width: 60rem) 48vw, 500px" alt="Fotografia da peça selecionada">
+        </div>
         <div class="gallery-controls">
-          <button id="prev" aria-label="Fotografia anterior">←</button><span id="photo-count" aria-live="polite"></span><button id="next" aria-label="Fotografia seguinte">→</button>
+          <button id="prev" type="button" aria-label="Fotografia anterior">←</button>
+          <span id="photo-count" aria-live="polite">1 / 1</span>
+          <button id="next" type="button" aria-label="Fotografia seguinte">→</button>
         </div>
         <div id="thumbs" role="group" aria-label="Escolher fotografia"></div>
       </div>
       <div class="entry">
-        <p class="kicker ruled" id="detail-cat"></p>
-        <h2 id="detail-title"></h2>
+        <h2 id="detail-title">Ficha da peça</h2>
         <p id="detail-desc"></p>
-        <dl><dt class="kicker">Personalização</dt><dd id="detail-label"></dd></dl>
-        <a id="original-photo" target="_blank" rel="noopener noreferrer">Abrir fotografia original <span aria-hidden="true">↗</span></a>
-        <a href="#contacto" id="detail-contact">Contacto do atelier <span aria-hidden="true">↗</span></a>
+        <dl class="spec-box">
+          <dt class="kicker">Personalização disponível</dt>
+          <dd id="detail-label"></dd>
+        </dl>
+
+        <div class="customizer">
+          <div id="swatch-group" class="swatch-picker" hidden>
+            <span class="kicker">Cor de referência nas fotos</span>
+            <div id="swatch-list" class="swatch-list" role="group" aria-label="Escolher cor de referência"></div>
+          </div>
+          <label class="kicker" for="custom-text">Ensaiar nome ou inscrição</label>
+          <input id="custom-text" type="text" maxlength="60" autocomplete="off" placeholder="Ex.: Dora">
+          <div class="preview-pill" id="custom-preview" aria-live="polite">
+            <span class="preview-spark" aria-hidden="true">✧</span>
+            <span id="preview-summary">Escreve um nome para preparar o resumo da peça.</span>
+          </div>
+          <div class="entry-actions">
+            <button type="button" class="btn-primary" id="copy-order">Copiar resumo da peça</button>
+            <a href="#contacto" class="btn-secondary" id="detail-contact">Ver contacto do atelier</a>
+          </div>
+        </div>
+
+        <div class="entry-links">
+          <a id="original-photo" href="assets/arvore-05.webp" target="_blank" rel="noopener noreferrer">Abrir fotografia original <span aria-hidden="true">↗</span></a>
+          <button type="button" class="link-btn" id="copy-link">Copiar ligação direta da peça</button>
+        </div>
       </div>
     </div>
   </dialog>
+
   <div id="invocation-stage" class="invocation-stage" popover="manual" hidden aria-hidden="true">
     <div class="invocation-veil"></div>
     <svg class="invocation-sigil" viewBox="0 0 400 400" fill="none">
       <g class="sigil-outer" stroke="currentColor">
         <circle cx="200" cy="200" r="174" stroke-dasharray="2 10" stroke-opacity=".7"/>
-        <circle class="sigil-draw sigil-c1" pathLength="100" cx="200" cy="200" r="162"/>
+        <circle class="sigil-draw" pathLength="100" cx="200" cy="200" r="162"/>
         <path d="M200 14v18m0 336v18M14 200h18m336 0h18" stroke-opacity=".8"/>
-        <path d="M68 68l13 13m238 238 13 13M332 68l-13 13M81 319l-13 13" stroke-opacity=".5"/>
       </g>
       <g class="sigil-inner" stroke="currentColor">
-        <rect class="sigil-draw sigil-sq1" pathLength="100" x="86" y="86" width="228" height="228" stroke-opacity=".58"/>
-        <rect class="sigil-draw sigil-sq2" pathLength="100" x="86" y="86" width="228" height="228" transform="rotate(45 200 200)" stroke-opacity=".58"/>
-        <circle class="sigil-draw sigil-c2" pathLength="100" cx="200" cy="200" r="112" stroke-opacity=".45"/>
+        <rect class="sigil-draw" pathLength="100" x="86" y="86" width="228" height="228" stroke-opacity=".58"/>
+        <rect class="sigil-draw" pathLength="100" x="86" y="86" width="228" height="228" transform="rotate(45 200 200)" stroke-opacity=".58"/>
+        <circle class="sigil-draw" pathLength="100" cx="200" cy="200" r="112" stroke-opacity=".45"/>
       </g>
-      <path class="sigil-core" pathLength="100" d="m200 144 10 46 46 10-46 10-10 46-10-46-46-10 46-10z" stroke="#fff0c8"/>
+      <path class="sigil-core" d="m200 144 10 46 46 10-46 10-10 46-10-46-46-10 46-10z" stroke="#f2d748" fill="rgba(242, 215, 72, .14)"/>
     </svg>
     <canvas class="invocation-canvas"></canvas>
   </div>
-  <template id="product-template">
-    <button class="product" type="button" aria-haspopup="dialog">
-      <span class="specimen"><img loading="lazy" decoding="async" alt=""><span class="specimen-id" aria-hidden="true"></span></span>
-      <span class="card-caption"><span class="card-category kicker"></span><strong></strong><span class="card-label"></span><span class="open-mark" aria-hidden="true">↗</span></span>
-    </button>
-  </template>
 </body>
 </html>

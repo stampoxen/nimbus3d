@@ -1,1 +1,11 @@
-V4 — Natal Encantado. Abra index.html ou publique a pasta extraída no Netlify Drop. Configure o URL do Instagram em products.js. Fotografias reais redimensionadas e convertidas para WebP; sem retoques. Sem preços, pagamentos ou painel de administração. Confirme autorização para publicar nomes de clientes e empresas.
+Nimbus 3D Print — Atelier Encantado de Impressão 3D (Etapa 4).
+
+Compilação local:
+  python scripts/build.py
+
+A saída pública é gerada em dist/ (configurada em netlify.toml).
+Em products.js:
+  - CONFIG.season: "natal" (logótipo com elementos natalícios) ou "anual" (logótipo base).
+  - CONFIG.instagram: definir o URL oficial quando disponível.
+
+As 27 fotografias originais em assets/ devem permanecer intactas. Confirme autorização antes de publicar nomes de clientes e empresas em produção.

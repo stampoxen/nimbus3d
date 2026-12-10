@@ -3,10 +3,11 @@
 /.nimbus-build-*/
 /.netlify/
 
-# Ficheiros temporários, configuração local e cópias de segurança
+# Ficheiros temporários, arquivos locais, configuração local e cópias de segurança
 __pycache__/
 *.tmp
 *.swp
+*.zip
 *~
 .DS_Store
 Thumbs.db

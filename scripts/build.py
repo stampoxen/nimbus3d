@@ -20,9 +20,13 @@ PUBLIC_FILES = (
     "products.js",
     "app.js",
     "assets/sinete.svg",
+    "assets/favicon.svg",
+    "assets/logo-nimbus.webp",
+    "assets/logo-nimbus-natal.webp",
+    "assets/og-nimbus.jpg",
     *(f"assets/{name}" for name in PHOTOS),
     *(f"assets/mini-{name}" for name in PHOTOS),
-    *(f"assets/capa-foto-{number:02}.webp" for number in (3, 8, 11)),
+    *(f"assets/capa-{name}" for name in PHOTOS if name != "arvore-05.webp"),
 )
 
 
