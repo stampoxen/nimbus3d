@@ -17,22 +17,10 @@
     "height": 1500,
     "alt": "Bola de Natal de duas cores em branco com nome dourado em relevo"
   },
-  "models": [
-    {
-      "id": "modelo-pinheiros-bicolor",
-      "name": "Modelo Bicolor · Pinheiros e Flocos",
-      "badge": "Dupla cor em relevo",
-      "description": "Aro circular com floco superior e trio de pinheiros na base, com o nome sobreposto em segunda cor.",
-      "image": "/assets/capa-foto-18.webp",
-      "individualImageSlot": "/assets/catalogo/bolas-duas-cores/modelos/modelo-pinheiros-bicolor.webp",
-      "isProvisionalPhoto": true,
-      "exampleNote": "Fotografia real (exemplo «James» em branco + dourado)",
-      "galleryIndex": 0
-    }
-  ],
+  "models": [],
   "sizes": [],
   "colors": [
-    { "id": "branco-dourado", "name": "Base Branca + Nome Dourado", "hex": "#d6b36a", "secondaryHex": "#f3efe6", "galleryIndex": 0 }
+    { "id": "branco-dourado", "name": "Base Branca + Nome Dourado", "hex": "#d6b36a", "secondaryHex": "#f3efe6" }
   ],
   "finishes": [
     {

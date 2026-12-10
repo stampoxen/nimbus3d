@@ -105,23 +105,19 @@ const jsonLd = {
 
         {product.colors?.length > 0 && (
           <div class="info-card">
-            <h2>Cores exemplificadas nas fotografias</h2>
-            <div class="color-chips" role="group" aria-label="Consultar exemplo por cor">
+            <h2>Cores disponíveis</h2>
+            <ul class="color-list">
               {product.colors.map((c) => (
-                <button
-                  type="button"
-                  class="color-chip"
-                  data-select-gallery={c.galleryIndex}
-                >
+                <li class="color-item">
                   <span
                     class:list={["swatch-dot", { "swatch-dot-split": Boolean(c.secondaryHex) }]}
                     style={`--sw:${c.hex};${c.secondaryHex ? `--sw2:${c.secondaryHex};` : ""}`}
                     aria-hidden="true"
                   />
-                  {c.name}
-                </button>
+                  <span>{c.name}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         )}
 
@@ -139,14 +135,14 @@ const jsonLd = {
           <p class="section-sub">Consulta lado a lado as diferenças entre cada desenho antes de indicares o modelo pretendido no Instagram.</p>
         </div>
 
-        <div class="models-grid">
+        <div class="models-grid" data-count={product.models.length}>
           {product.models.map((model) => (
             <article class="model-card">
               <div class="model-media">
                 <img
                   src={model.image}
-                  width="600"
-                  height="645"
+                  width={model.width || 1200}
+                  height={model.height || 1200}
                   loading="lazy"
                   decoding="async"
                   alt={`${model.name} — ${product.title}`}
@@ -157,17 +153,6 @@ const jsonLd = {
                 <h3>{model.name}</h3>
                 <p>{model.description}</p>
                 {model.exampleNote && <p class="model-note">{model.exampleNote}</p>}
-                {typeof model.galleryIndex === "number" && product.gallery.length > 1 && (
-                  <div class="model-select-btn">
-                    <button
-                      type="button"
-                      class="btn-subtle"
-                      data-select-gallery={model.galleryIndex}
-                    >
-                      Ver exemplo na galeria ↑
-                    </button>
-                  </div>
-                )}
               </div>
             </article>
           ))}
@@ -260,19 +245,4 @@ const jsonLd = {
       </section>
     )}
   </div>
-
-  <script>
-    const triggers = [...document.querySelectorAll("[data-select-gallery]")];
-    const colorChips = [...document.querySelectorAll(".color-chip[data-select-gallery]")];
-
-    triggers.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const idx = Number(btn.getAttribute("data-select-gallery"));
-        if (btn.classList.contains("color-chip")) {
-          colorChips.forEach((c) => c.classList.toggle("is-selected", c === btn));
-        }
-        window.dispatchEvent(new CustomEvent("nimbus:select-photo", { detail: { index: idx } }));
-      });
-    });
-  </script>
 </BaseLayout>

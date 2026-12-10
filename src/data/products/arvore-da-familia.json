@@ -20,8 +20,8 @@
   "models": [],
   "sizes": [],
   "colors": [
-    { "id": "branco", "name": "Ornamentos em Branco", "hex": "#f3efe6", "galleryIndex": 0 },
-    { "id": "dourado", "name": "Ornamentos em Dourado", "hex": "#d6b36a", "galleryIndex": 2 }
+    { "id": "branco", "name": "Branco", "hex": "#f3efe6" },
+    { "id": "dourado", "name": "Dourado", "hex": "#d6b36a" }
   ],
   "finishes": [
     {

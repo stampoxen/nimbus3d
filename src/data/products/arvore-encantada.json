@@ -20,8 +20,8 @@
   "models": [],
   "sizes": [],
   "colors": [
-    { "id": "branco-preto-vermelho", "name": "Árvore Branca + Bola Preta/Laço Vermelho", "hex": "#c93338", "secondaryHex": "#f3efe6", "galleryIndex": 0 },
-    { "id": "branco-dourado", "name": "Árvore Branca + Detalhes Dourados", "hex": "#d6b36a", "secondaryHex": "#f3efe6", "galleryIndex": 1 }
+    { "id": "branco-preto-vermelho", "name": "Árvore Branca + Bola Preta e Laço Vermelho", "hex": "#c93338", "secondaryHex": "#f3efe6" },
+    { "id": "branco-dourado", "name": "Árvore Branca + Detalhes Dourados", "hex": "#d6b36a", "secondaryHex": "#f3efe6" }
   ],
   "finishes": [
     {

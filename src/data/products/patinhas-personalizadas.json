@@ -7,7 +7,7 @@
   "category": "patinhas",
   "title": "Patinhas Personalizadas (Cão e Gato)",
   "shortDescription": "Ornamentos dedicados aos animais de estimação, com modelos específicos para cão e gato em tamanho Normal (8 cm) e Mini (5,5 cm).",
-  "description": "Decorações em impressão 3D com o nome do animal integrado na almofada da patinha e detalhes de flocos de neve. Disponíveis em dois formatos anatómicos distintos — cão e gato — e em dois tamanhos.",
+  "description": "Decorações em impressão 3D com o nome do animal integrado na almofada da patinha e detalhes de flocos de neve. Disponíveis em dois formatos distintos — patinha de cão e patinha de gato — e em dois tamanhos.",
   "price": null,
   "coverImage": {
     "src": "/assets/foto-03.webp",
@@ -21,24 +21,22 @@
     {
       "id": "patinha-cao",
       "name": "Patinha de Cão",
-      "badge": "Dedos alongados e ovais",
-      "description": "Silhueta com quatro dedos superiores mais alongados e ovais. Identificada na fotografia de exemplo pelo nome «Mel».",
-      "image": "/assets/capa-foto-16.webp",
-      "individualImageSlot": "/assets/catalogo/patinhas/modelos/patinha-cao-mel.webp",
-      "isProvisionalPhoto": true,
-      "exampleNote": "Exemplo de referência: «Mel» (em conjunto real)",
-      "galleryIndex": 1
+      "badge": "Modelo Cão",
+      "description": "Silhueta com dedos superiores mais alongados e ovais, acompanhada por detalhes de flocos de neve.",
+      "image": "/assets/catalogo/patinhas/modelos/patinha-cao.webp",
+      "width": 1254,
+      "height": 1254,
+      "exampleNote": "Exemplo de personalização: «Mel»"
     },
     {
       "id": "patinha-gato",
       "name": "Patinha de Gato",
-      "badge": "Dedos mais arredondados",
-      "description": "Silhueta com dedos mais redondos e compactos junto à almofada central (referência de modelo: exemplo «Sky»; fotografia individual em atualização).",
-      "image": "/assets/capa-foto-03.webp",
-      "individualImageSlot": "/assets/catalogo/patinhas/modelos/patinha-gato-sky.webp",
-      "isProvisionalPhoto": true,
-      "exampleNote": "Fotografia provisória da coleção (imagem individual «Sky» em preparação)",
-      "galleryIndex": 0
+      "badge": "Modelo Gato",
+      "description": "Silhueta com dedos mais arredondados e compactos junto à almofada central.",
+      "image": "/assets/catalogo/patinhas/modelos/patinha-gato.webp",
+      "width": 1254,
+      "height": 1254,
+      "exampleNote": "Exemplo de personalização: «Sky»"
     }
   ],
   "sizes": [
@@ -47,44 +45,44 @@
       "name": "Normal",
       "dimension": "8 cm",
       "diameterCm": 8,
-      "description": "Tamanho principal para pendurar na árvore de Natal ou integrar em conjuntos decorativos."
+      "description": "Tamanho padrão para pendurar na árvore de Natal ou integrar em conjuntos decorativos."
     },
     {
       "id": "mini",
       "name": "Mini",
       "dimension": "5,5 cm",
       "diameterCm": 5.5,
-      "description": "Tamanho reduzido ideal para árvores de Natal mais pequenas ou quando existem vários animais na família."
+      "description": "Tamanho compacto ideal para árvores de Natal mais pequenas ou quando existem vários animais na família."
     }
   ],
   "colors": [
-    { "id": "branco", "name": "Branco", "hex": "#f3efe6", "galleryIndex": 0 },
-    { "id": "dourado", "name": "Dourado", "hex": "#d6b36a", "galleryIndex": 1 }
+    { "id": "branco", "name": "Branco", "hex": "#f3efe6" },
+    { "id": "dourado", "name": "Dourado", "hex": "#d6b36a" }
   ],
   "finishes": [
     {
       "name": "Branco com brilho subtil / liso",
-      "description": "Elevado contraste sobre os ramos verdes da árvore (exemplos «Bobby» e «Mike»)."
+      "description": "Elevado contraste sobre os ramos verdes da árvore."
     },
     {
       "name": "Dourado brilhante",
-      "description": "Acabamento quente e cintilante sob iluminação natalícia (exemplos «Bia», «Eddie» e «Mel»)."
+      "description": "Acabamento quente e cintilante sob iluminação natalícia."
     }
   ],
   "customization": {
     "summary": "Personalização com o nome do cão ou do gato recortado no interior da patinha.",
     "items": [
-      "Escolha do formato anatómico: Patinha de Cão (dedos alongados/ovais) ou Patinha de Gato (dedos arredondados).",
+      "Escolha do modelo: Patinha de Cão (dedos alongados e ovais) ou Patinha de Gato (dedos arredondados).",
       "Escolha do tamanho: Normal (8 cm) ou Mini (5,5 cm).",
       "Escolha da cor do filamento.",
       "Nome curto do animal integrado na peça."
     ],
     "exampleNames": ["Mel", "Sky", "Bobby", "Mike", "Bia", "Eddie"],
-    "disclaimer": "Os nomes «Mel», «Sky», «Bobby», «Mike», «Bia» e «Eddie» servem apenas para ilustrar o resultado e identificar o formato de cada modelo."
+    "disclaimer": "Os nomes visíveis nas imagens («Mel», «Sky», «Bobby», «Mike», «Bia» e «Eddie») são apenas exemplos de personalização."
   },
   "gallery": [
-    { "src": "/assets/foto-03.webp", "preview": "/assets/capa-foto-03.webp", "mini": "/assets/mini-foto-03.webp", "width": 1114, "height": 1500, "kind": "principal", "colorId": "branco", "alt": "Patinhas personalizadas em branco na árvore de Natal — exemplos Bobby e Mike" },
-    { "src": "/assets/foto-16.webp", "preview": "/assets/capa-foto-16.webp", "mini": "/assets/mini-foto-16.webp", "width": 1500, "height": 1000, "kind": "ambiente", "modelId": "patinha-cao", "colorId": "dourado", "alt": "Três patinhas personalizadas em dourado — exemplos Bia, Eddie e Mel" }
+    { "src": "/assets/foto-03.webp", "preview": "/assets/capa-foto-03.webp", "mini": "/assets/mini-foto-03.webp", "width": 1114, "height": 1500, "kind": "principal", "alt": "Patinhas personalizadas em branco na árvore de Natal — exemplos Bobby e Mike" },
+    { "src": "/assets/foto-16.webp", "preview": "/assets/capa-foto-16.webp", "mini": "/assets/mini-foto-16.webp", "width": 1500, "height": 1000, "kind": "ambiente", "alt": "Três patinhas personalizadas em dourado — exemplos Bia, Eddie e Mel" }
   ],
   "reviews": [],
   "relatedSlugs": ["arvore-da-familia", "bolas-de-natal-personalizadas", "arvore-encantada"]
