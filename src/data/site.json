@@ -1,0 +1,26 @@
+{
+  "brandName": "Nimbus 3D Print",
+  "shortSubtitle": "Catálogo de peças personalizadas em impressão 3D · Portugal",
+  "heroTitle": "Peças personalizadas em impressão 3D, feitas para durar.",
+  "heroLead": "Consulta modelos, tamanhos, cores e exemplos reais antes de fazeres o teu pedido pelo Instagram.",
+  "season": "natal",
+  "instagramUrl": "",
+  "instagramPendingNote": "Encomendas realizadas por mensagem direta no Instagram oficial da Nimbus 3D Print.",
+  "orderSteps": [
+    {
+      "number": "1",
+      "title": "Escolhe o produto e o modelo",
+      "text": "Consulta nas páginas do catálogo os modelos disponíveis, tamanhos (como Normal 8 cm ou Mini 5,5 cm) e exemplos reais."
+    },
+    {
+      "number": "2",
+      "title": "Define a cor e o nome",
+      "text": "Escolhe a cor ou acabamento pretendido e anota o(s) nome(s) ou dedicatória a personalizar."
+    },
+    {
+      "number": "3",
+      "title": "Envia o pedido pelo Instagram",
+      "text": "Entra em contacto com a Nimbus 3D Print no Instagram indicando o produto, modelo, tamanho e nome desejado."
+    }
+  ]
+}

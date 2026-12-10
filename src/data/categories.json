@@ -1,0 +1,56 @@
+[
+  {
+    "id": "bolas-personalizadas",
+    "slug": "bolas-de-natal-personalizadas",
+    "title": "Bolas de Natal personalizadas",
+    "shortTitle": "Bolas personalizadas",
+    "description": "Três modelos circulares com diferentes detalhes natalícios, disponíveis em tamanho Normal (8 cm) e Mini (5,5 cm).",
+    "published": true,
+    "order": 1
+  },
+  {
+    "id": "bolas-duas-cores",
+    "slug": "bolas-de-natal-duas-cores",
+    "title": "Bolas de Natal de duas cores",
+    "shortTitle": "Bolas duas cores",
+    "description": "Contraste entre aro decorativo e nome em relevo noutra cor de filamento.",
+    "published": true,
+    "order": 2
+  },
+  {
+    "id": "patinhas",
+    "slug": "patinhas-personalizadas",
+    "title": "Patinhas personalizadas de cão e gato",
+    "shortTitle": "Patinhas cão e gato",
+    "description": "Silhuetas distintas para cão e gato em dois tamanhos (8 cm e 5,5 cm), personalizadas com o nome do animal.",
+    "published": true,
+    "order": 3
+  },
+  {
+    "id": "arvores-natal",
+    "slug": "arvores-de-natal",
+    "title": "Árvores de Natal",
+    "shortTitle": "Árvores de Natal",
+    "description": "Árvores decorativas de mesa e conjuntos familiares personalizados em impressão 3D.",
+    "published": true,
+    "order": 4
+  },
+  {
+    "id": "arvore-da-vida",
+    "slug": "arvore-da-vida",
+    "title": "Árvore da Vida",
+    "shortTitle": "Árvore da Vida",
+    "description": "Peças simbólicas personalizadas para família e ocasiões especiais.",
+    "published": false,
+    "order": 5
+  },
+  {
+    "id": "molduras",
+    "slug": "molduras",
+    "title": "Molduras",
+    "shortTitle": "Molduras",
+    "description": "Molduras decorativas personalizadas em impressão 3D.",
+    "published": false,
+    "order": 6
+  }
+]

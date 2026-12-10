@@ -1,0 +1,20 @@
+---
+import { getSiteConfig } from "../lib/catalog.js";
+const site = getSiteConfig();
+const { productTitle = "" } = Astro.props;
+---
+<div class="ig-order-box">
+  <strong>Encomendas pelo Instagram</strong>
+  <p>
+    {productTitle
+      ? `Para encomendar «${productTitle}», envia mensagem no Instagram oficial da ${site.brandName} indicando o modelo, tamanho, cor e o nome a personalizar.`
+      : site.instagramPendingNote}
+  </p>
+  {site.hasInstagram && (
+    <div>
+      <a class="btn btn-gold" href={site.instagramUrl} target="_blank" rel="noopener noreferrer">
+        Contactar no Instagram ↗
+      </a>
+    </div>
+  )}
+</div>

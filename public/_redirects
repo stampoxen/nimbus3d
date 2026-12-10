@@ -1,0 +1,7 @@
+# Compatibilidade com endereços e nomes anteriores
+/bolas-encantadas      /produtos/bolas-de-natal-personalizadas/   301
+/patinhas-magicas      /produtos/patinhas-personalizadas/         301
+/arvore-encantada      /produtos/arvore-encantada/                301
+/arvore-da-familia     /produtos/arvore-da-familia/               301
+/produtos              /#catalogo                                 302
+/produtos/             /#catalogo                                 302

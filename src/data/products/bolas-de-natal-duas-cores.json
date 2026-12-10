@@ -1,0 +1,57 @@
+{
+  "slug": "bolas-de-natal-duas-cores",
+  "legacyHashes": [],
+  "published": true,
+  "featured": true,
+  "order": 2,
+  "category": "bolas-duas-cores",
+  "title": "Bolas de Natal de Duas Cores",
+  "shortDescription": "Bola circular com aro decorativo numa cor base e nome destacado em relevo numa segunda cor contrastante.",
+  "description": "Versão bicolor que combina a moldura natalícia (com floco de neve e silhueta de pinheiros) e o nome personalizado impresso numa segunda camada de cor contrastante, garantindo máxima legibilidade na árvore.",
+  "price": null,
+  "coverImage": {
+    "src": "/assets/foto-18.webp",
+    "preview": "/assets/capa-foto-18.webp",
+    "mini": "/assets/mini-foto-18.webp",
+    "width": 1000,
+    "height": 1500,
+    "alt": "Bola de Natal de duas cores em branco com nome dourado em relevo"
+  },
+  "models": [
+    {
+      "id": "modelo-pinheiros-bicolor",
+      "name": "Modelo Bicolor · Pinheiros e Flocos",
+      "badge": "Dupla cor em relevo",
+      "description": "Aro circular com floco superior e trio de pinheiros na base, com o nome sobreposto em segunda cor.",
+      "image": "/assets/capa-foto-18.webp",
+      "individualImageSlot": "/assets/catalogo/bolas-duas-cores/modelos/modelo-pinheiros-bicolor.webp",
+      "isProvisionalPhoto": true,
+      "exampleNote": "Fotografia real (exemplo «James» em branco + dourado)",
+      "galleryIndex": 0
+    }
+  ],
+  "sizes": [],
+  "colors": [
+    { "id": "branco-dourado", "name": "Base Branca + Nome Dourado", "hex": "#d6b36a", "secondaryHex": "#f3efe6", "galleryIndex": 0 }
+  ],
+  "finishes": [
+    {
+      "name": "Combinação Bicolor (Base lisa + Relevo com brilho)",
+      "description": "Contraste entre o aro branco acetinado e as letras em filamento dourado brilhante."
+    }
+  ],
+  "customization": {
+    "summary": "Personalização do nome central com contraste de duas cores entre a base decorativa e as letras.",
+    "items": [
+      "Nome próprio em relevo destacado sobre a moldura circular.",
+      "Combinação de duas cores entre base e inscrição (novas combinações e fotografias em atualização)."
+    ],
+    "exampleNames": ["James"],
+    "disclaimer": "O nome presente na fotografia («James») é apenas um exemplo real de personalização."
+  },
+  "gallery": [
+    { "src": "/assets/foto-18.webp", "preview": "/assets/capa-foto-18.webp", "mini": "/assets/mini-foto-18.webp", "width": 1000, "height": 1500, "kind": "principal", "alt": "Bola de Natal de duas cores branca e dourada — exemplo James" }
+  ],
+  "reviews": [],
+  "relatedSlugs": ["bolas-de-natal-personalizadas", "patinhas-personalizadas", "arvore-da-familia"]
+}

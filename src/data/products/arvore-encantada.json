@@ -1,0 +1,55 @@
+{
+  "slug": "arvore-encantada",
+  "legacyHashes": ["peca-arvore-encantada"],
+  "published": true,
+  "featured": true,
+  "order": 4,
+  "category": "arvores-natal",
+  "title": "Árvore Encantada",
+  "shortDescription": "Árvore decorativa de mesa com estrela no topo, laço e bola central suspensa personalizada com nome e base opcional.",
+  "description": "Peça de destaque para secretárias, aparadores, receções de clínicas ou ofertas familiares. Combina a estrutura branca da árvore com uma bola suspensa personalizada ao centro, laço decorativo e opção de inscrição na base.",
+  "price": null,
+  "coverImage": {
+    "src": "/assets/arvore-05.webp",
+    "preview": "/assets/arvore-05.webp",
+    "mini": "/assets/mini-arvore-05.webp",
+    "width": 1080,
+    "height": 1350,
+    "alt": "Árvore Encantada branca com laço vermelho e bola suspensa personalizada"
+  },
+  "models": [],
+  "sizes": [],
+  "colors": [
+    { "id": "branco-preto-vermelho", "name": "Árvore Branca + Bola Preta/Laço Vermelho", "hex": "#c93338", "secondaryHex": "#f3efe6", "galleryIndex": 0 },
+    { "id": "branco-dourado", "name": "Árvore Branca + Detalhes Dourados", "hex": "#d6b36a", "secondaryHex": "#f3efe6", "galleryIndex": 1 }
+  ],
+  "finishes": [
+    {
+      "name": "Estrutura rígida de mesa com base",
+      "description": "Árvore autónoma com recortes de estrelas e pontos de luz, acompanhada de laço em tecido e bola suspensa."
+    }
+  ],
+  "customization": {
+    "summary": "Personalização da bola suspensa central e possibilidade de mensagem ou identificação na base.",
+    "items": [
+      "Nome próprio, apelido de família ou nome de empresa/clínica na bola suspensa.",
+      "Escolha da combinação de cor da bola central e do laço.",
+      "Possibilidade de inscrição adicional na base de apoio."
+    ],
+    "exampleNames": ["Dora"],
+    "disclaimer": "Os nomes e logótipos presentes nas fotografias são exemplos reais de trabalhos realizados."
+  },
+  "gallery": [
+    { "src": "/assets/arvore-05.webp", "preview": "/assets/arvore-05.webp", "mini": "/assets/mini-arvore-05.webp", "width": 1080, "height": 1350, "kind": "principal", "alt": "Árvore Encantada branca com laço vermelho — exemplo Dora" },
+    { "src": "/assets/arvore-02.webp", "preview": "/assets/capa-arvore-02.webp", "mini": "/assets/mini-arvore-02.webp", "width": 1080, "height": 1350, "kind": "ambiente", "alt": "Árvore Encantada com bola e laço dourados" },
+    { "src": "/assets/arvore-04.webp", "preview": "/assets/capa-arvore-04.webp", "mini": "/assets/mini-arvore-04.webp", "width": 1080, "height": 1350, "kind": "ambiente", "alt": "Conjunto de três Árvores Encantadas personalizadas" },
+    { "src": "/assets/arvore-03.webp", "preview": "/assets/capa-arvore-03.webp", "mini": "/assets/mini-arvore-03.webp", "width": 1080, "height": 1350, "kind": "ambiente", "alt": "Várias Árvores Encantadas preparadas para empresas e equipas" },
+    { "src": "/assets/arvore-01.webp", "preview": "/assets/capa-arvore-01.webp", "mini": "/assets/mini-arvore-01.webp", "width": 1440, "height": 1440, "kind": "detalhe", "alt": "Pormenor da bola suspensa personalizada para clínica" },
+    { "src": "/assets/arvore-07.webp", "preview": "/assets/capa-arvore-07.webp", "mini": "/assets/mini-arvore-07.webp", "width": 1080, "height": 1350, "kind": "detalhe", "alt": "Detalhe aproximado da bola suspensa e laço vermelho" },
+    { "src": "/assets/arvore-08.webp", "preview": "/assets/capa-arvore-08.webp", "mini": "/assets/mini-arvore-08.webp", "width": 1080, "height": 1350, "kind": "ambiente", "alt": "Árvore Encantada em ambiente iluminado" },
+    { "src": "/assets/arvore-09.webp", "preview": "/assets/capa-arvore-09.webp", "mini": "/assets/mini-arvore-09.webp", "width": 1114, "height": 1500, "kind": "detalhe", "alt": "Pormenor da inscrição personalizada no centro da árvore" },
+    { "src": "/assets/arvore-06.webp", "preview": "/assets/capa-arvore-06.webp", "mini": "/assets/mini-arvore-06.webp", "width": 1114, "height": 1500, "kind": "ambiente", "alt": "Vista completa da Árvore Encantada com base" }
+  ],
+  "reviews": [],
+  "relatedSlugs": ["arvore-da-familia", "bolas-de-natal-personalizadas", "bolas-de-natal-duas-cores"]
+}

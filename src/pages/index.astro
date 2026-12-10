@@ -1,0 +1,171 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import {
+  getSiteConfig,
+  getPublishedProducts,
+  getPublishedCategories,
+  getLegacyHashMap
+} from "../lib/catalog.js";
+
+const site = getSiteConfig();
+const products = getPublishedProducts();
+const categories = getPublishedCategories();
+const legacyMap = getLegacyHashMap();
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": `${site.brandName} — Catálogo`,
+  "itemListElement": products.map((p, idx) => ({
+    "@type": "ListItem",
+    "position": idx + 1,
+    "name": p.title,
+    "url": `/produtos/${p.slug}/`
+  }))
+};
+---
+<BaseLayout
+  title={`${site.brandName} — Catálogo de Peças Personalizadas em Impressão 3D`}
+  description="Catálogo oficial da Nimbus 3D Print. Consulta bolas de Natal personalizadas, bolas de duas cores, patinhas de cão e gato e árvores decorativas em impressão 3D."
+  jsonLd={jsonLd}
+>
+  <section class="hero-band" aria-labelledby="hero-title">
+    <div class="hero-stars" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow eyebrow-light">✧ Impressão 3D personalizada · Portugal</span>
+        <h1 id="hero-title">Peças com magia própria, <em>feitas com o teu nome.</em></h1>
+        <p class="hero-lead">{site.heroLead}</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#catalogo">Ver catálogo ({products.length}) ↓</a>
+          <a class="btn btn-outline-light" href="#como-encomendar">Como encomendar</a>
+          {site.hasInstagram && (
+            <a class="btn btn-outline-light" href={site.instagramUrl} target="_blank" rel="noopener noreferrer">
+              Instagram ↗
+            </a>
+          )}
+        </div>
+      </div>
+      <ul class="hero-highlights" aria-label="Destaques do catálogo">
+        <li><b aria-hidden="true">✦</b><span><strong>Modelos e tamanhos claros:</strong> consulta lado a lado opções como Normal (8 cm) e Mini (5,5 cm).</span></li>
+        <li><b aria-hidden="true">✦</b><span><strong>Fotografias 100% reais:</strong> exemplos autênticos de cores, acabamentos e nomes já produzidos.</span></li>
+        <li><b aria-hidden="true">✦</b><span><strong>Encomenda direta:</strong> escolhe no catálogo e envia o teu pedido por mensagem no Instagram.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="catalogo" class="section" aria-labelledby="catalogo-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Catálogo comercial</span>
+          <h2 id="catalogo-title">Produtos disponíveis</h2>
+        </div>
+        <p class="section-sub">Seleciona uma categoria ou abre qualquer produto para consultar modelos, dimensões, cores e exemplos de personalização.</p>
+      </div>
+
+      <div class="category-bar" role="group" aria-label="Filtrar produtos por categoria">
+        <button type="button" class="cat-chip" data-cat-filter="all" aria-pressed="true">
+          Todos <span class="cat-count">{products.length}</span>
+        </button>
+        {categories.map((cat) => (
+          <button type="button" class="cat-chip" data-cat-filter={cat.id} aria-pressed="false">
+            {cat.shortTitle} <span class="cat-count">{cat.productCount}</span>
+          </button>
+        ))}
+      </div>
+
+      <p id="filter-status" class="sr-only" aria-live="polite">{products.length} produtos visíveis</p>
+
+      <div class="product-grid" id="catalog-grid">
+        {products.map((product, index) => (
+          <ProductCard product={product} eager={index < 2} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="categorias" class="section" style="padding-top: 0;" aria-labelledby="categorias-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Famílias de produtos</span>
+          <h2 id="categorias-title">Explorar por categoria</h2>
+        </div>
+      </div>
+      <div class="category-grid">
+        {categories.map((cat) => (
+          <a class="category-card" href={`/categoria/${cat.slug}/`}>
+            <div>
+              <h3>{cat.title}</h3>
+              <p>{cat.description}</p>
+            </div>
+            <span class="category-link-label">
+              Ver {cat.productCount} {cat.productCount === 1 ? "produto" : "produtos"} →
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="como-encomendar" class="section order-band" aria-labelledby="encomendar-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow eyebrow-light">Simples e direto</span>
+          <h2 id="encomendar-title">Como funcionam as encomendas</h2>
+        </div>
+      </div>
+      <div class="steps-grid">
+        {site.orderSteps.map((step) => (
+          <div class="step-card">
+            <span class="step-num" aria-hidden="true">{step.number}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </div>
+        ))}
+      </div>
+      <div class="ig-bar">
+        <p>{site.instagramPendingNote}</p>
+        {site.hasInstagram && (
+          <a class="btn btn-gold" href={site.instagramUrl} target="_blank" rel="noopener noreferrer">
+            Abrir Instagram da marca ↗
+          </a>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ legacyMap }}>
+    if (window.location.hash) {
+      const key = window.location.hash.slice(1);
+      if (legacyMap[key]) {
+        window.location.replace(legacyMap[key]);
+      }
+    }
+  </script>
+
+  <script>
+    const filterBtns = [...document.querySelectorAll("[data-cat-filter]")];
+    const productCards = [...document.querySelectorAll("#catalog-grid .product-card")];
+    const statusEl = document.querySelector("#filter-status");
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-cat-filter");
+        filterBtns.forEach((other) => other.setAttribute("aria-pressed", String(other === btn)));
+        let count = 0;
+        productCards.forEach((card) => {
+          const show = target === "all" || card.getAttribute("data-category") === target;
+          card.toggleAttribute("hidden", !show);
+          if (show) count += 1;
+        });
+        if (statusEl) {
+          statusEl.textContent = `${count} ${count === 1 ? "produto visível" : "produtos visíveis"}`;
+        }
+      });
+    });
+  </script>
+</BaseLayout>

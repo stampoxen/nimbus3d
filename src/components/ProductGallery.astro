@@ -1,0 +1,133 @@
+---
+const { gallery = [], productTitle = "" } = Astro.props;
+const first = gallery[0];
+const firstHasPreview = first.preview && first.preview !== first.src;
+---
+<div class="gallery-panel" data-product-gallery data-photos={JSON.stringify(gallery)}>
+  <div class="gallery-frame" data-gallery-stage>
+    <img
+      data-gallery-main
+      src={first.preview || first.src}
+      srcset={firstHasPreview ? `${first.preview} 600w, ${first.src} ${first.width}w` : undefined}
+      sizes="(max-width: 60rem) 92vw, 540px"
+      width={first.width}
+      height={first.height}
+      fetchpriority="high"
+      alt={first.alt || productTitle}
+    />
+  </div>
+
+  {gallery.length > 1 && (
+    <div class="gallery-bar">
+      <button type="button" class="gallery-nav-btn" data-gallery-prev aria-label="Fotografia anterior">←</button>
+      <span class="gallery-count" data-gallery-count aria-live="polite">1 / {gallery.length}</span>
+      <button type="button" class="gallery-nav-btn" data-gallery-next aria-label="Fotografia seguinte">→</button>
+    </div>
+  )}
+
+  {gallery.length > 1 && (
+    <div class="gallery-thumbs" role="group" aria-label="Miniaturas da galeria">
+      {gallery.map((photo, index) => (
+        <button
+          type="button"
+          class="thumb-btn"
+          data-gallery-thumb={index}
+          aria-current={index === 0 ? "true" : "false"}
+          aria-label={`Ver fotografia ${index + 1} de ${gallery.length}`}
+        >
+          <img
+            src={photo.mini || photo.preview || photo.src}
+            width="52"
+            height="52"
+            loading={index < 6 ? "eager" : "lazy"}
+            decoding="async"
+            alt=""
+          />
+        </button>
+      ))}
+    </div>
+  )}
+
+  <div class="gallery-caption-row">
+    <span data-gallery-caption>{first.alt}</span>
+    <a class="orig-link" data-gallery-orig href={first.src} target="_blank" rel="noopener noreferrer">
+      Ver original ↗
+    </a>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll("[data-product-gallery]").forEach((root) => {
+    const photos = JSON.parse(root.getAttribute("data-photos") || "[]");
+    if (!photos.length) return;
+    const mainImg = root.querySelector("[data-gallery-main]");
+    const countEl = root.querySelector("[data-gallery-count]");
+    const captionEl = root.querySelector("[data-gallery-caption]");
+    const origEl = root.querySelector("[data-gallery-orig]");
+    const stageEl = root.querySelector("[data-gallery-stage]");
+    const thumbBtns = [...root.querySelectorAll("[data-gallery-thumb]")];
+    const thumbsWrap = root.querySelector(".gallery-thumbs");
+    let current = 0;
+
+    function selectPhoto(nextIndex) {
+      current = (nextIndex + photos.length) % photos.length;
+      const item = photos[current];
+      const hasPreview = item.preview && item.preview !== item.src;
+      mainImg.srcset = hasPreview ? `${item.preview} 600w, ${item.src} ${item.width}w` : "";
+      mainImg.src = item.preview || item.src;
+      mainImg.width = item.width;
+      mainImg.height = item.height;
+      mainImg.alt = item.alt || "";
+      if (countEl) countEl.textContent = `${current + 1} / ${photos.length}`;
+      if (captionEl) captionEl.textContent = item.alt || "";
+      if (origEl) origEl.href = item.src;
+
+      thumbBtns.forEach((btn, idx) => {
+        btn.setAttribute("aria-current", String(idx === current));
+      });
+      const activeThumb = thumbBtns[current];
+      if (activeThumb && thumbsWrap) {
+        const left = activeThumb.offsetLeft - (thumbsWrap.clientWidth - activeThumb.offsetWidth) / 2;
+        thumbsWrap.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+      }
+    }
+
+    root.querySelector("[data-gallery-prev]")?.addEventListener("click", () => selectPhoto(current - 1));
+    root.querySelector("[data-gallery-next]")?.addEventListener("click", () => selectPhoto(current + 1));
+    thumbBtns.forEach((btn, idx) => btn.addEventListener("click", () => selectPhoto(idx)));
+
+    window.addEventListener("keydown", (e) => {
+      if (photos.length < 2) return;
+      if (e.key === "ArrowLeft") selectPhoto(current - 1);
+      else if (e.key === "ArrowRight") selectPhoto(current + 1);
+    });
+
+    let sx = 0;
+    let sy = 0;
+    let activeSwipe = false;
+    stageEl?.addEventListener("pointerdown", (e) => {
+      sx = e.clientX;
+      sy = e.clientY;
+      activeSwipe = true;
+    });
+    stageEl?.addEventListener("pointerup", (e) => {
+      if (!activeSwipe || photos.length < 2) return;
+      activeSwipe = false;
+      const dx = e.clientX - sx;
+      const dy = e.clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+        selectPhoto(current + (dx < 0 ? 1 : -1));
+      }
+    });
+
+    window.addEventListener("nimbus:select-photo", (e) => {
+      const idx = Number(e.detail?.index);
+      if (!Number.isNaN(idx) && idx >= 0 && idx < photos.length) {
+        selectPhoto(idx);
+        if (window.innerWidth < 960) {
+          root.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+    });
+  });
+</script>

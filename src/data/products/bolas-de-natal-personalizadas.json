@@ -1,0 +1,115 @@
+{
+  "slug": "bolas-de-natal-personalizadas",
+  "legacyHashes": ["peca-bolas-encantadas"],
+  "published": true,
+  "featured": true,
+  "order": 1,
+  "category": "bolas-personalizadas",
+  "title": "Bolas de Natal Personalizadas",
+  "shortDescription": "Três modelos circulares com elementos natalícios distintos, disponíveis em tamanho Normal (8 cm) e Mini (5,5 cm).",
+  "description": "Bolas de Natal recortadas em impressão 3D com o nome integrado na estrutura do aro. Disponíveis em três desenhos circulares diferentes e em dois tamanhos, adaptando-se tanto a árvores principais como a árvores de Natal mais pequenas.",
+  "price": null,
+  "coverImage": {
+    "src": "/assets/foto-08.webp",
+    "preview": "/assets/capa-foto-08.webp",
+    "mini": "/assets/mini-foto-08.webp",
+    "width": 1114,
+    "height": 1500,
+    "alt": "Conjunto de três bolas de Natal personalizadas em dourado, verde e rosa"
+  },
+  "models": [
+    {
+      "id": "modelo-flocos",
+      "name": "Modelo 1 · Flocos de Neve",
+      "badge": "Modelo circular 1",
+      "description": "Aro circular decorado com floco de neve no topo e dois flocos na base, com o nome destacado ao centro.",
+      "image": "/assets/capa-foto-07.webp",
+      "individualImageSlot": "/assets/catalogo/bolas-personalizadas/modelos/modelo-1-flocos.webp",
+      "isProvisionalPhoto": true,
+      "exampleNote": "Fotografia real (exemplo «Afonso»)",
+      "galleryIndex": 3
+    },
+    {
+      "id": "modelo-estrela",
+      "name": "Modelo 2 · Estrela e Flocos",
+      "badge": "Modelo circular 2",
+      "description": "Aro circular com flocos de neve superiores e estrela recortada na parte inferior sob o nome.",
+      "image": "/assets/capa-foto-10.webp",
+      "individualImageSlot": "/assets/catalogo/bolas-personalizadas/modelos/modelo-2-estrela.webp",
+      "isProvisionalPhoto": true,
+      "exampleNote": "Fotografia real (exemplo «Mara»)",
+      "galleryIndex": 5
+    },
+    {
+      "id": "modelo-rena",
+      "name": "Modelo 3 · Rena e Estrelas",
+      "badge": "Modelo circular 3",
+      "description": "Composição natalícia com floco central ladeado por duas estrelas no topo e silhueta de rena com floco na base.",
+      "image": "/assets/capa-foto-12.webp",
+      "individualImageSlot": "/assets/catalogo/bolas-personalizadas/modelos/modelo-3-rena.webp",
+      "isProvisionalPhoto": true,
+      "exampleNote": "Fotografia real (exemplo «Eva»)",
+      "galleryIndex": 6
+    }
+  ],
+  "sizes": [
+    {
+      "id": "normal",
+      "name": "Normal",
+      "dimension": "8 cm",
+      "diameterCm": 8,
+      "description": "Formato padrão com excelente leitura do nome em árvores de Natal de tamanho médio ou grande."
+    },
+    {
+      "id": "mini",
+      "name": "Mini",
+      "dimension": "5,5 cm",
+      "diameterCm": 5.5,
+      "description": "Formato compacto especialmente pensado para árvores de Natal mais pequenas, ramos decorativos ou lembranças."
+    }
+  ],
+  "colors": [
+    { "id": "dourado", "name": "Dourado", "hex": "#d6b36a", "galleryIndex": 1 },
+    { "id": "verde", "name": "Verde Natal", "hex": "#1f6f4a", "galleryIndex": 3 },
+    { "id": "rosa", "name": "Rosa", "hex": "#d95b7a", "galleryIndex": 2 },
+    { "id": "branco", "name": "Branco", "hex": "#f3efe6", "galleryIndex": 4 },
+    { "id": "vermelho", "name": "Vermelho", "hex": "#c93338", "galleryIndex": 10 }
+  ],
+  "finishes": [
+    {
+      "name": "Filamento com brilho subtil (Glitter)",
+      "description": "Superfície com micropartículas brilhantes que refletem as luzes da árvore (visível nos exemplos dourado, verde e rosa)."
+    },
+    {
+      "name": "Filamento liso acetinado",
+      "description": "Acabamento uniforme e contrastante de alta definição (visível nos exemplos em branco e vermelho)."
+    }
+  ],
+  "customization": {
+    "summary": "Cada bola é produzida com um nome próprio ou palavra curta integrada diretamente no desenho da peça.",
+    "items": [
+      "Escolha entre os 3 modelos circulares disponíveis.",
+      "Escolha do tamanho: Normal (8 cm) ou Mini (5,5 cm).",
+      "Escolha da cor e acabamento do filamento.",
+      "Personalização com nome próprio ou expressão curta (ex.: «Feliz Natal»)."
+    ],
+    "exampleNames": ["Ana", "Afonso", "João", "Mara", "Eva", "Andreia", "Vicente", "António", "Cláudia", "Lorenzo"],
+    "disclaimer": "Nota importante: os nomes visíveis nas fotografias são exemplos reais de encomendas personalizadas e não correspondem aos nomes comerciais dos modelos."
+  },
+  "gallery": [
+    { "src": "/assets/foto-08.webp", "preview": "/assets/capa-foto-08.webp", "mini": "/assets/mini-foto-08.webp", "width": 1114, "height": 1500, "kind": "principal", "alt": "Três bolas personalizadas em dourado, verde e rosa na árvore de Natal" },
+    { "src": "/assets/foto-02.webp", "preview": "/assets/capa-foto-02.webp", "mini": "/assets/mini-foto-02.webp", "width": 1114, "height": 1500, "kind": "ambiente", "modelId": "modelo-flocos", "colorId": "dourado", "alt": "Bola dourada Modelo Flocos de Neve — exemplo Ana" },
+    { "src": "/assets/foto-04.webp", "preview": "/assets/capa-foto-04.webp", "mini": "/assets/mini-foto-04.webp", "width": 1114, "height": 1500, "kind": "detalhe", "modelId": "modelo-flocos", "colorId": "rosa", "alt": "Bola rosa com brilho Modelo Flocos de Neve — exemplo João" },
+    { "src": "/assets/foto-07.webp", "preview": "/assets/capa-foto-07.webp", "mini": "/assets/mini-foto-07.webp", "width": 1114, "height": 1500, "kind": "detalhe", "modelId": "modelo-flocos", "colorId": "verde", "alt": "Bola verde com brilho Modelo Flocos de Neve — exemplo Afonso" },
+    { "src": "/assets/foto-06.webp", "preview": "/assets/capa-foto-06.webp", "mini": "/assets/mini-foto-06.webp", "width": 1114, "height": 1500, "kind": "ambiente", "modelId": "modelo-flocos", "colorId": "branco", "alt": "Bola branca Modelo Flocos de Neve — exemplo Afonso" },
+    { "src": "/assets/foto-10.webp", "preview": "/assets/capa-foto-10.webp", "mini": "/assets/mini-foto-10.webp", "width": 1114, "height": 1500, "kind": "detalhe", "modelId": "modelo-estrela", "colorId": "dourado", "alt": "Bola dourada Modelo Estrela e Flocos — exemplo Mara" },
+    { "src": "/assets/foto-12.webp", "preview": "/assets/capa-foto-12.webp", "mini": "/assets/mini-foto-12.webp", "width": 1114, "height": 1500, "kind": "detalhe", "modelId": "modelo-rena", "colorId": "branco", "alt": "Bola branca Modelo Rena e Estrelas — exemplo Eva" },
+    { "src": "/assets/foto-13.webp", "preview": "/assets/capa-foto-13.webp", "mini": "/assets/mini-foto-13.webp", "width": 1114, "height": 1500, "kind": "ambiente", "modelId": "modelo-estrela", "colorId": "branco", "alt": "Bola branca Modelo Estrela e Flocos — exemplo Andreia" },
+    { "src": "/assets/foto-14.webp", "preview": "/assets/capa-foto-14.webp", "mini": "/assets/mini-foto-14.webp", "width": 1114, "height": 1500, "kind": "ambiente", "modelId": "modelo-estrela", "colorId": "branco", "alt": "Bola branca com flocos e estrelas — exemplo Vicente" },
+    { "src": "/assets/foto-01.webp", "preview": "/assets/capa-foto-01.webp", "mini": "/assets/mini-foto-01.webp", "width": 1114, "height": 1500, "kind": "ambiente", "alt": "Conjunto de bolas douradas dos três modelos na árvore de Natal" },
+    { "src": "/assets/foto-05.webp", "preview": "/assets/capa-foto-05.webp", "mini": "/assets/mini-foto-05.webp", "width": 1440, "height": 1440, "kind": "detalhe", "colorId": "vermelho", "alt": "Pormenor de espessura e cores em dourado, verde e vermelho sobre mesa" },
+    { "src": "/assets/foto-15.webp", "preview": "/assets/capa-foto-15.webp", "mini": "/assets/mini-foto-15.webp", "width": 1000, "height": 1500, "kind": "ambiente", "modelId": "modelo-estrela", "colorId": "dourado", "alt": "Par de bolas douradas — exemplos António e Cláudia" }
+  ],
+  "reviews": [],
+  "relatedSlugs": ["bolas-de-natal-duas-cores", "patinhas-personalizadas", "arvore-encantada"]
+}

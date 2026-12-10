@@ -1,0 +1,68 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import {
+  getSiteConfig,
+  getPublishedCategories,
+  getPublishedProducts
+} from "../../lib/catalog.js";
+
+export function getStaticPaths() {
+  const categories = getPublishedCategories();
+  const allProducts = getPublishedProducts();
+  return categories.map((category) => ({
+    params: { slug: category.slug },
+    props: {
+      category,
+      categories,
+      products: allProducts.filter((p) => p.category === category.id)
+    }
+  }));
+}
+
+const site = getSiteConfig();
+const { category, categories, products } = Astro.props;
+---
+<BaseLayout
+  title={`${category.title} — ${site.brandName}`}
+  description={category.description}
+>
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Localização">
+      <a href="/">Início</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">{category.title}</span>
+    </nav>
+
+    <section class="section" style="padding-top: .75rem;">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Categoria</span>
+          <h1 style="font: normal clamp(1.85rem, 3.2vw, 2.55rem)/1.12 var(--serif); margin-top: .2rem;">
+            {category.title}
+          </h1>
+        </div>
+        <p class="section-sub">{category.description}</p>
+      </div>
+
+      <div class="category-bar" aria-label="Outras categorias">
+        <a class="cat-chip" href="/#catalogo">Todos</a>
+        {categories.map((cat) => (
+          <a
+            class:list={["cat-chip", { "is-active": cat.id === category.id }]}
+            href={`/categoria/${cat.slug}/`}
+            aria-current={cat.id === category.id ? "page" : undefined}
+          >
+            {cat.shortTitle} <span class="cat-count">{cat.productCount}</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="product-grid">
+        {products.map((product) => (
+          <ProductCard product={product} eager={true} />
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

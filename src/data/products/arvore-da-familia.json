@@ -1,0 +1,49 @@
+{
+  "slug": "arvore-da-familia",
+  "legacyHashes": ["peca-arvore-da-familia"],
+  "published": true,
+  "featured": true,
+  "order": 5,
+  "category": "arvores-natal",
+  "title": "Árvore da Família",
+  "shortDescription": "Suporte decorativo de mesa que reúne bolas com nomes dos familiares e patinhas dos animais de estimação.",
+  "description": "Composição familiar personalizada que permite juntar num único suporte decorativo as bolas com os nomes das pessoas da casa e as patinhas dedicadas aos cães ou gatos da família.",
+  "price": null,
+  "coverImage": {
+    "src": "/assets/foto-11.webp",
+    "preview": "/assets/capa-foto-11.webp",
+    "mini": "/assets/mini-foto-11.webp",
+    "width": 1114,
+    "height": 1500,
+    "alt": "Suporte decorativo com bola personalizada e duas patinhas com nomes"
+  },
+  "models": [],
+  "sizes": [],
+  "colors": [
+    { "id": "branco", "name": "Ornamentos em Branco", "hex": "#f3efe6", "galleryIndex": 0 },
+    { "id": "dourado", "name": "Ornamentos em Dourado", "hex": "#d6b36a", "galleryIndex": 2 }
+  ],
+  "finishes": [
+    {
+      "name": "Ornamentos em filamento brilhante",
+      "description": "Bolas e patinhas suspensas em acabamento branco cintilante ou dourado sobre suporte decorativo."
+    }
+  ],
+  "customization": {
+    "summary": "Combinação livre de bolas circulares (para pessoas) e patinhas (para cães ou gatos) no mesmo conjunto.",
+    "items": [
+      "Personalização de cada elemento suspenso com o respetivo nome.",
+      "Possibilidade de misturar bolas personalizadas e patinhas de animais.",
+      "Escolha da cor dos ornamentos (ex.: branco ou dourado)."
+    ],
+    "exampleNames": ["Tia Graça", "Kira", "Mike", "António"],
+    "disclaimer": "Os nomes visíveis nas fotografias são exemplos reais de conjuntos familiares personalizados."
+  },
+  "gallery": [
+    { "src": "/assets/foto-11.webp", "preview": "/assets/capa-foto-11.webp", "mini": "/assets/mini-foto-11.webp", "width": 1114, "height": 1500, "kind": "principal", "colorId": "branco", "alt": "Conjunto Árvore da Família em branco — exemplos Tia Graça, Kira e Mike" },
+    { "src": "/assets/foto-09.webp", "preview": "/assets/capa-foto-09.webp", "mini": "/assets/mini-foto-09.webp", "width": 1114, "height": 1500, "kind": "detalhe", "colorId": "branco", "alt": "Detalhe da bola e patinha suspensas em branco cintilante" },
+    { "src": "/assets/foto-17.webp", "preview": "/assets/capa-foto-17.webp", "mini": "/assets/mini-foto-17.webp", "width": 1000, "height": 1500, "kind": "detalhe", "colorId": "dourado", "alt": "Detalhe do conjunto em filamento dourado — exemplo António" }
+  ],
+  "reviews": [],
+  "relatedSlugs": ["arvore-encantada", "patinhas-personalizadas", "bolas-de-natal-personalizadas"]
+}

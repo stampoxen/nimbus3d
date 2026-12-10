@@ -1,0 +1,278 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProductGallery from "../../components/ProductGallery.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import InstagramNotice from "../../components/InstagramNotice.astro";
+import {
+  getSiteConfig,
+  getPublishedProducts,
+  getCategoryById,
+  getRelatedProducts
+} from "../../lib/catalog.js";
+
+export function getStaticPaths() {
+  return getPublishedProducts().map((product) => ({
+    params: { slug: product.slug },
+    props: { product }
+  }));
+}
+
+const site = getSiteConfig();
+const { product } = Astro.props;
+const category = getCategoryById(product.category);
+const related = getRelatedProducts(product);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": product.title,
+  "description": product.description,
+  "image": product.gallery.map((g) => g.src),
+  "brand": { "@type": "Brand", "name": site.brandName },
+  ...(category ? { "category": category.title } : {})
+};
+---
+<BaseLayout
+  title={`${product.title} — ${site.brandName}`}
+  description={product.shortDescription}
+  ogImage={product.coverImage.preview || product.coverImage.src}
+  ogType="product"
+  jsonLd={jsonLd}
+>
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Localização">
+      <a href="/">Início</a>
+      <span aria-hidden="true">›</span>
+      {category && (
+        <>
+          <a href={`/categoria/${category.slug}/`}>{category.shortTitle}</a>
+          <span aria-hidden="true">›</span>
+        </>
+      )}
+      <span aria-current="page">{product.title}</span>
+    </nav>
+
+    <div class="product-detail-layout">
+      <ProductGallery gallery={product.gallery} productTitle={product.title} />
+
+      <div class="product-summary">
+        <div>
+          {category && <span class="eyebrow">{category.title}</span>}
+          <h1>{product.title}</h1>
+          {product.price && <p class="product-price-lg">{product.price}</p>}
+        </div>
+
+        <p class="product-lead">{product.description}</p>
+
+        {product.models?.length > 0 && (
+          <div class="info-card">
+            <h2>Modelos disponíveis ({product.models.length})</h2>
+            <p style="font-size: .9rem; color: var(--muted);">
+              {product.models.map((m) => m.name).join(" · ")}
+            </p>
+            <div>
+              <a class="btn btn-subtle" href="#modelos">
+                Comparar modelos lado a lado ↓
+              </a>
+            </div>
+          </div>
+        )}
+
+        {product.sizes?.length > 0 && (
+          <div class="info-card">
+            <h2>Tamanhos e dimensões</h2>
+            <div class="sizes-grid">
+              {product.sizes.map((sz) => (
+                <div class="size-box">
+                  <span
+                    class:list={[
+                      "size-circle",
+                      sz.diameterCm >= 7 ? "size-circle-lg" : "size-circle-sm"
+                    ]}
+                    aria-hidden="true"
+                  >
+                    {sz.dimension}
+                  </span>
+                  <div class="size-meta">
+                    <strong>{sz.name} · {sz.dimension}</strong>
+                    <span>{sz.description}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {product.colors?.length > 0 && (
+          <div class="info-card">
+            <h2>Cores exemplificadas nas fotografias</h2>
+            <div class="color-chips" role="group" aria-label="Consultar exemplo por cor">
+              {product.colors.map((c) => (
+                <button
+                  type="button"
+                  class="color-chip"
+                  data-select-gallery={c.galleryIndex}
+                >
+                  <span
+                    class:list={["swatch-dot", { "swatch-dot-split": Boolean(c.secondaryHex) }]}
+                    style={`--sw:${c.hex};${c.secondaryHex ? `--sw2:${c.secondaryHex};` : ""}`}
+                    aria-hidden="true"
+                  />
+                  {c.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <InstagramNotice productTitle={product.title} />
+      </div>
+    </div>
+
+    {product.models?.length > 0 && (
+      <section id="modelos" class="models-section" aria-labelledby="modelos-title">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Comparação visual</span>
+            <h2 id="modelos-title">Modelos disponíveis</h2>
+          </div>
+          <p class="section-sub">Consulta lado a lado as diferenças entre cada desenho antes de indicares o modelo pretendido no Instagram.</p>
+        </div>
+
+        <div class="models-grid">
+          {product.models.map((model) => (
+            <article class="model-card">
+              <div class="model-media">
+                <img
+                  src={model.image}
+                  width="600"
+                  height="645"
+                  loading="lazy"
+                  decoding="async"
+                  alt={`${model.name} — ${product.title}`}
+                />
+                {model.badge && <span class="model-badge">{model.badge}</span>}
+              </div>
+              <div class="model-body">
+                <h3>{model.name}</h3>
+                <p>{model.description}</p>
+                {model.exampleNote && <p class="model-note">{model.exampleNote}</p>}
+                {typeof model.galleryIndex === "number" && product.gallery.length > 1 && (
+                  <div class="model-select-btn">
+                    <button
+                      type="button"
+                      class="btn-subtle"
+                      data-select-gallery={model.galleryIndex}
+                    >
+                      Ver exemplo na galeria ↑
+                    </button>
+                  </div>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="models-section" aria-labelledby="personalizacao-title">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Informação para encomenda</span>
+          <h2 id="personalizacao-title">Acabamentos e possibilidades de personalização</h2>
+        </div>
+      </div>
+
+      <div class="product-detail-layout" style="padding-block: .25rem 0;">
+        <div class="info-card">
+          <h2>Possibilidades de personalização</h2>
+          <p style="font-size: .93rem; color: var(--muted);">{product.customization.summary}</p>
+          {product.customization.items?.length > 0 && (
+            <ul class="custom-list">
+              {product.customization.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+          {product.customization.exampleNames?.length > 0 && (
+            <div>
+              <p class="eyebrow" style="margin-bottom: .45rem;">Exemplos reais nas fotografias</p>
+              <div class="example-tags">
+                {product.customization.exampleNames.map((name) => (
+                  <span class="example-tag">«{name}»</span>
+                ))}
+              </div>
+            </div>
+          )}
+          {product.customization.disclaimer && (
+            <p class="disclaimer-note">{product.customization.disclaimer}</p>
+          )}
+        </div>
+
+        {product.finishes?.length > 0 && (
+          <div class="info-card">
+            <h2>Acabamentos disponíveis</h2>
+            <ul class="finishes-list">
+              {product.finishes.map((fin) => (
+                <li>
+                  <strong>{fin.name}:</strong> {fin.description}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+
+    {product.reviews?.length > 0 && (
+      <section class="models-section" aria-labelledby="avaliacoes-title">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Clientes</span>
+            <h2 id="avaliacoes-title">Avaliações verificadas</h2>
+          </div>
+        </div>
+        <div class="models-grid">
+          {product.reviews.map((rev) => (
+            <blockquote class="info-card" style="margin: 0;">
+              <p>“{rev.comment}”</p>
+              <footer style="font-size: .85rem; font-weight: 700; color: var(--muted);">— {rev.author}</footer>
+            </blockquote>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {related.length > 0 && (
+      <section class="related-section" aria-labelledby="relacionados-title">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Continua a explorar</span>
+            <h2 id="relacionados-title">Produtos relacionados</h2>
+          </div>
+          <a class="btn btn-subtle" style="width: auto;" href="/#catalogo">Ver todo o catálogo →</a>
+        </div>
+        <div class="product-grid">
+          {related.map((rel) => (
+            <ProductCard product={rel} />
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+
+  <script>
+    const triggers = [...document.querySelectorAll("[data-select-gallery]")];
+    const colorChips = [...document.querySelectorAll(".color-chip[data-select-gallery]")];
+
+    triggers.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-select-gallery"));
+        if (btn.classList.contains("color-chip")) {
+          colorChips.forEach((c) => c.classList.toggle("is-selected", c === btn));
+        }
+        window.dispatchEvent(new CustomEvent("nimbus:select-photo", { detail: { index: idx } }));
+      });
+    });
+  </script>
+</BaseLayout>

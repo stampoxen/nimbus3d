@@ -1,0 +1,53 @@
+---
+import { getCategoryById } from "../lib/catalog.js";
+
+const { product, eager = false } = Astro.props;
+const category = getCategoryById(product.category);
+const href = `/produtos/${product.slug}/`;
+const cover = product.coverImage;
+const hasDistinctPreview = cover.preview && cover.preview !== cover.src;
+const srcset = hasDistinctPreview
+  ? `${cover.preview} 600w, ${cover.src} ${cover.width}w`
+  : undefined;
+const photoCount = product.gallery?.length ?? 1;
+const modelCount = product.models?.length ?? 0;
+---
+<article class="product-card" data-category={product.category}>
+  <a class="card-media" href={href} tabindex="-1" aria-hidden="true">
+    <img
+      src={cover.preview || cover.src}
+      srcset={srcset}
+      sizes="(max-width: 42rem) 46vw, (max-width: 64rem) 32vw, 290px"
+      width="600"
+      height={Math.round((600 * cover.height) / cover.width)}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      alt={cover.alt}
+    />
+    <div class="card-badges">
+      {modelCount > 1 && <span class="badge-pill badge-gold">{modelCount} modelos</span>}
+      {product.sizes?.length > 1 && <span class="badge-pill">{product.sizes.length} tamanhos</span>}
+      <span class="badge-pill">{photoCount} {photoCount === 1 ? "foto" : "fotos"}</span>
+    </div>
+  </a>
+  <div class="card-body">
+    {category && <span class="card-cat">{category.shortTitle}</span>}
+    <h3 class="card-title"><a href={href}>{product.title}</a></h3>
+    <p class="card-desc">{product.shortDescription}</p>
+    {product.price && <p class="card-price">{product.price}</p>}
+    {product.colors?.length > 0 && (
+      <div class="swatch-dots" aria-label="Cores exemplificadas">
+        {product.colors.map((c) => (
+          <span
+            class:list={["swatch-dot", { "swatch-dot-split": Boolean(c.secondaryHex) }]}
+            style={`--sw:${c.hex};${c.secondaryHex ? `--sw2:${c.secondaryHex};` : ""}`}
+            title={c.name}
+          />
+        ))}
+      </div>
+    )}
+    <div class="card-footer">
+      <a class="btn btn-primary card-btn" href={href}>Ver produto</a>
+    </div>
+  </div>
+</article>

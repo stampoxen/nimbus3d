@@ -1,4 +1,6 @@
-# Saída gerada e estado local do Netlify
+# Saída gerada, dependências Node/Astro e estado local do Netlify
+/node_modules/
+/.astro/
 /dist/
 /.nimbus-build-*/
 /.netlify/

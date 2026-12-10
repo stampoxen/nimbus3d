@@ -1,11 +1,14 @@
-Nimbus 3D Print — Atelier Encantado de Impressão 3D (Etapa 4).
+Nimbus 3D Print — Catálogo Comercial em Astro SSG (Etapa 5).
 
-Compilação local:
-  python scripts/build.py
+Comandos principais:
+  npm run dev     # Servidor local de desenvolvimento
+  npm run build   # Compila páginas estáticas em dist/ e valida integridade
 
-A saída pública é gerada em dist/ (configurada em netlify.toml).
-Em products.js:
-  - CONFIG.season: "natal" (logótipo com elementos natalícios) ou "anual" (logótipo base).
-  - CONFIG.instagram: definir o URL oficial quando disponível.
+Configuração central e produtos:
+  - src/data/site.json         # Marca, época ("natal" | "anual") e URL oficial do Instagram
+  - src/data/categories.json   # Famílias de produtos (published: true | false)
+  - src/data/products/*.json   # Fichas de produto, modelos, tamanhos, cores e galerias
 
-As 27 fotografias originais em assets/ devem permanecer intactas. Confirme autorização antes de publicar nomes de clientes e empresas em produção.
+Imagens:
+  - public/assets/                       # 27 fotografias originais preservadas + derivados + logótipos
+  - public/assets/catalogo/<familia>/    # Estrutura organizada (principal, modelos, ambiente, detalhe)
