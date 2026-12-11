@@ -12,11 +12,12 @@ const site = getSiteConfig();
 const products = getPublishedProducts();
 const categories = getPublishedCategories();
 const legacyMap = getLegacyHashMap();
+const tickerUnit = "A MAGIA GANHA FORMA ✳ PERSONALIZADO PARA TI ✳ CRIADO EM PORTUGAL ✳ ";
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  "name": `${site.brandName} — Catálogo`,
+  "name": "Nimbus3Dprint — Natal Encantado",
   "itemListElement": products.map((p, idx) => ({
     "@type": "ListItem",
     "position": idx + 1,
@@ -26,93 +27,102 @@ const jsonLd = {
 };
 ---
 <BaseLayout
-  title={`${site.brandName} — Catálogo de Peças Personalizadas em Impressão 3D`}
-  description="Catálogo oficial da Nimbus 3D Print. Consulta bolas de Natal personalizadas, bolas de duas cores, patinhas de cão e gato e árvores decorativas em impressão 3D."
+  title="Nimbus3Dprint — Objetos com significado"
+  description="Objetos extraordinários para momentos especiais. Criados camada a camada, com um toque de magia."
   jsonLd={jsonLd}
 >
-  <section class="hero-band" aria-labelledby="hero-title">
-    <div class="hero-stars" aria-hidden="true"></div>
-    <div class="wrap hero-compact">
-      <div class="hero-copy">
-        <span class="eyebrow eyebrow-light">✧ Impressão 3D personalizada · Portugal</span>
-        <h1 id="hero-title">Peças com magia própria, <em>feitas com o teu nome.</em></h1>
-        <p class="hero-lead">{site.heroLead}</p>
-      </div>
-      <div class="hero-actions">
-        <a class="btn btn-gold" href="#catalogo">Ver produtos ↓</a>
-        <a class="btn btn-outline-light" href="#como-encomendar">Como encomendar</a>
-      </div>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><i></i> ATELIER DE CRIAÇÃO · PORTUGAL</div>
+      <h1>Onde a magia<br />ganha <em>forma.</em></h1>
+      <p>Objetos extraordinários para momentos especiais. Criados camada a camada, com um toque de magia.</p>
+      <a class="pill primary" href="#colecao">Descobrir coleção <span>↘</span></a>
+    </div>
+    <div class="hero-art">
+      <div class="orbit"></div>
+      <div class="sigil" aria-hidden="true">✧ · ✦ · ☾ · ✦ · ✧</div>
+      <img
+        src="/assets/arvore-05.webp"
+        width="1080"
+        height="1350"
+        fetchpriority="high"
+        alt="Árvore de Natal personalizada Dora"
+      />
+      <span class="art-label">01 / NATAL ENCANTADO</span>
+      <span class="art-note">UM TOQUE<br />DE MAGIA.</span>
     </div>
   </section>
 
-  <section id="catalogo" class="section" aria-labelledby="catalogo-title">
-    <div class="wrap">
-      <div class="catalog-top">
-        <h2 id="catalogo-title">Catálogo</h2>
-        <div class="category-bar" role="group" aria-label="Filtrar produtos por categoria">
-          <button type="button" class="cat-chip" data-cat-filter="all" aria-pressed="true">
-            Todos <span class="cat-count">{products.length}</span>
-          </button>
-          {categories.map((cat) => (
-            <button type="button" class="cat-chip" data-cat-filter={cat.id} aria-pressed="false">
-              {cat.shortTitle} <span class="cat-count">{cat.productCount}</span>
-            </button>
-          ))}
-        </div>
-      </div>
+  <div class="ticker" aria-hidden="true">
+    <div>{tickerUnit}{tickerUnit}{tickerUnit}{tickerUnit}</div>
+  </div>
 
-      <p id="filter-status" class="sr-only" aria-live="polite">{products.length} produtos visíveis</p>
-
-      <div class="product-grid" id="catalog-grid">
-        {products.map((product, index) => (
-          <ProductCard product={product} eager={index < 3} />
-        ))}
+  <section id="colecao" class="section">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">01 / A COLEÇÃO</div>
+        <h2>Natal <em>Encantado.</em></h2>
       </div>
+      <p>Objetos que contam a tua história.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Categorias">
+      <button type="button" class="active" data-cat-filter="all" aria-pressed="true">Todos</button>
+      {categories.map((cat) => (
+        <button type="button" data-cat-filter={cat.id} aria-pressed="false">
+          {cat.shortTitle}
+        </button>
+      ))}
+    </div>
+
+    <p id="filter-status" class="sr-only" aria-live="polite">{products.length} produtos visíveis</p>
+
+    <div class="products" id="catalog-grid">
+      {products.map((product, index) => (
+        <ProductCard product={product} eager={index < 4} index={index} />
+      ))}
+    </div>
+
+    <nav class="category-links" aria-label="Páginas de categorias">
+      <span class="category-links-label">Explorar categorias:</span>
+      {categories.map((cat) => (
+        <a href={`/categoria/${cat.slug}/`}>{cat.shortTitle} ↗</a>
+      ))}
+    </nav>
+  </section>
+
+  <section id="atelier" class="atelier reveal">
+    <div class="atelier-art">
+      <img
+        src="/assets/capa-foto-08.webp"
+        srcset="/assets/capa-foto-08.webp 600w, /assets/foto-08.webp 1114w"
+        sizes="(max-width: 760px) 86vw, 42vw"
+        width="1114"
+        height="1500"
+        loading="lazy"
+        decoding="async"
+        alt="Bolas de Natal personalizadas"
+      />
+    </div>
+    <div>
+      <div class="eyebrow">02 / O ATELIER</div>
+      <h2>Da imaginação<br />à <em>magia.</em></h2>
+      <p>Acreditamos que os pequenos detalhes fazem a diferença. Cada peça nasce de uma ideia e ganha forma através da impressão 3D.</p>
+      <a href="#contacto" class="pill">Conhecer a marca ↗</a>
     </div>
   </section>
 
-  <section id="categorias" class="section section-tight" aria-labelledby="categorias-title">
-    <div class="wrap">
-      <h2 id="categorias-title" class="section-title-sm">Categorias</h2>
-      <div class="category-grid">
-        {categories.map((cat) => (
-          <a class="category-card" href={`/categoria/${cat.slug}/`}>
-            <div>
-              <h3>{cat.shortTitle}</h3>
-              <p>{cat.description}</p>
-            </div>
-            <span class="category-link-label">
-              {cat.productCount} {cat.productCount === 1 ? "produto" : "produtos"} →
-            </span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section id="como-encomendar" class="section order-band" aria-labelledby="encomendar-title">
-    <div class="wrap">
-      <h2 id="encomendar-title" class="section-title-sm" style="color: var(--ivory);">Como encomendar</h2>
-      <div class="steps-grid">
-        {site.orderSteps.map((step) => (
-          <div class="step-card">
-            <span class="step-num" aria-hidden="true">{step.number}</span>
-            <div>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-      <div class="ig-bar">
-        <p>{site.instagramPendingNote}</p>
-        {site.hasInstagram && (
-          <a class="btn btn-gold" href={site.instagramUrl} target="_blank" rel="noopener noreferrer">
-            Abrir Instagram ↗
-          </a>
-        )}
-      </div>
-    </div>
+  <section id="contacto" class="contact reveal">
+    <div class="eyebrow">03 / VAMOS CONVERSAR</div>
+    <h2>Algo especial<br /><em>em mente?</em></h2>
+    <p>Acompanha os nossos projetos e novidades no Instagram.</p>
+    {site.hasInstagram ? (
+      <a id="instagram" class="pill primary" href={site.instagramUrl} target="_blank" rel="noopener noreferrer">
+        Instagram ↗
+      </a>
+    ) : (
+      <small id="contact-note">{site.instagramPendingNote}</small>
+    )}
   </section>
 
   <script is:inline define:vars={{ legacyMap }}>
@@ -120,19 +130,25 @@ const jsonLd = {
       const key = window.location.hash.slice(1);
       if (legacyMap[key]) {
         window.location.replace(legacyMap[key]);
+      } else if (key === "catalogo") {
+        document.getElementById("colecao")?.scrollIntoView();
       }
     }
   </script>
 
   <script>
     const filterBtns = [...document.querySelectorAll("[data-cat-filter]")];
-    const productCards = [...document.querySelectorAll("#catalog-grid .product-card")];
+    const productCards = [...document.querySelectorAll("#catalog-grid .product")];
     const statusEl = document.querySelector("#filter-status");
 
     filterBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         const target = btn.getAttribute("data-cat-filter");
-        filterBtns.forEach((other) => other.setAttribute("aria-pressed", String(other === btn)));
+        filterBtns.forEach((other) => {
+          const isCurrent = other === btn;
+          other.classList.toggle("active", isCurrent);
+          other.setAttribute("aria-pressed", String(isCurrent));
+        });
         let count = 0;
         productCards.forEach((card) => {
           const show = target === "all" || card.getAttribute("data-category") === target;

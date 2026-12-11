@@ -1,27 +1,11 @@
 ---
-import { getSiteConfig } from "../lib/catalog.js";
-const site = getSiteConfig();
 ---
 <header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand-link" href="/" aria-label={`${site.brandName} — página inicial`}>
-      <img
-        class="brand-img"
-        src={site.logo.src}
-        width={site.logo.width}
-        height={site.logo.height}
-        alt={site.brandName}
-      />
-    </a>
-    <nav class="main-nav" aria-label="Principal">
-      <a href="/#catalogo">Catálogo</a>
-      <a href="/#categorias">Categorias</a>
-      <a href="/#como-encomendar">Encomendas</a>
-      {site.hasInstagram && (
-        <a class="nav-ig" href={site.instagramUrl} target="_blank" rel="noopener noreferrer">
-          Instagram ↗
-        </a>
-      )}
-    </nav>
-  </div>
+  <a class="logo" href="/">Nimbus<span>3Dprint</span></a>
+  <nav aria-label="Principal">
+    <a href="/#colecao">Coleção</a>
+    <a href="/#atelier">Atelier</a>
+    <a href="/#contacto">Contacto ↗</a>
+  </nav>
+  <a class="pill top" href="/#colecao">Explorar</a>
 </header>

@@ -6,8 +6,8 @@ import { getSiteConfig } from "../lib/catalog.js";
 
 const site = getSiteConfig();
 const {
-  title = `${site.brandName} — Catálogo de Impressão 3D Personalizada`,
-  description = "Consulta modelos, tamanhos, cores e fotografias reais de peças personalizadas em impressão 3D pela Nimbus 3D Print.",
+  title = "Nimbus3Dprint — Objetos com significado",
+  description = "Objetos extraordinários para momentos especiais. Criados camada a camada, com um toque de magia, pela Nimbus3Dprint.",
   ogImage = "/assets/og-nimbus.jpg",
   ogType = "website",
   jsonLd = null
@@ -18,7 +18,7 @@ const {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0e142d">
+  <meta name="theme-color" content="#090d1c">
   <meta name="description" content={description}>
   <title>{title}</title>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
@@ -35,10 +35,85 @@ const {
 </head>
 <body id="topo">
   <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
+  <canvas id="stars" aria-hidden="true"></canvas>
   <Header />
   <main id="conteudo">
     <slot />
   </main>
   <Footer />
+
+  <script>
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.remove("pending");
+              obs.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => {
+        el.classList.add("pending");
+        obs.observe(el);
+      });
+    }
+
+    (() => {
+      const canvas = document.querySelector("#stars");
+      if (!(canvas instanceof HTMLCanvasElement) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      let w = 0;
+      let h = 0;
+      let stars = [];
+      let rafId = 0;
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        const count = Math.min(110, Math.floor((w * h) / 9000));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.5 + 0.3,
+          v: Math.random() * 0.22 + 0.05,
+          p: Math.random() * 6.28
+        }));
+      }
+
+      function frame(t) {
+        if (document.hidden) {
+          rafId = 0;
+          return;
+        }
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = "#f5d894";
+        for (const s of stars) {
+          s.y -= s.v;
+          if (s.y < 0) s.y = h;
+          ctx.globalAlpha = 0.15 + 0.55 * (0.5 + 0.5 * Math.sin(t * 0.001 + s.p));
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        rafId = requestAnimationFrame(frame);
+      }
+
+      resize();
+      window.addEventListener("resize", resize, { passive: true });
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && !rafId) {
+          rafId = requestAnimationFrame(frame);
+        }
+      });
+      rafId = requestAnimationFrame(frame);
+    })();
+  </script>
 </body>
 </html>

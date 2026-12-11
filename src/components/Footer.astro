@@ -1,47 +1,8 @@
 ---
-import { getSiteConfig, getPublishedCategories } from "../lib/catalog.js";
-const site = getSiteConfig();
-const categories = getPublishedCategories();
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <img
-          class="footer-logo"
-          src={site.logo.src}
-          width={site.logo.width}
-          height={site.logo.height}
-          loading="lazy"
-          alt={site.brandName}
-        />
-        <p>{site.shortSubtitle}</p>
-      </div>
-      <div>
-        <p class="footer-heading">Categorias</p>
-        <div class="footer-links">
-          {categories.map((cat) => (
-            <a href={`/categoria/${cat.slug}/`}>{cat.title}</a>
-          ))}
-        </div>
-      </div>
-      <div>
-        <p class="footer-heading">Encomendas</p>
-        {site.hasInstagram ? (
-          <div class="footer-links">
-            <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer">
-              Encomendar pelo Instagram ↗
-            </a>
-          </div>
-        ) : (
-          <p>{site.instagramPendingNote}</p>
-        )}
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© {year} {site.brandName}</span>
-      <a href="#topo">Voltar ao topo ↑</a>
-    </div>
-  </div>
+  <a class="logo" href="/">Nimbus<span>3Dprint</span></a>
+  <span>© {year} Nimbus3Dprint · Montra digital</span>
+  <a class="footer-top" href="#topo">Voltar ao topo ↑</a>
 </footer>

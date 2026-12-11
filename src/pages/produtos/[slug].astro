@@ -39,7 +39,7 @@ const jsonLd = {
   ogType="product"
   jsonLd={jsonLd}
 >
-  <div class="wrap pdp-wrap">
+  <div class="page-shell pdp-wrap">
     <nav class="breadcrumb" aria-label="Localização">
       <a href="/">Início</a>
       {category && (
@@ -150,12 +150,12 @@ const jsonLd = {
     {related.length > 0 && (
       <section class="pdp-related" aria-labelledby="relacionados-title">
         <div class="pdp-related-head">
-          <h2 id="relacionados-title">Produtos relacionados</h2>
-          <a href="/#catalogo">Ver catálogo →</a>
+          <h2 id="relacionados-title">Produtos <em>relacionados.</em></h2>
+          <a href="/#colecao">Ver coleção →</a>
         </div>
         <div class="related-grid">
-          {related.map((rel) => (
-            <ProductCard product={rel} compact={true} />
+          {related.map((rel, index) => (
+            <ProductCard product={rel} compact={true} index={index} />
           ))}
         </div>
       </section>

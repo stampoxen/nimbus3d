@@ -27,40 +27,38 @@ const { category, categories, products } = Astro.props;
   title={`${category.title} — ${site.brandName}`}
   description={category.description}
 >
-  <div class="wrap">
+  <div class="page-shell category-page">
     <nav class="breadcrumb" aria-label="Localização">
       <a href="/">Início</a>
-      <span aria-hidden="true">›</span>
-      <span aria-current="page">{category.title}</span>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{category.shortTitle}</span>
     </nav>
 
-    <section class="section" style="padding-top: .75rem;">
+    <section class="category-section">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Categoria</span>
-          <h1 style="font: normal clamp(1.85rem, 3.2vw, 2.55rem)/1.12 var(--serif); margin-top: .2rem;">
-            {category.title}
-          </h1>
+          <div class="eyebrow"><i></i> CATEGORIA · NATAL ENCANTADO</div>
+          <h1 class="category-title">{category.title}</h1>
         </div>
-        <p class="section-sub">{category.description}</p>
+        <p>{category.description}</p>
       </div>
 
-      <div class="category-bar" aria-label="Outras categorias">
-        <a class="cat-chip" href="/#catalogo">Todos</a>
+      <div class="filters" aria-label="Outras categorias">
+        <a href="/#colecao">Todos</a>
         {categories.map((cat) => (
           <a
-            class:list={["cat-chip", { "is-active": cat.id === category.id }]}
+            class:list={[{ active: cat.id === category.id }]}
             href={`/categoria/${cat.slug}/`}
             aria-current={cat.id === category.id ? "page" : undefined}
           >
-            {cat.shortTitle} <span class="cat-count">{cat.productCount}</span>
+            {cat.shortTitle}
           </a>
         ))}
       </div>
 
-      <div class="product-grid">
-        {products.map((product) => (
-          <ProductCard product={product} eager={true} />
+      <div class="products">
+        {products.map((product, index) => (
+          <ProductCard product={product} eager={true} index={index} />
         ))}
       </div>
     </section>

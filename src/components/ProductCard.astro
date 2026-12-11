@@ -1,8 +1,5 @@
 ---
-import { getCategoryById } from "../lib/catalog.js";
-
-const { product, eager = false, compact = false } = Astro.props;
-const category = getCategoryById(product.category);
+const { product, eager = false, compact = false, index = 0 } = Astro.props;
 const href = `/produtos/${product.slug}/`;
 const cover = product.coverImage;
 const hasDistinctPreview = cover.preview && cover.preview !== cover.src;
@@ -11,42 +8,28 @@ const srcset = hasDistinctPreview
   : undefined;
 const modelCount = product.models?.length ?? 0;
 ---
-<article class:list={["product-card", { "product-card-compact": compact }]} data-category={product.category}>
-  <a class="card-media" href={href} tabindex="-1" aria-hidden="true">
+<a
+  class:list={["product", { "product-compact": compact }]}
+  href={href}
+  data-category={product.category}
+  style={`animation-delay:${index * 70}ms`}
+>
+  <div class="product-image">
     <img
       src={cover.preview || cover.src}
       srcset={srcset}
-      sizes="(max-width: 42rem) 46vw, (max-width: 64rem) 31vw, 275px"
+      sizes="(max-width: 760px) 46vw, 24vw"
       width="600"
       height={Math.round((600 * cover.height) / cover.width)}
       loading={eager ? "eager" : "lazy"}
-      decoding="async"
       alt={cover.alt}
     />
     {modelCount > 1 && (
-      <span class="card-pill">{modelCount} modelos</span>
+      <span class="product-badge">{modelCount} modelos</span>
     )}
-  </a>
-  <div class="card-body">
-    {category && !compact && <span class="card-cat">{category.shortTitle}</span>}
-    <h3 class="card-title"><a href={href}>{product.title}</a></h3>
-    {!compact && <p class="card-desc">{product.shortDescription}</p>}
-    <div class="card-meta-row">
-      {product.colors?.length > 0 && (
-        <div class="swatch-dots" aria-label="Cores disponíveis">
-          {product.colors.map((c) => (
-            <span
-              class:list={["swatch-dot", { "swatch-dot-split": Boolean(c.secondaryHex) }]}
-              style={`--sw:${c.hex};${c.secondaryHex ? `--sw2:${c.secondaryHex};` : ""}`}
-              title={c.name}
-            />
-          ))}
-        </div>
-      )}
-      {product.price && <span class="card-price">{product.price}</span>}
-    </div>
-    <div class="card-footer">
-      <a class="btn btn-primary card-btn" href={href}>Ver produto</a>
-    </div>
+    <b aria-hidden="true">↗</b>
   </div>
-</article>
+  <h3>{product.title}</h3>
+  {!compact && <small>{product.shortDescription}</small>}
+  {product.price && <span class="product-price">{product.price}</span>}
+</a>
