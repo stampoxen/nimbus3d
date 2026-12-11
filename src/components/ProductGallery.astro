@@ -3,42 +3,54 @@ const { gallery = [], productTitle = "" } = Astro.props;
 const first = gallery[0];
 const firstHasPreview = first.preview && first.preview !== first.src;
 ---
-<div class="gallery-panel" data-product-gallery data-photos={JSON.stringify(gallery)}>
-  <div class="gallery-frame" data-gallery-stage>
+<div class="pdp-gallery" data-product-gallery data-photos={JSON.stringify(gallery)}>
+  <div class="gallery-stage" data-gallery-stage>
     <img
       data-gallery-main
       src={first.preview || first.src}
       srcset={firstHasPreview ? `${first.preview} 600w, ${first.src} ${first.width}w` : undefined}
-      sizes="(max-width: 60rem) 92vw, 540px"
+      sizes="(max-width: 56rem) 94vw, 520px"
       width={first.width}
       height={first.height}
       fetchpriority="high"
       alt={first.alt || productTitle}
     />
+
+    {gallery.length > 1 && (
+      <>
+        <button type="button" class="gallery-arrow gallery-arrow-prev" data-gallery-prev aria-label="Fotografia anterior">‹</button>
+        <button type="button" class="gallery-arrow gallery-arrow-next" data-gallery-next aria-label="Fotografia seguinte">›</button>
+        <span class="gallery-counter" data-gallery-count aria-live="polite">1 / {gallery.length}</span>
+      </>
+    )}
+
+    <a
+      class="gallery-zoom"
+      data-gallery-orig
+      href={first.src}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Ver fotografia original em tamanho completo"
+      title="Abrir fotografia original"
+    >
+      ↗
+    </a>
   </div>
 
   {gallery.length > 1 && (
-    <div class="gallery-bar">
-      <button type="button" class="gallery-nav-btn" data-gallery-prev aria-label="Fotografia anterior">←</button>
-      <span class="gallery-count" data-gallery-count aria-live="polite">1 / {gallery.length}</span>
-      <button type="button" class="gallery-nav-btn" data-gallery-next aria-label="Fotografia seguinte">→</button>
-    </div>
-  )}
-
-  {gallery.length > 1 && (
-    <div class="gallery-thumbs" role="group" aria-label="Miniaturas da galeria">
+    <div class="gallery-strip" role="group" aria-label="Selecionar fotografia">
       {gallery.map((photo, index) => (
         <button
           type="button"
-          class="thumb-btn"
+          class="strip-thumb"
           data-gallery-thumb={index}
           aria-current={index === 0 ? "true" : "false"}
-          aria-label={`Ver fotografia ${index + 1} de ${gallery.length}`}
+          aria-label={`Fotografia ${index + 1} de ${gallery.length}`}
         >
           <img
             src={photo.mini || photo.preview || photo.src}
-            width="52"
-            height="52"
+            width="48"
+            height="48"
             loading={index < 6 ? "eager" : "lazy"}
             decoding="async"
             alt=""
@@ -47,13 +59,6 @@ const firstHasPreview = first.preview && first.preview !== first.src;
       ))}
     </div>
   )}
-
-  <div class="gallery-caption-row">
-    <span data-gallery-caption>{first.alt}</span>
-    <a class="orig-link" data-gallery-orig href={first.src} target="_blank" rel="noopener noreferrer">
-      Ver original ↗
-    </a>
-  </div>
 </div>
 
 <script>
@@ -62,11 +67,10 @@ const firstHasPreview = first.preview && first.preview !== first.src;
     if (!photos.length) return;
     const mainImg = root.querySelector("[data-gallery-main]");
     const countEl = root.querySelector("[data-gallery-count]");
-    const captionEl = root.querySelector("[data-gallery-caption]");
     const origEl = root.querySelector("[data-gallery-orig]");
     const stageEl = root.querySelector("[data-gallery-stage]");
     const thumbBtns = [...root.querySelectorAll("[data-gallery-thumb]")];
-    const thumbsWrap = root.querySelector(".gallery-thumbs");
+    const stripEl = root.querySelector(".gallery-strip");
     let current = 0;
 
     function selectPhoto(nextIndex) {
@@ -79,16 +83,15 @@ const firstHasPreview = first.preview && first.preview !== first.src;
       mainImg.height = item.height;
       mainImg.alt = item.alt || "";
       if (countEl) countEl.textContent = `${current + 1} / ${photos.length}`;
-      if (captionEl) captionEl.textContent = item.alt || "";
       if (origEl) origEl.href = item.src;
 
       thumbBtns.forEach((btn, idx) => {
         btn.setAttribute("aria-current", String(idx === current));
       });
       const activeThumb = thumbBtns[current];
-      if (activeThumb && thumbsWrap) {
-        const left = activeThumb.offsetLeft - (thumbsWrap.clientWidth - activeThumb.offsetWidth) / 2;
-        thumbsWrap.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+      if (activeThumb && stripEl) {
+        const left = activeThumb.offsetLeft - (stripEl.clientWidth - activeThumb.offsetWidth) / 2;
+        stripEl.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
       }
     }
 
@@ -115,7 +118,7 @@ const firstHasPreview = first.preview && first.preview !== first.src;
       activeSwipe = false;
       const dx = e.clientX - sx;
       const dy = e.clientY - sy;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+      if (Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy) * 1.35) {
         selectPhoto(current + (dx < 0 ? 1 : -1));
       }
     });

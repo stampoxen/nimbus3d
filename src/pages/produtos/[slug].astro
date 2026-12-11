@@ -39,207 +39,123 @@ const jsonLd = {
   ogType="product"
   jsonLd={jsonLd}
 >
-  <div class="wrap">
+  <div class="wrap pdp-wrap">
     <nav class="breadcrumb" aria-label="Localização">
       <a href="/">Início</a>
-      <span aria-hidden="true">›</span>
       {category && (
         <>
+          <span aria-hidden="true">/</span>
           <a href={`/categoria/${category.slug}/`}>{category.shortTitle}</a>
-          <span aria-hidden="true">›</span>
         </>
       )}
-      <span aria-current="page">{product.title}</span>
     </nav>
 
-    <div class="product-detail-layout">
+    <div class="pdp-grid">
+      <!-- 1. Galeria de fotografias reais -->
       <ProductGallery gallery={product.gallery} productTitle={product.title} />
 
-      <div class="product-summary">
-        <div>
-          {category && <span class="eyebrow">{category.title}</span>}
+      <div class="pdp-info">
+        <!-- 2. Nome do produto (+ slot de preço preparado) -->
+        <div class="pdp-header">
           <h1>{product.title}</h1>
-          {product.price && <p class="product-price-lg">{product.price}</p>}
+          {product.price && <p class="pdp-price">{product.price}</p>}
         </div>
 
-        <p class="product-lead">{product.description}</p>
+        <!-- 3. Descrição comercial curta (máx. 2 frases) -->
+        <p class="pdp-desc">{product.description}</p>
 
+        <!-- 4. Modelos disponíveis (apenas imagem em branco + nome do modelo) -->
         {product.models?.length > 0 && (
-          <div class="info-card">
-            <h2>Modelos disponíveis ({product.models.length})</h2>
-            <p style="font-size: .9rem; color: var(--muted);">
-              {product.models.map((m) => m.name).join(" · ")}
-            </p>
-            <div>
-              <a class="btn btn-subtle" href="#modelos">
-                Comparar modelos lado a lado ↓
-              </a>
+          <section class="pdp-block" aria-labelledby="pdp-modelos">
+            <h2 id="pdp-modelos" class="pdp-label">Modelos disponíveis</h2>
+            <div class="pdp-models" data-count={product.models.length}>
+              {product.models.map((model) => (
+                <figure class="pdp-model-item">
+                  <div class="pdp-model-thumb">
+                    <img
+                      src={model.image}
+                      width={model.width || 1200}
+                      height={model.height || 1200}
+                      loading="eager"
+                      decoding="async"
+                      alt={model.name}
+                    />
+                  </div>
+                  <figcaption>{model.name}</figcaption>
+                </figure>
+              ))}
             </div>
-          </div>
+          </section>
         )}
 
+        <!-- 5. Tamanhos disponíveis (caixas compactas) -->
         {product.sizes?.length > 0 && (
-          <div class="info-card">
-            <h2>Tamanhos e dimensões</h2>
-            <div class="sizes-grid">
+          <section class="pdp-block" aria-labelledby="pdp-tamanhos">
+            <h2 id="pdp-tamanhos" class="pdp-label">Tamanhos disponíveis</h2>
+            <div class="pdp-sizes">
               {product.sizes.map((sz) => (
-                <div class="size-box">
-                  <span
-                    class:list={[
-                      "size-circle",
-                      sz.diameterCm >= 7 ? "size-circle-lg" : "size-circle-sm"
-                    ]}
-                    aria-hidden="true"
-                  >
-                    {sz.dimension}
-                  </span>
-                  <div class="size-meta">
-                    <strong>{sz.name} · {sz.dimension}</strong>
-                    <span>{sz.description}</span>
-                  </div>
+                <div class="pdp-size-box">
+                  <strong>{sz.dimension}</strong>
+                  <span>{sz.name}</span>
                 </div>
               ))}
             </div>
-          </div>
+            {product.sizeNote && <p class="pdp-hint">{product.sizeNote}</p>}
+          </section>
         )}
 
+        <!-- 6. Cores disponíveis (amostras visuais informativas) -->
         {product.colors?.length > 0 && (
-          <div class="info-card">
-            <h2>Cores disponíveis</h2>
-            <ul class="color-list">
+          <section class="pdp-block" aria-labelledby="pdp-cores">
+            <h2 id="pdp-cores" class="pdp-label">Cores disponíveis</h2>
+            <ul class="pdp-colors">
               {product.colors.map((c) => (
-                <li class="color-item">
+                <li class="pdp-color-item">
                   <span
-                    class:list={["swatch-dot", { "swatch-dot-split": Boolean(c.secondaryHex) }]}
+                    class:list={["pdp-color-circle", { "pdp-color-split": Boolean(c.secondaryHex) }]}
                     style={`--sw:${c.hex};${c.secondaryHex ? `--sw2:${c.secondaryHex};` : ""}`}
                     aria-hidden="true"
                   />
-                  <span>{c.name}</span>
+                  <span class="pdp-color-name">{c.name}</span>
                 </li>
               ))}
             </ul>
-          </div>
+          </section>
         )}
 
-        <InstagramNotice productTitle={product.title} />
+        <!-- 7. Acabamentos disponíveis -->
+        {product.finishesText && (
+          <section class="pdp-block pdp-text-block" aria-labelledby="pdp-acabamentos">
+            <h2 id="pdp-acabamentos" class="pdp-label">Acabamentos</h2>
+            <p>{product.finishesText}</p>
+          </section>
+        )}
+
+        <!-- 8. Personalização (resumida em 1–2 frases) -->
+        {product.customizationText && (
+          <section class="pdp-block pdp-text-block" aria-labelledby="pdp-personalizacao">
+            <h2 id="pdp-personalizacao" class="pdp-label">Personalização</h2>
+            <p>{product.customizationText}</p>
+          </section>
+        )}
+
+        <!-- 9. Encomendas pelo Instagram -->
+        <div class="pdp-cta-wrap">
+          <InstagramNotice />
+        </div>
       </div>
     </div>
 
-    {product.models?.length > 0 && (
-      <section id="modelos" class="models-section" aria-labelledby="modelos-title">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">Comparação visual</span>
-            <h2 id="modelos-title">Modelos disponíveis</h2>
-          </div>
-          <p class="section-sub">Consulta lado a lado as diferenças entre cada desenho antes de indicares o modelo pretendido no Instagram.</p>
-        </div>
-
-        <div class="models-grid" data-count={product.models.length}>
-          {product.models.map((model) => (
-            <article class="model-card">
-              <div class="model-media">
-                <img
-                  src={model.image}
-                  width={model.width || 1200}
-                  height={model.height || 1200}
-                  loading="lazy"
-                  decoding="async"
-                  alt={`${model.name} — ${product.title}`}
-                />
-                {model.badge && <span class="model-badge">{model.badge}</span>}
-              </div>
-              <div class="model-body">
-                <h3>{model.name}</h3>
-                <p>{model.description}</p>
-                {model.exampleNote && <p class="model-note">{model.exampleNote}</p>}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-    )}
-
-    <section class="models-section" aria-labelledby="personalizacao-title">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">Informação para encomenda</span>
-          <h2 id="personalizacao-title">Acabamentos e possibilidades de personalização</h2>
-        </div>
-      </div>
-
-      <div class="product-detail-layout" style="padding-block: .25rem 0;">
-        <div class="info-card">
-          <h2>Possibilidades de personalização</h2>
-          <p style="font-size: .93rem; color: var(--muted);">{product.customization.summary}</p>
-          {product.customization.items?.length > 0 && (
-            <ul class="custom-list">
-              {product.customization.items.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-          )}
-          {product.customization.exampleNames?.length > 0 && (
-            <div>
-              <p class="eyebrow" style="margin-bottom: .45rem;">Exemplos reais nas fotografias</p>
-              <div class="example-tags">
-                {product.customization.exampleNames.map((name) => (
-                  <span class="example-tag">«{name}»</span>
-                ))}
-              </div>
-            </div>
-          )}
-          {product.customization.disclaimer && (
-            <p class="disclaimer-note">{product.customization.disclaimer}</p>
-          )}
-        </div>
-
-        {product.finishes?.length > 0 && (
-          <div class="info-card">
-            <h2>Acabamentos disponíveis</h2>
-            <ul class="finishes-list">
-              {product.finishes.map((fin) => (
-                <li>
-                  <strong>{fin.name}:</strong> {fin.description}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </div>
-    </section>
-
-    {product.reviews?.length > 0 && (
-      <section class="models-section" aria-labelledby="avaliacoes-title">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">Clientes</span>
-            <h2 id="avaliacoes-title">Avaliações verificadas</h2>
-          </div>
-        </div>
-        <div class="models-grid">
-          {product.reviews.map((rev) => (
-            <blockquote class="info-card" style="margin: 0;">
-              <p>“{rev.comment}”</p>
-              <footer style="font-size: .85rem; font-weight: 700; color: var(--muted);">— {rev.author}</footer>
-            </blockquote>
-          ))}
-        </div>
-      </section>
-    )}
-
+    <!-- 10. Produtos relacionados -->
     {related.length > 0 && (
-      <section class="related-section" aria-labelledby="relacionados-title">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">Continua a explorar</span>
-            <h2 id="relacionados-title">Produtos relacionados</h2>
-          </div>
-          <a class="btn btn-subtle" style="width: auto;" href="/#catalogo">Ver todo o catálogo →</a>
+      <section class="pdp-related" aria-labelledby="relacionados-title">
+        <div class="pdp-related-head">
+          <h2 id="relacionados-title">Produtos relacionados</h2>
+          <a href="/#catalogo">Ver catálogo →</a>
         </div>
-        <div class="product-grid">
+        <div class="related-grid">
           {related.map((rel) => (
-            <ProductCard product={rel} />
+            <ProductCard product={rel} compact={true} />
           ))}
         </div>
       </section>

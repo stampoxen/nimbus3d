@@ -5,9 +5,9 @@
   "featured": true,
   "order": 3,
   "category": "patinhas",
-  "title": "Patinhas Personalizadas (Cão e Gato)",
-  "shortDescription": "Ornamentos dedicados aos animais de estimação, com modelos específicos para cão e gato em tamanho Normal (8 cm) e Mini (5,5 cm).",
-  "description": "Decorações em impressão 3D com o nome do animal integrado na almofada da patinha e detalhes de flocos de neve. Disponíveis em dois formatos distintos — patinha de cão e patinha de gato — e em dois tamanhos.",
+  "title": "Patinhas Personalizadas",
+  "shortDescription": "Modelos específicos para cão e gato, disponíveis em 8 cm e 5,5 cm.",
+  "description": "Ornamentos impressos em 3D dedicados aos animais de estimação, com formatos distintos para cão e gato e nome integrado na peça.",
   "price": null,
   "coverImage": {
     "src": "/assets/foto-03.webp",
@@ -21,68 +21,32 @@
     {
       "id": "patinha-cao",
       "name": "Patinha de Cão",
-      "badge": "Modelo Cão",
-      "description": "Silhueta com dedos superiores mais alongados e ovais, acompanhada por detalhes de flocos de neve.",
       "image": "/assets/catalogo/patinhas/modelos/patinha-cao.webp",
       "width": 1254,
-      "height": 1254,
-      "exampleNote": "Exemplo de personalização: «Mel»"
+      "height": 1254
     },
     {
       "id": "patinha-gato",
       "name": "Patinha de Gato",
-      "badge": "Modelo Gato",
-      "description": "Silhueta com dedos mais arredondados e compactos junto à almofada central.",
       "image": "/assets/catalogo/patinhas/modelos/patinha-gato.webp",
       "width": 1254,
-      "height": 1254,
-      "exampleNote": "Exemplo de personalização: «Sky»"
+      "height": 1254
     }
   ],
   "sizes": [
-    {
-      "id": "normal",
-      "name": "Normal",
-      "dimension": "8 cm",
-      "diameterCm": 8,
-      "description": "Tamanho padrão para pendurar na árvore de Natal ou integrar em conjuntos decorativos."
-    },
-    {
-      "id": "mini",
-      "name": "Mini",
-      "dimension": "5,5 cm",
-      "diameterCm": 5.5,
-      "description": "Tamanho compacto ideal para árvores de Natal mais pequenas ou quando existem vários animais na família."
-    }
+    { "id": "normal", "name": "Normal", "dimension": "8 cm" },
+    { "id": "mini", "name": "Mini", "dimension": "5,5 cm" }
   ],
+  "sizeNote": "O tamanho Mini (5,5 cm) é ideal para árvores de Natal mais pequenas.",
   "colors": [
-    { "id": "branco", "name": "Branco", "hex": "#f3efe6" },
-    { "id": "dourado", "name": "Dourado", "hex": "#d6b36a" }
+    { "id": "branco", "name": "Branco", "hex": "#f5f2eb" },
+    { "id": "dourado", "name": "Dourado", "hex": "#c9a456" }
   ],
-  "finishes": [
-    {
-      "name": "Branco com brilho subtil / liso",
-      "description": "Elevado contraste sobre os ramos verdes da árvore."
-    },
-    {
-      "name": "Dourado brilhante",
-      "description": "Acabamento quente e cintilante sob iluminação natalícia."
-    }
-  ],
-  "customization": {
-    "summary": "Personalização com o nome do cão ou do gato recortado no interior da patinha.",
-    "items": [
-      "Escolha do modelo: Patinha de Cão (dedos alongados e ovais) ou Patinha de Gato (dedos arredondados).",
-      "Escolha do tamanho: Normal (8 cm) ou Mini (5,5 cm).",
-      "Escolha da cor do filamento.",
-      "Nome curto do animal integrado na peça."
-    ],
-    "exampleNames": ["Mel", "Sky", "Bobby", "Mike", "Bia", "Eddie"],
-    "disclaimer": "Os nomes visíveis nas imagens («Mel», «Sky», «Bobby», «Mike», «Bia» e «Eddie») são apenas exemplos de personalização."
-  },
+  "finishesText": "Liso acetinado ou com brilho subtil (glitter), conforme a cor.",
+  "customizationText": "Nome do animal, modelo (cão ou gato), tamanho e cor à escolha.",
   "gallery": [
-    { "src": "/assets/foto-03.webp", "preview": "/assets/capa-foto-03.webp", "mini": "/assets/mini-foto-03.webp", "width": 1114, "height": 1500, "kind": "principal", "alt": "Patinhas personalizadas em branco na árvore de Natal — exemplos Bobby e Mike" },
-    { "src": "/assets/foto-16.webp", "preview": "/assets/capa-foto-16.webp", "mini": "/assets/mini-foto-16.webp", "width": 1500, "height": 1000, "kind": "ambiente", "alt": "Três patinhas personalizadas em dourado — exemplos Bia, Eddie e Mel" }
+    { "src": "/assets/foto-03.webp", "preview": "/assets/capa-foto-03.webp", "mini": "/assets/mini-foto-03.webp", "width": 1114, "height": 1500, "kind": "principal", "alt": "Patinhas personalizadas em branco na árvore de Natal" },
+    { "src": "/assets/foto-16.webp", "preview": "/assets/capa-foto-16.webp", "mini": "/assets/mini-foto-16.webp", "width": 1500, "height": 1000, "kind": "ambiente", "alt": "Três patinhas personalizadas em dourado na árvore" }
   ],
   "reviews": [],
   "relatedSlugs": ["arvore-da-familia", "bolas-de-natal-personalizadas", "arvore-encantada"]
