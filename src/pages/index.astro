@@ -29,6 +29,8 @@ const jsonLd = {
 <BaseLayout
   title="Nimbus3Dprint — Objetos com significado"
   description="Objetos extraordinários para momentos especiais. Criados camada a camada, com um toque de magia."
+  ogImage="/assets/banner-nimbus-natal.webp"
+  preloadImage="/assets/banner-nimbus-natal.webp"
   jsonLd={jsonLd}
 >
   <section class="hero">
@@ -38,18 +40,18 @@ const jsonLd = {
       <p>Objetos extraordinários para momentos especiais. Criados camada a camada, com um toque de magia.</p>
       <a class="pill primary" href="#colecao">Descobrir coleção <span>↘</span></a>
     </div>
-    <div class="hero-art">
-      <div class="orbit"></div>
-      <div class="sigil" aria-hidden="true">✧ · ✦ · ☾ · ✦ · ✧</div>
+    <div class="hero-banner-stage">
       <img
-        src="/assets/arvore-05.webp"
-        width="1080"
-        height="1350"
+        class="hero-banner-img"
+        src="/assets/banner-nimbus-natal.webp"
+        width="3067"
+        height="1312"
+        loading="eager"
         fetchpriority="high"
-        alt="Árvore de Natal personalizada Dora"
+        decoding="sync"
+        alt="Coleção mágica de Natal Nimbus3Dprint com árvores encantadas, bolas personalizadas, molduras e Árvore da Vida em impressão 3D"
       />
-      <span class="art-label">01 / NATAL ENCANTADO</span>
-      <span class="art-note">UM TOQUE<br />DE MAGIA.</span>
+      <div class="hero-banner-shade" aria-hidden="true"></div>
     </div>
   </section>
 

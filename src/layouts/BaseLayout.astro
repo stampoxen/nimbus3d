@@ -10,6 +10,7 @@ const {
   description = "Objetos extraordinários para momentos especiais. Criados camada a camada, com um toque de magia, pela Nimbus3Dprint.",
   ogImage = "/assets/og-nimbus.jpg",
   ogType = "website",
+  preloadImage = null,
   jsonLd = null
 } = Astro.props;
 ---
@@ -22,6 +23,9 @@ const {
   <meta name="description" content={description}>
   <title>{title}</title>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  {preloadImage && (
+    <link rel="preload" as="image" href={preloadImage} type="image/webp" fetchpriority="high">
+  )}
   <meta property="og:type" content={ogType}>
   <meta property="og:locale" content="pt_PT">
   <meta property="og:site_name" content={site.brandName}>
