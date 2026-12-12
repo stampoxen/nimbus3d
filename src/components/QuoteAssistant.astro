@@ -1,0 +1,701 @@
+---
+import { getSiteConfig } from "../lib/catalog.js";
+
+const { product } = Astro.props;
+const site = getSiteConfig();
+const qa = product.quoteAssistant || {};
+
+const clientConfig = {
+  slug: product.slug,
+  productTitle: product.title,
+  brandName: site.brandName || "Nimbus3Dprint",
+  instagramDirectUrl: site.instagramDirectUrl || "",
+  models: (product.models || []).map((m) => ({
+    id: m.id,
+    name: m.name,
+    image: m.image,
+    transparentBg: Boolean(m.transparentBg)
+  })),
+  sizes: (product.sizes || []).map((s) => ({
+    id: s.id,
+    name: s.name,
+    dimension: s.dimension
+  })),
+  colors: (product.colors || []).map((c) => ({
+    id: c.id,
+    name: c.name,
+    hex: c.hex,
+    secondaryHex: c.secondaryHex || ""
+  })),
+  itemSingular: qa.itemSingular || "peça",
+  itemPlural: qa.itemPlural || "peças",
+  addLabel: qa.addLabel || "Adicionar outra peça",
+  duplicateLabel: qa.duplicateLabel || "Duplicar esta configuração",
+  removeLabel: qa.removeLabel || "Remover",
+  nameField: qa.nameField || {
+    enabled: true,
+    label: "Nome personalizado",
+    placeholder: "Ex.: Maria",
+    maxLength: 36
+  },
+  messageIntro:
+    qa.messageIntro ||
+    `Gostaria de solicitar um orçamento para o produto ${product.title}:`
+};
+---
+<section class="quote-card" data-quote-assistant data-quote-config={JSON.stringify(clientConfig)} aria-labelledby="quote-card-title">
+  <div class="quote-card-copy">
+    <h2 id="quote-card-title">Cria o teu pedido</h2>
+    <p>Escolhe os teus modelos, cores e nomes personalizados. Prepara o teu pedido e solicita um orçamento através do Instagram.</p>
+  </div>
+
+  <button type="button" class="pill primary quote-open-btn" data-quote-open>
+    <span>Personalizar pedido e pedir orçamento</span>
+    <span aria-hidden="true">↗</span>
+  </button>
+
+  <small class="quote-card-note">Sem compromisso de compra.</small>
+
+  <dialog class="quote-dialog" data-quote-dialog aria-labelledby="quote-dialog-title">
+    <div class="quote-modal-shell">
+      <header class="quote-modal-header">
+        <div>
+          <span class="eyebrow"><i></i> ASSISTENTE DE ORÇAMENTO</span>
+          <h2 id="quote-dialog-title">Cria o teu <em>pedido.</em></h2>
+        </div>
+        <div class="quote-header-right">
+          <span class="quote-total-pill" data-quote-total-badge aria-live="polite">1 {clientConfig.itemSingular}</span>
+          <button type="button" class="quote-close-btn" data-quote-close aria-label="Fechar janela de orçamento">×</button>
+        </div>
+      </header>
+
+      <div class="quote-modal-body" data-quote-scroll>
+        <div class="quote-items-list" data-quote-items></div>
+
+        <button type="button" class="quote-add-btn" data-quote-add>
+          <span aria-hidden="true">+</span>
+          <span>{clientConfig.addLabel}</span>
+        </button>
+
+        <section class="quote-preview-section" aria-labelledby="quote-preview-title">
+          <div class="quote-preview-head">
+            <h3 id="quote-preview-title">A tua mensagem</h3>
+            <span class="quote-preview-total" data-quote-total-text>Total: 1 {clientConfig.itemSingular}</span>
+          </div>
+          <label class="sr-only" for={`quote-msg-${product.slug}`}>Mensagem gerada automaticamente para orçamento</label>
+          <textarea
+            id={`quote-msg-${product.slug}`}
+            class="quote-message-area"
+            data-quote-message
+            rows="11"
+            readonly
+          ></textarea>
+        </section>
+      </div>
+
+      <footer class="quote-modal-footer">
+        <p class="quote-feedback" data-quote-feedback role="status" aria-live="polite" hidden></p>
+
+        <div class="quote-actions">
+          <button
+            type="button"
+            class:list={["pill", "quote-action-btn", { primary: !site.hasInstagram }]}
+            data-quote-copy
+          >
+            <span>Copiar mensagem</span>
+          </button>
+
+          <button
+            type="button"
+            class:list={["pill", "quote-action-btn", { primary: site.hasInstagram, "is-disabled": !site.hasInstagram }]}
+            data-quote-send-ig
+            disabled={!site.hasInstagram}
+            aria-describedby={!site.hasInstagram ? `quote-ig-note-${product.slug}` : undefined}
+          >
+            <span>Enviar pedido de orçamento pelo Instagram</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+
+        {!site.hasInstagram ? (
+          <small id={`quote-ig-note-${product.slug}`} class="quote-footer-note">
+            Ligação direta ao Instagram oficial em configuração — utiliza «Copiar mensagem» para colar o teu pedido no Instagram da {site.brandName}.
+          </small>
+        ) : (
+          <small class="quote-footer-note">
+            A mensagem é copiada automaticamente antes de abrir a conversa do Instagram para que a possas colar e enviar.
+          </small>
+        )}
+      </footer>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function capitalize(word) {
+    if (!word) return "";
+    return word.charAt(0).toUpperCase() + word.slice(1);
+  }
+
+  document.querySelectorAll("[data-quote-assistant]").forEach((root) => {
+    const config = JSON.parse(root.getAttribute("data-quote-config") || "{}");
+    const dialog = root.querySelector("[data-quote-dialog]");
+    const openBtn = root.querySelector("[data-quote-open]");
+    const closeBtn = root.querySelector("[data-quote-close]");
+    const itemsContainer = root.querySelector("[data-quote-items]");
+    const addBtn = root.querySelector("[data-quote-add]");
+    const messageEl = root.querySelector("[data-quote-message]");
+    const totalBadgeEl = root.querySelector("[data-quote-total-badge]");
+    const totalTextEl = root.querySelector("[data-quote-total-text]");
+    const feedbackEl = root.querySelector("[data-quote-feedback]");
+    const copyBtn = root.querySelector("[data-quote-copy]");
+    const sendIgBtn = root.querySelector("[data-quote-send-ig]");
+
+    if (!(dialog instanceof HTMLDialogElement) || !itemsContainer || !(messageEl instanceof HTMLTextAreaElement)) {
+      return;
+    }
+
+    const storageKey = `nimbus_quote_v1_${config.slug}`;
+    let uidCounter = 1;
+
+    function createDefaultItem() {
+      return {
+        uid: `item-${Date.now()}-${uidCounter++}`,
+        modelId: config.models?.[0]?.id || "",
+        name: "",
+        sizeId: config.sizes?.[0]?.id || "",
+        colorId: config.colors?.[0]?.id || "",
+        qty: 1,
+        errorField: ""
+      };
+    }
+
+    function sanitizeSavedItems(raw) {
+      if (!Array.isArray(raw) || raw.length === 0) return [createDefaultItem()];
+      const validModels = new Set((config.models || []).map((m) => m.id));
+      const validSizes = new Set((config.sizes || []).map((s) => s.id));
+      const validColors = new Set((config.colors || []).map((c) => c.id));
+      const cleaned = raw.slice(0, 50).map((it) => {
+        const parsedQty = Number.parseInt(String(it?.qty ?? 1), 10);
+        return {
+          uid: `item-${Date.now()}-${uidCounter++}`,
+          modelId: validModels.has(it?.modelId) ? it.modelId : config.models?.[0]?.id || "",
+          name: typeof it?.name === "string" ? it.name.slice(0, config.nameField?.maxLength || 36) : "",
+          sizeId: validSizes.has(it?.sizeId) ? it.sizeId : config.sizes?.[0]?.id || "",
+          colorId: validColors.has(it?.colorId) ? it.colorId : config.colors?.[0]?.id || "",
+          qty: Number.isInteger(parsedQty) && parsedQty >= 1 ? Math.min(parsedQty, 999) : 1,
+          errorField: ""
+        };
+      });
+      return cleaned.length ? cleaned : [createDefaultItem()];
+    }
+
+    function loadState() {
+      try {
+        const saved = sessionStorage.getItem(storageKey);
+        if (saved) return sanitizeSavedItems(JSON.parse(saved));
+      } catch {}
+      return [createDefaultItem()];
+    }
+
+    let items = loadState();
+
+    function saveState() {
+      try {
+        const serializable = items.map(({ modelId, name, sizeId, colorId, qty }) => ({
+          modelId,
+          name,
+          sizeId,
+          colorId,
+          qty
+        }));
+        sessionStorage.setItem(storageKey, JSON.stringify(serializable));
+      } catch {}
+    }
+
+    function getTotalQuantity() {
+      return items.reduce((acc, it) => {
+        const q = Number.parseInt(String(it.qty), 10);
+        return acc + (Number.isInteger(q) && q >= 1 ? q : 0);
+      }, 0);
+    }
+
+    function buildMessage() {
+      const lines = [
+        `Olá, ${config.brandName}! ✨`,
+        "",
+        config.messageIntro,
+        ""
+      ];
+
+      items.forEach((it, idx) => {
+        const model = (config.models || []).find((m) => m.id === it.modelId);
+        const size = (config.sizes || []).find((s) => s.id === it.sizeId);
+        const color = (config.colors || []).find((c) => c.id === it.colorId);
+        const qtyVal = Number.parseInt(String(it.qty), 10);
+        const cleanQty = Number.isInteger(qtyVal) && qtyVal >= 1 ? qtyVal : 1;
+        const cleanName = String(it.name || "").trim();
+
+        lines.push(`${idx + 1}. ${model ? model.name : config.productTitle}`);
+        lines.push(`Quantidade: ${cleanQty}`);
+        if (size) lines.push(`Tamanho: ${size.name} — ${size.dimension}`);
+        if (color) lines.push(`Cor: ${color.name}`);
+        if (config.nameField?.enabled !== false) {
+          lines.push(`Nome: ${cleanName || "(por preencher)"}`);
+        }
+        lines.push("");
+      });
+
+      const total = getTotalQuantity();
+      const unitWord = total === 1 ? config.itemSingular : config.itemPlural;
+      lines.push(`Total: ${total} ${unitWord}.`);
+      lines.push("");
+      lines.push("Podem indicar-me o valor do pedido e o prazo de entrega?");
+      lines.push("");
+      lines.push("Obrigado!");
+
+      return lines.join("\n");
+    }
+
+    function setFeedback(text, kind = "info") {
+      if (!feedbackEl) return;
+      if (!text) {
+        feedbackEl.hidden = true;
+        feedbackEl.textContent = "";
+        feedbackEl.removeAttribute("data-kind");
+        return;
+      }
+      feedbackEl.hidden = false;
+      feedbackEl.setAttribute("data-kind", kind);
+      feedbackEl.textContent = text;
+    }
+
+    function updateSummaryAndMessage() {
+      const total = getTotalQuantity();
+      const unitWord = total === 1 ? config.itemSingular : config.itemPlural;
+      if (totalBadgeEl) totalBadgeEl.textContent = `${total} ${unitWord}`;
+      if (totalTextEl) totalTextEl.textContent = `Total: ${total} ${unitWord}`;
+      messageEl.value = buildMessage();
+      if (dialog.open) {
+        messageEl.style.height = "auto";
+        messageEl.style.height = `${Math.min(360, Math.max(190, messageEl.scrollHeight + 4))}px`;
+      }
+      saveState();
+    }
+
+    function renderItems() {
+      const itemTitlePrefix = capitalize(config.itemSingular);
+      const canRemove = items.length > 1;
+
+      itemsContainer.innerHTML = items
+        .map((it, idx) => {
+          const modelsHtml =
+            config.models?.length > 0
+              ? `
+            <div class="quote-field">
+              <span class="quote-field-label">Modelo</span>
+              <div class="quote-models-grid" data-count="${config.models.length}" role="group" aria-label="Modelo da ${config.itemSingular} ${idx + 1}">
+                ${config.models
+                  .map(
+                    (m) => `
+                  <button
+                    type="button"
+                    class="quote-model-option ${m.id === it.modelId ? "is-selected" : ""}"
+                    data-action="select-model"
+                    data-value="${escapeHtml(m.id)}"
+                    aria-pressed="${m.id === it.modelId ? "true" : "false"}"
+                  >
+                    <span class="quote-model-img ${m.transparentBg ? "is-transparent" : ""}">
+                      <img src="${escapeHtml(m.image)}" alt="" loading="eager" />
+                    </span>
+                    <span class="quote-model-name">${escapeHtml(m.name)}</span>
+                  </button>
+                `
+                  )
+                  .join("")}
+              </div>
+            </div>`
+              : "";
+
+          const nameHtml =
+            config.nameField?.enabled !== false
+              ? `
+            <div class="quote-field ${it.errorField === "name" ? "has-error" : ""}">
+              <label class="quote-field-label" for="q-name-${it.uid}">
+                ${escapeHtml(config.nameField.label || "Nome personalizado")}
+              </label>
+              <input
+                id="q-name-${it.uid}"
+                type="text"
+                class="quote-input"
+                data-action="input-name"
+                maxlength="${config.nameField.maxLength || 36}"
+                placeholder="${escapeHtml(config.nameField.placeholder || "Ex.: Maria")}"
+                value="${escapeHtml(it.name)}"
+                autocomplete="off"
+              />
+              ${
+                it.errorField === "name"
+                  ? `<small class="quote-field-error">Indica o nome personalizado para esta ${escapeHtml(config.itemSingular)}.</small>`
+                  : ""
+              }
+            </div>`
+              : "";
+
+          const sizesHtml =
+            config.sizes?.length > 0
+              ? `
+            <div class="quote-field">
+              <span class="quote-field-label">Tamanho</span>
+              <div class="quote-sizes-grid" role="group" aria-label="Tamanho da ${config.itemSingular} ${idx + 1}">
+                ${config.sizes
+                  .map(
+                    (s) => `
+                  <button
+                    type="button"
+                    class="quote-size-option ${s.id === it.sizeId ? "is-selected" : ""}"
+                    data-action="select-size"
+                    data-value="${escapeHtml(s.id)}"
+                    aria-pressed="${s.id === it.sizeId ? "true" : "false"}"
+                  >
+                    <strong>${escapeHtml(s.name)}</strong>
+                    <span>${escapeHtml(s.dimension)}</span>
+                  </button>
+                `
+                  )
+                  .join("")}
+              </div>
+            </div>`
+              : "";
+
+          const colorsHtml =
+            config.colors?.length > 0
+              ? `
+            <div class="quote-field">
+              <span class="quote-field-label">Cor</span>
+              <div class="quote-colors-row" role="group" aria-label="Cor da ${config.itemSingular} ${idx + 1}">
+                ${config.colors
+                  .map(
+                    (c) => `
+                  <button
+                    type="button"
+                    class="quote-color-option ${c.id === it.colorId ? "is-selected" : ""}"
+                    data-action="select-color"
+                    data-value="${escapeHtml(c.id)}"
+                    aria-pressed="${c.id === it.colorId ? "true" : "false"}"
+                  >
+                    <span
+                      class="quote-color-swatch ${c.secondaryHex ? "is-split" : ""}"
+                      style="--sw:${escapeHtml(c.hex)};${c.secondaryHex ? `--sw2:${escapeHtml(c.secondaryHex)};` : ""}"
+                      aria-hidden="true"
+                    ></span>
+                    <span class="quote-color-label">${escapeHtml(c.name)}</span>
+                  </button>
+                `
+                  )
+                  .join("")}
+              </div>
+            </div>`
+              : "";
+
+          return `
+            <article class="quote-item-card" data-item-index="${idx}" data-item-uid="${it.uid}">
+              <div class="quote-item-head">
+                <h3 class="quote-item-title">${escapeHtml(itemTitlePrefix)} #${idx + 1}</h3>
+                <div class="quote-item-tools">
+                  <button type="button" class="quote-tool-btn" data-action="duplicate-item" title="${escapeHtml(config.duplicateLabel)}">
+                    Duplicar
+                  </button>
+                  <button
+                    type="button"
+                    class="quote-tool-btn quote-tool-remove"
+                    data-action="remove-item"
+                    ${canRemove ? "" : "disabled"}
+                    aria-label="${escapeHtml(config.removeLabel)} #${idx + 1}"
+                  >
+                    Remover
+                  </button>
+                </div>
+              </div>
+
+              ${modelsHtml}
+
+              <div class="quote-row-split">
+                ${nameHtml}
+
+                <div class="quote-field ${it.errorField === "qty" ? "has-error" : ""}">
+                  <label class="quote-field-label" for="q-qty-${it.uid}">Quantidade igual</label>
+                  <div class="quote-qty-control">
+                    <button type="button" class="quote-qty-btn" data-action="dec-qty" aria-label="Diminuir quantidade">−</button>
+                    <input
+                      id="q-qty-${it.uid}"
+                      type="number"
+                      class="quote-qty-input"
+                      data-action="input-qty"
+                      min="1"
+                      max="999"
+                      step="1"
+                      inputmode="numeric"
+                      value="${escapeHtml(it.qty)}"
+                    />
+                    <button type="button" class="quote-qty-btn" data-action="inc-qty" aria-label="Aumentar quantidade">+</button>
+                  </div>
+                </div>
+              </div>
+
+              ${sizesHtml}
+              ${colorsHtml}
+            </article>
+          `;
+        })
+        .join("");
+
+      updateSummaryAndMessage();
+    }
+
+    itemsContainer.addEventListener("click", (e) => {
+      const btn = e.target instanceof Element ? e.target.closest("[data-action]") : null;
+      if (!btn) return;
+      const card = btn.closest("[data-item-index]");
+      if (!card) return;
+      const idx = Number(card.getAttribute("data-item-index"));
+      const item = items[idx];
+      if (!item) return;
+
+      const action = btn.getAttribute("data-action");
+      setFeedback("");
+
+      if (action === "select-model") {
+        item.modelId = btn.getAttribute("data-value") || item.modelId;
+        renderItems();
+      } else if (action === "select-size") {
+        item.sizeId = btn.getAttribute("data-value") || item.sizeId;
+        renderItems();
+      } else if (action === "select-color") {
+        item.colorId = btn.getAttribute("data-value") || item.colorId;
+        renderItems();
+      } else if (action === "dec-qty") {
+        const cur = Number.parseInt(String(item.qty), 10) || 1;
+        item.qty = Math.max(1, cur - 1);
+        item.errorField = "";
+        renderItems();
+      } else if (action === "inc-qty") {
+        const cur = Number.parseInt(String(item.qty), 10) || 1;
+        item.qty = Math.min(999, cur + 1);
+        item.errorField = "";
+        renderItems();
+      } else if (action === "duplicate-item") {
+        const copy = {
+          ...item,
+          uid: `item-${Date.now()}-${uidCounter++}`,
+          errorField: ""
+        };
+        items.splice(idx + 1, 0, copy);
+        renderItems();
+        const createdCard = itemsContainer.querySelector(`[data-item-uid="${copy.uid}"]`);
+        createdCard?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } else if (action === "remove-item" && items.length > 1) {
+        items.splice(idx, 1);
+        renderItems();
+      }
+    });
+
+    itemsContainer.addEventListener("input", (e) => {
+      const target = e.target;
+      if (!(target instanceof HTMLInputElement)) return;
+      const card = target.closest("[data-item-index]");
+      if (!card) return;
+      const idx = Number(card.getAttribute("data-item-index"));
+      const item = items[idx];
+      if (!item) return;
+
+      const action = target.getAttribute("data-action");
+      if (action === "input-name") {
+        item.name = target.value;
+        if (item.errorField === "name" && item.name.trim().length > 0) {
+          item.errorField = "";
+          card.querySelector(".quote-field.has-error")?.classList.remove("has-error");
+          card.querySelector(".quote-field-error")?.remove();
+        }
+        setFeedback("");
+        updateSummaryAndMessage();
+      } else if (action === "input-qty") {
+        const raw = target.value.trim();
+        const parsed = Number(raw);
+        item.qty = raw === "" ? "" : parsed;
+        if (Number.isInteger(parsed) && parsed >= 1) {
+          item.errorField = "";
+        }
+        setFeedback("");
+        updateSummaryAndMessage();
+      }
+    });
+
+    itemsContainer.addEventListener("change", (e) => {
+      const target = e.target;
+      if (!(target instanceof HTMLInputElement)) return;
+      if (target.getAttribute("data-action") !== "input-qty") return;
+      const card = target.closest("[data-item-index]");
+      if (!card) return;
+      const idx = Number(card.getAttribute("data-item-index"));
+      const item = items[idx];
+      if (!item) return;
+      const parsed = Number(target.value);
+      if (!Number.isInteger(parsed) || parsed < 1) {
+        item.qty = 1;
+        item.errorField = "";
+        renderItems();
+      } else if (parsed > 999) {
+        item.qty = 999;
+        renderItems();
+      }
+    });
+
+    addBtn?.addEventListener("click", () => {
+      setFeedback("");
+      const next = createDefaultItem();
+      items.push(next);
+      renderItems();
+      const createdCard = itemsContainer.querySelector(`[data-item-uid="${next.uid}"]`);
+      createdCard?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      createdCard?.querySelector("input[data-action='input-name']")?.focus();
+    });
+
+    function validateOrder() {
+      let firstInvalid = null;
+      items.forEach((it, idx) => {
+        it.errorField = "";
+        if (config.models?.length > 0 && !config.models.some((m) => m.id === it.modelId)) {
+          it.errorField = "model";
+        } else if (config.nameField?.enabled !== false && String(it.name || "").trim().length === 0) {
+          it.errorField = "name";
+        } else if (config.sizes?.length > 0 && !config.sizes.some((s) => s.id === it.sizeId)) {
+          it.errorField = "size";
+        } else if (config.colors?.length > 0 && !config.colors.some((c) => c.id === it.colorId)) {
+          it.errorField = "color";
+        } else {
+          const q = Number(it.qty);
+          if (!Number.isInteger(q) || q < 1) {
+            it.errorField = "qty";
+          }
+        }
+        if (it.errorField && !firstInvalid) {
+          firstInvalid = { idx, item: it };
+        }
+      });
+
+      renderItems();
+
+      if (firstInvalid) {
+        const label = `${capitalize(config.itemSingular)} #${firstInvalid.idx + 1}`;
+        const msg =
+          firstInvalid.item.errorField === "name"
+            ? `Indica o nome personalizado em ${label} antes de continuar.`
+            : firstInvalid.item.errorField === "qty"
+              ? `A quantidade em ${label} deve ser um número inteiro positivo.`
+              : `Completa todas as opções em ${label} antes de continuar.`;
+        setFeedback(msg, "error");
+
+        const card = itemsContainer.querySelector(`[data-item-index="${firstInvalid.idx}"]`);
+        const field =
+          firstInvalid.item.errorField === "qty"
+            ? card?.querySelector("input[data-action='input-qty']")
+            : card?.querySelector("input[data-action='input-name']");
+        card?.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (field instanceof HTMLElement) field.focus();
+        return false;
+      }
+
+      return true;
+    }
+
+    async function copyToClipboardWithFallback(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        try {
+          await navigator.clipboard.writeText(text);
+          return "copied";
+        } catch {}
+      }
+
+      try {
+        messageEl.focus();
+        messageEl.select();
+        messageEl.setSelectionRange(0, text.length);
+        const ok = document.execCommand && document.execCommand("copy");
+        if (ok) return "copied";
+      } catch {}
+
+      messageEl.focus();
+      messageEl.select();
+      messageEl.setSelectionRange(0, text.length);
+      return "manual";
+    }
+
+    copyBtn?.addEventListener("click", async () => {
+      if (!validateOrder()) return;
+      const text = buildMessage();
+      const result = await copyToClipboardWithFallback(text);
+      if (result === "copied") {
+        setFeedback(
+          "Mensagem copiada! Agora podes colá-la e enviá-la na conversa do Instagram da Nimbus3Dprint.",
+          "success"
+        );
+      } else {
+        setFeedback(
+          "A mensagem foi selecionada automaticamente acima. Prime Ctrl+C (ou manter premido → Copiar) para copiar manualmente.",
+          "info"
+        );
+      }
+    });
+
+    sendIgBtn?.addEventListener("click", async () => {
+      const liveUrl = sendIgBtn.getAttribute("data-override-ig-url") || config.instagramDirectUrl;
+      if (!liveUrl) return;
+      if (!validateOrder()) return;
+
+      const text = buildMessage();
+      const result = await copyToClipboardWithFallback(text);
+      window.open(liveUrl, "_blank", "noopener,noreferrer");
+
+      if (result === "copied") {
+        setFeedback(
+          "Mensagem copiada! Na conversa do Instagram que se abriu, cola a mensagem e envia-a.",
+          "success"
+        );
+      } else {
+        setFeedback(
+          "Conversa do Instagram aberta. Copia a mensagem selecionada acima e cola-a na conversa para enviar.",
+          "info"
+        );
+      }
+    });
+
+    openBtn?.addEventListener("click", () => {
+      items = loadState();
+      setFeedback("");
+      renderItems();
+      dialog.showModal();
+      updateSummaryAndMessage();
+    });
+
+    closeBtn?.addEventListener("click", () => {
+      dialog.close();
+    });
+
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) {
+        dialog.close();
+      }
+    });
+
+    renderItems();
+  });
+</script>

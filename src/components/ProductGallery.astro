@@ -23,18 +23,6 @@ const firstHasPreview = first.preview && first.preview !== first.src;
         <span class="gallery-counter" data-gallery-count aria-live="polite">1 / {gallery.length}</span>
       </>
     )}
-
-    <a
-      class="gallery-zoom"
-      data-gallery-orig
-      href={first.src}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Ver fotografia original em tamanho completo"
-      title="Abrir fotografia original"
-    >
-      ↗
-    </a>
   </div>
 
   {gallery.length > 1 && (
@@ -67,7 +55,6 @@ const firstHasPreview = first.preview && first.preview !== first.src;
     if (!photos.length) return;
     const mainImg = root.querySelector("[data-gallery-main]");
     const countEl = root.querySelector("[data-gallery-count]");
-    const origEl = root.querySelector("[data-gallery-orig]");
     const stageEl = root.querySelector("[data-gallery-stage]");
     const thumbBtns = [...root.querySelectorAll("[data-gallery-thumb]")];
     const stripEl = root.querySelector(".gallery-strip");
@@ -83,7 +70,6 @@ const firstHasPreview = first.preview && first.preview !== first.src;
       mainImg.height = item.height;
       mainImg.alt = item.alt || "";
       if (countEl) countEl.textContent = `${current + 1} / ${photos.length}`;
-      if (origEl) origEl.href = item.src;
 
       thumbBtns.forEach((btn, idx) => {
         btn.setAttribute("aria-current", String(idx === current));
@@ -101,6 +87,9 @@ const firstHasPreview = first.preview && first.preview !== first.src;
 
     window.addEventListener("keydown", (e) => {
       if (photos.length < 2) return;
+      if (document.querySelector("dialog[open]")) return;
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
       if (e.key === "ArrowLeft") selectPhoto(current - 1);
       else if (e.key === "ArrowRight") selectPhoto(current + 1);
     });

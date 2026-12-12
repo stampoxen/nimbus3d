@@ -7,15 +7,15 @@
   "category": "bolas-personalizadas",
   "title": "Bolas de Natal Personalizadas",
   "shortDescription": "Três modelos circulares impressos em 3D, nos tamanhos 8 cm e 5,5 cm.",
-  "description": "Bolas de Natal impressas em 3D, personalizadas com o nome integrado no desenho da peça. Disponíveis em três modelos circulares e dois tamanhos.",
+  "description": "Impressas em 3D, personalizadas com o nome integrado no desenho da peça. Disponíveis em três modelos e dois tamanhos para diferentes dimensões de árvores.",
   "price": null,
   "coverImage": {
-    "src": "/assets/foto-08.webp",
-    "preview": "/assets/capa-foto-08.webp",
-    "mini": "/assets/mini-foto-08.webp",
+    "src": "/assets/foto-13.webp",
+    "preview": "/assets/capa-foto-13.webp",
+    "mini": "/assets/mini-foto-13.webp",
     "width": 1114,
     "height": 1500,
-    "alt": "Conjunto de três bolas de Natal personalizadas na árvore de Natal"
+    "alt": "Bola de Natal branca personalizada com o nome Andreia na árvore de Natal"
   },
   "models": [
     {
@@ -23,21 +23,24 @@
       "name": "Estrelas e Flocos",
       "image": "/assets/catalogo/bolas-personalizadas/modelos/bola-modelo-1.webp",
       "width": 1199,
-      "height": 1312
+      "height": 1312,
+      "transparentBg": true
     },
     {
       "id": "bola-modelo-2",
       "name": "Rena Encantada",
       "image": "/assets/catalogo/bolas-personalizadas/modelos/bola-modelo-2.webp",
       "width": 1199,
-      "height": 1312
+      "height": 1312,
+      "transparentBg": true
     },
     {
       "id": "bola-modelo-3",
       "name": "Flocos de Neve",
       "image": "/assets/catalogo/bolas-personalizadas/modelos/bola-modelo-3.webp",
       "width": 1189,
-      "height": 1323
+      "height": 1323,
+      "transparentBg": true
     }
   ],
   "sizes": [
@@ -49,19 +52,36 @@
     { "id": "branco", "name": "Branco", "hex": "#f5f2eb" },
     { "id": "dourado", "name": "Dourado", "hex": "#c9a456" },
     { "id": "verde", "name": "Verde", "hex": "#1f6f4a" },
-    { "id": "vermelho", "name": "Vermelho", "hex": "#c93338" }
+    { "id": "vermelho", "name": "Vermelho", "hex": "#c93338" },
+    { "id": "cinzento", "name": "Cinzento", "hex": "#8e95a0" }
   ],
   "finishesText": "Liso acetinado ou com brilho subtil (glitter), conforme a cor.",
+  "materialText": "Produzidas em PLA, um plástico de origem renovável, leve, resistente e duradouro, ideal para peças decorativas que podem ser reutilizadas ano após ano.",
   "customizationText": "Nome, modelo, tamanho e cor à escolha. Os nomes presentes nas imagens são exemplos de personalização.",
+  "quoteAssistant": {
+    "enabled": true,
+    "itemSingular": "bola",
+    "itemPlural": "bolas",
+    "addLabel": "Adicionar outra bola",
+    "duplicateLabel": "Duplicar esta configuração",
+    "removeLabel": "Remover bola",
+    "nameField": {
+      "enabled": true,
+      "label": "Nome personalizado",
+      "placeholder": "Ex.: Maria",
+      "maxLength": 36
+    },
+    "messageIntro": "Gostaria de solicitar um orçamento para as seguintes bolas de Natal personalizadas:"
+  },
   "gallery": [
-    { "src": "/assets/foto-08.webp", "preview": "/assets/capa-foto-08.webp", "mini": "/assets/mini-foto-08.webp", "width": 1114, "height": 1500, "kind": "principal", "alt": "Conjunto de bolas de Natal personalizadas na árvore" },
+    { "src": "/assets/foto-13.webp", "preview": "/assets/capa-foto-13.webp", "mini": "/assets/mini-foto-13.webp", "width": 1114, "height": 1500, "kind": "principal", "alt": "Bola de Natal branca personalizada com o nome Andreia na árvore de Natal" },
+    { "src": "/assets/foto-08.webp", "preview": "/assets/capa-foto-08.webp", "mini": "/assets/mini-foto-08.webp", "width": 1114, "height": 1500, "kind": "ambiente", "alt": "Conjunto de bolas de Natal personalizadas na árvore" },
     { "src": "/assets/foto-02.webp", "preview": "/assets/capa-foto-02.webp", "mini": "/assets/mini-foto-02.webp", "width": 1114, "height": 1500, "kind": "ambiente", "alt": "Bola dourada personalizada" },
     { "src": "/assets/foto-04.webp", "preview": "/assets/capa-foto-04.webp", "mini": "/assets/mini-foto-04.webp", "width": 1114, "height": 1500, "kind": "detalhe", "alt": "Bola vermelha com brilho" },
     { "src": "/assets/foto-07.webp", "preview": "/assets/capa-foto-07.webp", "mini": "/assets/mini-foto-07.webp", "width": 1114, "height": 1500, "kind": "detalhe", "alt": "Bola verde com brilho" },
     { "src": "/assets/foto-06.webp", "preview": "/assets/capa-foto-06.webp", "mini": "/assets/mini-foto-06.webp", "width": 1114, "height": 1500, "kind": "ambiente", "alt": "Bola branca personalizada" },
     { "src": "/assets/foto-10.webp", "preview": "/assets/capa-foto-10.webp", "mini": "/assets/mini-foto-10.webp", "width": 1114, "height": 1500, "kind": "detalhe", "alt": "Bola dourada com estrela e flocos" },
     { "src": "/assets/foto-12.webp", "preview": "/assets/capa-foto-12.webp", "mini": "/assets/mini-foto-12.webp", "width": 1114, "height": 1500, "kind": "detalhe", "alt": "Bola branca com rena e estrelas" },
-    { "src": "/assets/foto-13.webp", "preview": "/assets/capa-foto-13.webp", "mini": "/assets/mini-foto-13.webp", "width": 1114, "height": 1500, "kind": "ambiente", "alt": "Bola branca na árvore de Natal" },
     { "src": "/assets/foto-14.webp", "preview": "/assets/capa-foto-14.webp", "mini": "/assets/mini-foto-14.webp", "width": 1114, "height": 1500, "kind": "ambiente", "alt": "Bola branca com estrelas e flocos" },
     { "src": "/assets/foto-01.webp", "preview": "/assets/capa-foto-01.webp", "mini": "/assets/mini-foto-01.webp", "width": 1114, "height": 1500, "kind": "ambiente", "alt": "Conjunto de bolas douradas na árvore de Natal" },
     { "src": "/assets/foto-05.webp", "preview": "/assets/capa-foto-05.webp", "mini": "/assets/mini-foto-05.webp", "width": 1440, "height": 1440, "kind": "detalhe", "alt": "Pormenor de espessura e cores em dourado, verde e vermelho" },

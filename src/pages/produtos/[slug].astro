@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProductGallery from "../../components/ProductGallery.astro";
 import ProductCard from "../../components/ProductCard.astro";
 import InstagramNotice from "../../components/InstagramNotice.astro";
+import QuoteAssistant from "../../components/QuoteAssistant.astro";
 import {
   getSiteConfig,
   getPublishedProducts,
@@ -57,21 +58,21 @@ const jsonLd = {
       <div class="pdp-info">
         <!-- 2. Nome do produto (+ slot de preço preparado) -->
         <div class="pdp-header">
-          <h1>{product.title}</h1>
+          <h1 class="pdp-title">{product.title}</h1>
           {product.price && <p class="pdp-price">{product.price}</p>}
         </div>
 
-        <!-- 3. Descrição comercial curta (máx. 2 frases) -->
+        <!-- 3. Descrição comercial curta -->
         <p class="pdp-desc">{product.description}</p>
 
-        <!-- 4. Modelos disponíveis (apenas imagem em branco + nome do modelo) -->
+        <!-- 4. Modelos disponíveis -->
         {product.models?.length > 0 && (
           <section class="pdp-block" aria-labelledby="pdp-modelos">
             <h2 id="pdp-modelos" class="pdp-label">Modelos disponíveis</h2>
             <div class="pdp-models" data-count={product.models.length}>
               {product.models.map((model) => (
                 <figure class="pdp-model-item">
-                  <div class="pdp-model-thumb">
+                  <div class:list={["pdp-model-thumb", { "is-transparent": Boolean(model.transparentBg) }]}>
                     <img
                       src={model.image}
                       width={model.width || 1200}
@@ -88,7 +89,7 @@ const jsonLd = {
           </section>
         )}
 
-        <!-- 5. Tamanhos disponíveis (caixas compactas) -->
+        <!-- 5. Tamanhos disponíveis -->
         {product.sizes?.length > 0 && (
           <section class="pdp-block" aria-labelledby="pdp-tamanhos">
             <h2 id="pdp-tamanhos" class="pdp-label">Tamanhos disponíveis</h2>
@@ -131,7 +132,15 @@ const jsonLd = {
           </section>
         )}
 
-        <!-- 8. Personalização (resumida em 1–2 frases) -->
+        <!-- 7.1. Material (quando definido no produto) -->
+        {product.materialText && (
+          <section class="pdp-block pdp-text-block" aria-labelledby="pdp-material">
+            <h2 id="pdp-material" class="pdp-label">Material</h2>
+            <p>{product.materialText}</p>
+          </section>
+        )}
+
+        <!-- 8. Personalização -->
         {product.customizationText && (
           <section class="pdp-block pdp-text-block" aria-labelledby="pdp-personalizacao">
             <h2 id="pdp-personalizacao" class="pdp-label">Personalização</h2>
@@ -139,9 +148,13 @@ const jsonLd = {
           </section>
         )}
 
-        <!-- 9. Encomendas pelo Instagram -->
+        <!-- 9. Assistente de orçamento ou Encomendas pelo Instagram -->
         <div class="pdp-cta-wrap">
-          <InstagramNotice />
+          {product.quoteAssistant?.enabled ? (
+            <QuoteAssistant product={product} />
+          ) : (
+            <InstagramNotice />
+          )}
         </div>
       </div>
     </div>
