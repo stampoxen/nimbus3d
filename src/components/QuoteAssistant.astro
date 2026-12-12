@@ -8,8 +8,11 @@ const qa = product.quoteAssistant || {};
 const clientConfig = {
   slug: product.slug,
   productTitle: product.title,
+  singleItemTitle: qa.singleItemTitle || product.title,
   brandName: site.brandName || "Nimbus3Dprint",
   instagramDirectUrl: site.instagramDirectUrl || "",
+  colorMode: qa.colorMode === "dual" ? "dual" : "single",
+  messageNameFirst: Boolean(qa.messageNameFirst),
   models: (product.models || []).map((m) => ({
     id: m.id,
     name: m.name,
@@ -147,6 +150,8 @@ const clientConfig = {
 
   document.querySelectorAll("[data-quote-assistant]").forEach((root) => {
     const config = JSON.parse(root.getAttribute("data-quote-config") || "{}");
+    const isDualColor = config.colorMode === "dual";
+    const hasModelSelector = Array.isArray(config.models) && config.models.length > 1;
     const dialog = root.querySelector("[data-quote-dialog]");
     const openBtn = root.querySelector("[data-quote-open]");
     const closeBtn = root.querySelector("[data-quote-close]");
@@ -166,13 +171,21 @@ const clientConfig = {
     const storageKey = `nimbus_quote_v1_${config.slug}`;
     let uidCounter = 1;
 
+    function pickDistinctSecondary(primaryId) {
+      const alt = (config.colors || []).find((c) => c.id !== primaryId);
+      return alt ? alt.id : primaryId;
+    }
+
     function createDefaultItem() {
+      const firstColor = config.colors?.[0]?.id || "";
+      const secondColor = isDualColor ? pickDistinctSecondary(firstColor) : "";
       return {
         uid: `item-${Date.now()}-${uidCounter++}`,
         modelId: config.models?.[0]?.id || "",
         name: "",
         sizeId: config.sizes?.[0]?.id || "",
-        colorId: config.colors?.[0]?.id || "",
+        colorId: firstColor,
+        secondaryColorId: secondColor,
         qty: 1,
         errorField: ""
       };
@@ -185,12 +198,21 @@ const clientConfig = {
       const validColors = new Set((config.colors || []).map((c) => c.id));
       const cleaned = raw.slice(0, 50).map((it) => {
         const parsedQty = Number.parseInt(String(it?.qty ?? 1), 10);
+        const primary = validColors.has(it?.colorId) ? it.colorId : config.colors?.[0]?.id || "";
+        let secondary = "";
+        if (isDualColor) {
+          secondary =
+            validColors.has(it?.secondaryColorId) && it.secondaryColorId !== primary
+              ? it.secondaryColorId
+              : pickDistinctSecondary(primary);
+        }
         return {
           uid: `item-${Date.now()}-${uidCounter++}`,
           modelId: validModels.has(it?.modelId) ? it.modelId : config.models?.[0]?.id || "",
           name: typeof it?.name === "string" ? it.name.slice(0, config.nameField?.maxLength || 36) : "",
           sizeId: validSizes.has(it?.sizeId) ? it.sizeId : config.sizes?.[0]?.id || "",
-          colorId: validColors.has(it?.colorId) ? it.colorId : config.colors?.[0]?.id || "",
+          colorId: primary,
+          secondaryColorId: secondary,
           qty: Number.isInteger(parsedQty) && parsedQty >= 1 ? Math.min(parsedQty, 999) : 1,
           errorField: ""
         };
@@ -210,11 +232,12 @@ const clientConfig = {
 
     function saveState() {
       try {
-        const serializable = items.map(({ modelId, name, sizeId, colorId, qty }) => ({
+        const serializable = items.map(({ modelId, name, sizeId, colorId, secondaryColorId, qty }) => ({
           modelId,
           name,
           sizeId,
           colorId,
+          ...(isDualColor ? { secondaryColorId } : {}),
           qty
         }));
         sessionStorage.setItem(storageKey, JSON.stringify(serializable));
@@ -237,18 +260,32 @@ const clientConfig = {
       ];
 
       items.forEach((it, idx) => {
-        const model = (config.models || []).find((m) => m.id === it.modelId);
+        const model = hasModelSelector ? (config.models || []).find((m) => m.id === it.modelId) : null;
         const size = (config.sizes || []).find((s) => s.id === it.sizeId);
         const color = (config.colors || []).find((c) => c.id === it.colorId);
+        const secondaryColor = isDualColor
+          ? (config.colors || []).find((c) => c.id === it.secondaryColorId)
+          : null;
         const qtyVal = Number.parseInt(String(it.qty), 10);
         const cleanQty = Number.isInteger(qtyVal) && qtyVal >= 1 ? qtyVal : 1;
         const cleanName = String(it.name || "").trim();
 
-        lines.push(`${idx + 1}. ${model ? model.name : config.productTitle}`);
+        lines.push(`${idx + 1}. ${model ? model.name : config.singleItemTitle}`);
         lines.push(`Quantidade: ${cleanQty}`);
-        if (size) lines.push(`Tamanho: ${size.name} — ${size.dimension}`);
-        if (color) lines.push(`Cor: ${color.name}`);
-        if (config.nameField?.enabled !== false) {
+
+        if (config.messageNameFirst && config.nameField?.enabled !== false) {
+          lines.push(`Nome: ${cleanName || "(por preencher)"}`);
+        }
+        if (size) {
+          lines.push(`Tamanho: ${size.name} — ${size.dimension}`);
+        }
+        if (isDualColor) {
+          if (color) lines.push(`Cor principal: ${color.name}`);
+          if (secondaryColor) lines.push(`Cor secundária: ${secondaryColor.name}`);
+        } else if (color) {
+          lines.push(`Cor: ${color.name}`);
+        }
+        if (!config.messageNameFirst && config.nameField?.enabled !== false) {
           lines.push(`Nome: ${cleanName || "(por preencher)"}`);
         }
         lines.push("");
@@ -291,15 +328,44 @@ const clientConfig = {
       saveState();
     }
 
+    function renderColorRow(selectedId, blockedId, actionName, groupAriaLabel) {
+      return `
+        <div class="quote-colors-row" role="group" aria-label="${escapeHtml(groupAriaLabel)}">
+          ${config.colors
+            .map((c) => {
+              const isSelected = c.id === selectedId;
+              const isConflict = Boolean(blockedId && c.id === blockedId);
+              return `
+                <button
+                  type="button"
+                  class="quote-color-option ${isSelected ? "is-selected" : ""} ${isConflict ? "is-conflict-option" : ""}"
+                  data-action="${escapeHtml(actionName)}"
+                  data-value="${escapeHtml(c.id)}"
+                  aria-pressed="${isSelected ? "true" : "false"}"
+                  ${isConflict ? 'aria-disabled="true"' : ""}
+                >
+                  <span
+                    class="quote-color-swatch ${c.secondaryHex ? "is-split" : ""}"
+                    style="--sw:${escapeHtml(c.hex)};${c.secondaryHex ? `--sw2:${escapeHtml(c.secondaryHex)};` : ""}"
+                    aria-hidden="true"
+                  ></span>
+                  <span class="quote-color-label">${escapeHtml(c.name)}</span>
+                </button>
+              `;
+            })
+            .join("")}
+        </div>
+      `;
+    }
+
     function renderItems() {
       const itemTitlePrefix = capitalize(config.itemSingular);
       const canRemove = items.length > 1;
 
       itemsContainer.innerHTML = items
         .map((it, idx) => {
-          const modelsHtml =
-            config.models?.length > 0
-              ? `
+          const modelsHtml = hasModelSelector
+            ? `
             <div class="quote-field">
               <span class="quote-field-label">Modelo</span>
               <div class="quote-models-grid" data-count="${config.models.length}" role="group" aria-label="Modelo da ${config.itemSingular} ${idx + 1}">
@@ -323,7 +389,7 @@ const clientConfig = {
                   .join("")}
               </div>
             </div>`
-              : "";
+            : "";
 
           const nameHtml =
             config.nameField?.enabled !== false
@@ -344,7 +410,7 @@ const clientConfig = {
               />
               ${
                 it.errorField === "name"
-                  ? `<small class="quote-field-error">Indica o nome personalizado para esta ${escapeHtml(config.itemSingular)}.</small>`
+                  ? `<small class="quote-field-error">Indica o nome pretendido para esta ${escapeHtml(config.itemSingular)}.</small>`
                   : ""
               }
             </div>`
@@ -376,35 +442,41 @@ const clientConfig = {
             </div>`
               : "";
 
-          const colorsHtml =
-            config.colors?.length > 0
-              ? `
-            <div class="quote-field">
-              <span class="quote-field-label">Cor</span>
-              <div class="quote-colors-row" role="group" aria-label="Cor da ${config.itemSingular} ${idx + 1}">
-                ${config.colors
-                  .map(
-                    (c) => `
-                  <button
-                    type="button"
-                    class="quote-color-option ${c.id === it.colorId ? "is-selected" : ""}"
-                    data-action="select-color"
-                    data-value="${escapeHtml(c.id)}"
-                    aria-pressed="${c.id === it.colorId ? "true" : "false"}"
-                  >
-                    <span
-                      class="quote-color-swatch ${c.secondaryHex ? "is-split" : ""}"
-                      style="--sw:${escapeHtml(c.hex)};${c.secondaryHex ? `--sw2:${escapeHtml(c.secondaryHex)};` : ""}"
-                      aria-hidden="true"
-                    ></span>
-                    <span class="quote-color-label">${escapeHtml(c.name)}</span>
-                  </button>
-                `
-                  )
-                  .join("")}
-              </div>
-            </div>`
-              : "";
+          let colorsHtml = "";
+          if (config.colors?.length > 0) {
+            if (isDualColor) {
+              colorsHtml = `
+                <div class="quote-dual-colors ${it.errorField === "color-same" ? "has-error" : ""}">
+                  <div class="quote-field">
+                    <div class="quote-dual-head">
+                      <span class="quote-field-label">Cor principal</span>
+                      <button type="button" class="quote-swap-btn" data-action="swap-colors">
+                        <span aria-hidden="true">⇄</span>
+                        <span>Inverter cores</span>
+                      </button>
+                    </div>
+                    ${renderColorRow(it.colorId, it.secondaryColorId, "select-color", `Cor principal da ${config.itemSingular} ${idx + 1}`)}
+                  </div>
+                  <div class="quote-field">
+                    <span class="quote-field-label">Cor secundária</span>
+                    ${renderColorRow(it.secondaryColorId, it.colorId, "select-secondary-color", `Cor secundária da ${config.itemSingular} ${idx + 1}`)}
+                  </div>
+                  ${
+                    it.errorField === "color-same"
+                      ? `<small class="quote-field-error">A cor principal e a cor secundária devem ser diferentes. Para trocar a ordem, utiliza «Inverter cores».</small>`
+                      : ""
+                  }
+                </div>
+              `;
+            } else {
+              colorsHtml = `
+                <div class="quote-field">
+                  <span class="quote-field-label">Cor</span>
+                  ${renderColorRow(it.colorId, "", "select-color", `Cor da ${config.itemSingular} ${idx + 1}`)}
+                </div>
+              `;
+            }
+          }
 
           return `
             <article class="quote-item-card" data-item-index="${idx}" data-item-uid="${it.uid}">
@@ -480,7 +552,38 @@ const clientConfig = {
         item.sizeId = btn.getAttribute("data-value") || item.sizeId;
         renderItems();
       } else if (action === "select-color") {
-        item.colorId = btn.getAttribute("data-value") || item.colorId;
+        const nextVal = btn.getAttribute("data-value") || item.colorId;
+        if (isDualColor && nextVal === item.secondaryColorId) {
+          item.errorField = "color-same";
+          renderItems();
+          setFeedback(
+            `Em ${capitalize(config.itemSingular)} #${idx + 1}, a cor principal e a cor secundária não podem ser iguais. Para inverter, utiliza «Inverter cores».`,
+            "error"
+          );
+          return;
+        }
+        item.colorId = nextVal;
+        if (item.errorField === "color-same") item.errorField = "";
+        renderItems();
+      } else if (action === "select-secondary-color") {
+        const nextVal = btn.getAttribute("data-value") || item.secondaryColorId;
+        if (nextVal === item.colorId) {
+          item.errorField = "color-same";
+          renderItems();
+          setFeedback(
+            `Em ${capitalize(config.itemSingular)} #${idx + 1}, a cor secundária deve ser diferente da cor principal. Para inverter, utiliza «Inverter cores».`,
+            "error"
+          );
+          return;
+        }
+        item.secondaryColorId = nextVal;
+        if (item.errorField === "color-same") item.errorField = "";
+        renderItems();
+      } else if (action === "swap-colors" && isDualColor) {
+        const prevPrimary = item.colorId;
+        item.colorId = item.secondaryColorId;
+        item.secondaryColorId = prevPrimary;
+        if (item.errorField === "color-same") item.errorField = "";
         renderItems();
       } else if (action === "dec-qty") {
         const cur = Number.parseInt(String(item.qty), 10) || 1;
@@ -573,7 +676,7 @@ const clientConfig = {
       let firstInvalid = null;
       items.forEach((it, idx) => {
         it.errorField = "";
-        if (config.models?.length > 0 && !config.models.some((m) => m.id === it.modelId)) {
+        if (hasModelSelector && !config.models.some((m) => m.id === it.modelId)) {
           it.errorField = "model";
         } else if (config.nameField?.enabled !== false && String(it.name || "").trim().length === 0) {
           it.errorField = "name";
@@ -581,6 +684,10 @@ const clientConfig = {
           it.errorField = "size";
         } else if (config.colors?.length > 0 && !config.colors.some((c) => c.id === it.colorId)) {
           it.errorField = "color";
+        } else if (isDualColor && !config.colors.some((c) => c.id === it.secondaryColorId)) {
+          it.errorField = "color";
+        } else if (isDualColor && it.colorId === it.secondaryColorId) {
+          it.errorField = "color-same";
         } else {
           const q = Number(it.qty);
           if (!Number.isInteger(q) || q < 1) {
@@ -598,10 +705,12 @@ const clientConfig = {
         const label = `${capitalize(config.itemSingular)} #${firstInvalid.idx + 1}`;
         const msg =
           firstInvalid.item.errorField === "name"
-            ? `Indica o nome personalizado em ${label} antes de continuar.`
-            : firstInvalid.item.errorField === "qty"
-              ? `A quantidade em ${label} deve ser um número inteiro positivo.`
-              : `Completa todas as opções em ${label} antes de continuar.`;
+            ? `Indica o nome pretendido em ${label} antes de continuar.`
+            : firstInvalid.item.errorField === "color-same"
+              ? `Escolhe duas cores diferentes em ${label} antes de continuar.`
+              : firstInvalid.item.errorField === "qty"
+                ? `A quantidade em ${label} deve ser um número inteiro positivo.`
+                : `Completa todas as opções em ${label} antes de continuar.`;
         setFeedback(msg, "error");
 
         const card = itemsContainer.querySelector(`[data-item-index="${firstInvalid.idx}"]`);
@@ -610,7 +719,9 @@ const clientConfig = {
             ? card?.querySelector("input[data-action='input-qty']")
             : card?.querySelector("input[data-action='input-name']");
         card?.scrollIntoView({ behavior: "smooth", block: "center" });
-        if (field instanceof HTMLElement) field.focus();
+        if (field instanceof HTMLElement && firstInvalid.item.errorField !== "color-same") {
+          field.focus();
+        }
         return false;
       }
 

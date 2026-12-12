@@ -18,12 +18,40 @@
     "alt": "Bola de Natal de duas cores em branco com nome dourado em relevo"
   },
   "models": [],
-  "sizes": [],
-  "colors": [
-    { "id": "branco-dourado", "name": "Branco + Dourado", "hex": "#c9a456", "secondaryHex": "#f5f2eb" }
+  "sizes": [
+    { "id": "normal", "name": "Normal", "dimension": "8 cm" },
+    { "id": "mini", "name": "Mini", "dimension": "5,5 cm" }
   ],
+  "sizeNote": "O tamanho Mini (5,5 cm) é ideal para árvores de Natal mais pequenas.",
+  "colors": [
+    { "id": "branco", "name": "Branco", "hex": "#f5f2eb" },
+    { "id": "dourado", "name": "Dourado", "hex": "#c9a456" },
+    { "id": "verde", "name": "Verde", "hex": "#1f6f4a" },
+    { "id": "vermelho", "name": "Vermelho", "hex": "#c93338" },
+    { "id": "cinzento", "name": "Cinzento", "hex": "#8e95a0" }
+  ],
+  "colorNote": "Combina duas cores à tua escolha entre as opções disponíveis.",
   "finishesText": "Base lisa acetinada combinada com letras em relevo brilhante.",
+  "materialText": "Produzidas em PLA, um plástico de origem renovável, leve, resistente e duradouro, ideal para peças decorativas que podem ser reutilizadas ano após ano.",
   "customizationText": "Nome personalizado em relevo com combinação de duas cores.",
+  "quoteAssistant": {
+    "enabled": true,
+    "colorMode": "dual",
+    "singleItemTitle": "Bola de Natal de duas cores",
+    "itemSingular": "bola",
+    "itemPlural": "bolas",
+    "addLabel": "Adicionar outra bola",
+    "duplicateLabel": "Duplicar esta configuração",
+    "removeLabel": "Remover bola",
+    "messageNameFirst": true,
+    "nameField": {
+      "enabled": true,
+      "label": "Nome personalizado",
+      "placeholder": "Ex.: Maria",
+      "maxLength": 36
+    },
+    "messageIntro": "Gostaria de solicitar um orçamento para as seguintes bolas de Natal de duas cores:"
+  },
   "gallery": [
     { "src": "/assets/foto-18.webp", "preview": "/assets/capa-foto-18.webp", "mini": "/assets/mini-foto-18.webp", "width": 1000, "height": 1500, "kind": "principal", "alt": "Bola de Natal de duas cores branca e dourada" }
   ],

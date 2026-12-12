@@ -7,7 +7,7 @@
   "category": "patinhas",
   "title": "Patinhas Personalizadas",
   "shortDescription": "Modelos específicos para cão e gato, disponíveis em 8 cm e 5,5 cm.",
-  "description": "Ornamentos impressos em 3D dedicados aos animais de estimação, com formatos distintos para cão e gato e nome integrado na peça.",
+  "description": "Dedicados aos animais de estimação, com formatos distintos para cão e gato e nome integrado na peça.",
   "price": null,
   "coverImage": {
     "src": "/assets/foto-03.webp",
@@ -23,14 +23,16 @@
       "name": "Patinha de Cão",
       "image": "/assets/catalogo/patinhas/modelos/patinha-cao.webp",
       "width": 1254,
-      "height": 1254
+      "height": 1254,
+      "transparentBg": true
     },
     {
       "id": "patinha-gato",
       "name": "Patinha de Gato",
       "image": "/assets/catalogo/patinhas/modelos/patinha-gato.webp",
       "width": 1254,
-      "height": 1254
+      "height": 1254,
+      "transparentBg": true
     }
   ],
   "sizes": [
@@ -40,10 +42,31 @@
   "sizeNote": "O tamanho Mini (5,5 cm) é ideal para árvores de Natal mais pequenas.",
   "colors": [
     { "id": "branco", "name": "Branco", "hex": "#f5f2eb" },
-    { "id": "dourado", "name": "Dourado", "hex": "#c9a456" }
+    { "id": "dourado", "name": "Dourado", "hex": "#c9a456" },
+    { "id": "verde", "name": "Verde", "hex": "#1f6f4a" },
+    { "id": "vermelho", "name": "Vermelho", "hex": "#c93338" },
+    { "id": "cinzento", "name": "Cinzento", "hex": "#8e95a0" }
   ],
   "finishesText": "Liso acetinado ou com brilho subtil (glitter), conforme a cor.",
+  "materialText": "Produzidas em PLA, um plástico de origem renovável, leve, resistente e duradouro, ideal para peças decorativas que podem ser reutilizadas ano após ano.",
   "customizationText": "Nome do animal, modelo (cão ou gato), tamanho e cor à escolha.",
+  "quoteAssistant": {
+    "enabled": true,
+    "colorMode": "single",
+    "itemSingular": "patinha",
+    "itemPlural": "patinhas",
+    "addLabel": "Adicionar outra patinha",
+    "duplicateLabel": "Duplicar esta configuração",
+    "removeLabel": "Remover patinha",
+    "messageNameFirst": true,
+    "nameField": {
+      "enabled": true,
+      "label": "Nome do animal",
+      "placeholder": "Ex.: Mel",
+      "maxLength": 36
+    },
+    "messageIntro": "Gostaria de solicitar um orçamento para as seguintes patinhas personalizadas:"
+  },
   "gallery": [
     { "src": "/assets/foto-03.webp", "preview": "/assets/capa-foto-03.webp", "mini": "/assets/mini-foto-03.webp", "width": 1114, "height": 1500, "kind": "principal", "alt": "Patinhas personalizadas em branco na árvore de Natal" },
     { "src": "/assets/foto-16.webp", "preview": "/assets/capa-foto-16.webp", "mini": "/assets/mini-foto-16.webp", "width": 1500, "height": 1000, "kind": "ambiente", "alt": "Três patinhas personalizadas em dourado na árvore" }
