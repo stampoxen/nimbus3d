@@ -117,7 +117,7 @@
       "title": "Acabamentos"
     },
     "material": {
-      "enabled": false,
+      "enabled": true,
       "title": "Material"
     },
     "customization": {
