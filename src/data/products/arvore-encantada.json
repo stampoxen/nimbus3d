@@ -1,49 +1,172 @@
 {
+  "title": "Árvore Encantada",
   "slug": "arvore-encantada",
-  "legacyHashes": ["peca-arvore-encantada"],
   "published": true,
   "featured": true,
   "order": 4,
   "category": "arvores-natal",
-  "title": "Árvore Encantada",
+  "price": "",
   "shortDescription": "Árvore de mesa com laço, bola central personalizada e base opcional.",
   "description": "Árvore decorativa de mesa impressa em 3D com bola suspensa personalizada e laço. Adequada para famílias, empresas ou clínicas.",
-  "price": null,
   "coverImage": {
     "src": "/assets/arvore-05.webp",
+    "alt": "Árvore Encantada branca com laço vermelho e bola suspensa personalizada",
     "preview": "/assets/arvore-05.webp",
     "mini": "/assets/mini-arvore-05.webp",
     "width": 1080,
-    "height": 1350,
-    "alt": "Árvore Encantada branca com laço vermelho e bola suspensa personalizada"
+    "height": 1350
+  },
+  "gallery": [
+    {
+      "src": "/assets/arvore-05.webp",
+      "alt": "Árvore Encantada branca com laço vermelho",
+      "kind": "principal",
+      "preview": "/assets/arvore-05.webp",
+      "mini": "/assets/mini-arvore-05.webp",
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "src": "/assets/arvore-02.webp",
+      "alt": "Árvore Encantada com bola e laço dourados",
+      "kind": "ambiente",
+      "preview": "/assets/capa-arvore-02.webp",
+      "mini": "/assets/mini-arvore-02.webp",
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "src": "/assets/arvore-04.webp",
+      "alt": "Conjunto de três Árvores Encantadas personalizadas",
+      "kind": "ambiente",
+      "preview": "/assets/capa-arvore-04.webp",
+      "mini": "/assets/mini-arvore-04.webp",
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "src": "/assets/arvore-03.webp",
+      "alt": "Árvores Encantadas preparadas para empresas e equipas",
+      "kind": "ambiente",
+      "preview": "/assets/capa-arvore-03.webp",
+      "mini": "/assets/mini-arvore-03.webp",
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "src": "/assets/arvore-01.webp",
+      "alt": "Pormenor da bola suspensa personalizada para clínica",
+      "kind": "detalhe",
+      "preview": "/assets/capa-arvore-01.webp",
+      "mini": "/assets/mini-arvore-01.webp",
+      "width": 1440,
+      "height": 1440
+    },
+    {
+      "src": "/assets/arvore-07.webp",
+      "alt": "Detalhe da bola suspensa e laço vermelho",
+      "kind": "detalhe",
+      "preview": "/assets/capa-arvore-07.webp",
+      "mini": "/assets/mini-arvore-07.webp",
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "src": "/assets/arvore-08.webp",
+      "alt": "Árvore Encantada em ambiente iluminado",
+      "kind": "ambiente",
+      "preview": "/assets/capa-arvore-08.webp",
+      "mini": "/assets/mini-arvore-08.webp",
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "src": "/assets/arvore-09.webp",
+      "alt": "Pormenor da inscrição personalizada no centro da árvore",
+      "kind": "detalhe",
+      "preview": "/assets/capa-arvore-09.webp",
+      "mini": "/assets/mini-arvore-09.webp",
+      "width": 1114,
+      "height": 1500
+    },
+    {
+      "src": "/assets/arvore-06.webp",
+      "alt": "Vista completa da Árvore Encantada com base",
+      "kind": "ambiente",
+      "preview": "/assets/capa-arvore-06.webp",
+      "mini": "/assets/mini-arvore-06.webp",
+      "width": 1114,
+      "height": 1500
+    }
+  ],
+  "sections": {
+    "models": {
+      "enabled": false,
+      "title": "Modelos disponíveis"
+    },
+    "sizes": {
+      "enabled": false,
+      "title": "Tamanhos disponíveis"
+    },
+    "colors": {
+      "enabled": true,
+      "title": "Cores disponíveis"
+    },
+    "finishes": {
+      "enabled": true,
+      "title": "Acabamentos"
+    },
+    "material": {
+      "enabled": false,
+      "title": "Material"
+    },
+    "customization": {
+      "enabled": true,
+      "title": "Personalização"
+    },
+    "quote": {
+      "enabled": true
+    },
+    "reviews": {
+      "enabled": false,
+      "title": "Avaliações"
+    },
+    "related": {
+      "enabled": true,
+      "title": "Produtos relacionados"
+    }
   },
   "models": [],
   "sizes": [],
+  "sizeNote": "",
   "colors": [
-    { "id": "branco-vermelho", "name": "Branco + Vermelho", "hex": "#c93338", "secondaryHex": "#f5f2eb" },
-    { "id": "branco-dourado", "name": "Branco + Dourado", "hex": "#c9a456", "secondaryHex": "#f5f2eb" }
+    {
+      "name": "Branco + Vermelho",
+      "hex": "#c93338",
+      "secondaryHex": "#f5f2eb",
+      "active": true,
+      "id": "branco-vermelho"
+    },
+    {
+      "name": "Branco + Dourado",
+      "hex": "#c9a456",
+      "secondaryHex": "#f5f2eb",
+      "active": true,
+      "id": "branco-dourado"
+    }
   ],
+  "colorNote": "",
   "finishesText": "Estrutura rígida de mesa em filamento branco com laço em tecido e bola central.",
   "materialText": "",
   "customizationText": "Nome ou identificação na bola suspensa e inscrição opcional na base.",
-  "sections": {
-    "models": { "enabled": false, "title": "Modelos disponíveis" },
-    "sizes": { "enabled": false, "title": "Tamanhos disponíveis" },
-    "colors": { "enabled": true, "title": "Cores disponíveis" },
-    "finishes": { "enabled": true, "title": "Acabamentos" },
-    "material": { "enabled": false, "title": "Material" },
-    "customization": { "enabled": true, "title": "Personalização" },
-    "quote": { "enabled": true },
-    "reviews": { "enabled": false, "title": "Avaliações" },
-    "related": { "enabled": true, "title": "Produtos relacionados" }
-  },
   "quoteAssistant": {
-    "enabled": false,
+    "enabled": true,
     "enableModelSelection": false,
     "enableSizeSelection": false,
-    "colorMode": "single",
-    "itemSingular": "árvore",
-    "itemPlural": "árvores",
+    "colorMode": "dual",
+    "singleItemTitle": "",
+    "itemSingular": "Árvore Encantada",
+    "itemPlural": "Árvores Encantadas",
     "addLabel": "Adicionar outra árvore",
     "duplicateLabel": "Duplicar esta configuração",
     "removeLabel": "Remover árvore",
@@ -56,17 +179,13 @@
     },
     "messageIntro": "Gostaria de solicitar um orçamento para as seguintes Árvores Encantadas:"
   },
-  "gallery": [
-    { "src": "/assets/arvore-05.webp", "preview": "/assets/arvore-05.webp", "mini": "/assets/mini-arvore-05.webp", "width": 1080, "height": 1350, "kind": "principal", "alt": "Árvore Encantada branca com laço vermelho" },
-    { "src": "/assets/arvore-02.webp", "preview": "/assets/capa-arvore-02.webp", "mini": "/assets/mini-arvore-02.webp", "width": 1080, "height": 1350, "kind": "ambiente", "alt": "Árvore Encantada com bola e laço dourados" },
-    { "src": "/assets/arvore-04.webp", "preview": "/assets/capa-arvore-04.webp", "mini": "/assets/mini-arvore-04.webp", "width": 1080, "height": 1350, "kind": "ambiente", "alt": "Conjunto de três Árvores Encantadas personalizadas" },
-    { "src": "/assets/arvore-03.webp", "preview": "/assets/capa-arvore-03.webp", "mini": "/assets/mini-arvore-03.webp", "width": 1080, "height": 1350, "kind": "ambiente", "alt": "Árvores Encantadas preparadas para empresas e equipas" },
-    { "src": "/assets/arvore-01.webp", "preview": "/assets/capa-arvore-01.webp", "mini": "/assets/mini-arvore-01.webp", "width": 1440, "height": 1440, "kind": "detalhe", "alt": "Pormenor da bola suspensa personalizada para clínica" },
-    { "src": "/assets/arvore-07.webp", "preview": "/assets/capa-arvore-07.webp", "mini": "/assets/mini-arvore-07.webp", "width": 1080, "height": 1350, "kind": "detalhe", "alt": "Detalhe da bola suspensa e laço vermelho" },
-    { "src": "/assets/arvore-08.webp", "preview": "/assets/capa-arvore-08.webp", "mini": "/assets/mini-arvore-08.webp", "width": 1080, "height": 1350, "kind": "ambiente", "alt": "Árvore Encantada em ambiente iluminado" },
-    { "src": "/assets/arvore-09.webp", "preview": "/assets/capa-arvore-09.webp", "mini": "/assets/mini-arvore-09.webp", "width": 1114, "height": 1500, "kind": "detalhe", "alt": "Pormenor da inscrição personalizada no centro da árvore" },
-    { "src": "/assets/arvore-06.webp", "preview": "/assets/capa-arvore-06.webp", "mini": "/assets/mini-arvore-06.webp", "width": 1114, "height": 1500, "kind": "ambiente", "alt": "Vista completa da Árvore Encantada com base" }
+  "relatedSlugs": [
+    "arvore-da-familia",
+    "bolas-de-natal-personalizadas",
+    "bolas-de-natal-duas-cores"
   ],
   "reviews": [],
-  "relatedSlugs": ["arvore-da-familia", "bolas-de-natal-personalizadas", "bolas-de-natal-duas-cores"]
+  "legacyHashes": [
+    "peca-arvore-encantada"
+  ]
 }
