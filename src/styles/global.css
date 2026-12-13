@@ -1706,3 +1706,13 @@ em {
     transform: none;
   }
 }
+
+/* Logótipo oficial no cabeçalho */
+.site-header .logo { flex: 0 0 auto; }
+.site-header .logo img { display: block; width: auto; height: 58px; max-width: 100%; object-fit: contain; }
+@media (max-width: 760px) {
+  .site-header .logo img { height: 44px; }
+}
+@media (max-width: 370px) {
+  .site-header .logo img { height: 40px; }
+}
