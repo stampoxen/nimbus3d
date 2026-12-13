@@ -5,31 +5,46 @@ const { product } = Astro.props;
 const site = getSiteConfig();
 const qa = product.quoteAssistant || {};
 
+const useModelsInAssistant =
+  qa.enableModelSelection !== false && (product.models || []).length > 0;
+const useSizesInAssistant =
+  qa.enableSizeSelection !== false && (product.sizes || []).length > 0;
+const resolvedColorMode =
+  qa.colorMode === "none" ? "none" : qa.colorMode === "dual" ? "dual" : "single";
+const useColorsInAssistant =
+  resolvedColorMode !== "none" && (product.colors || []).length > 0;
+
 const clientConfig = {
   slug: product.slug,
   productTitle: product.title,
   singleItemTitle: qa.singleItemTitle || product.title,
   brandName: site.brandName || "Nimbus3Dprint",
   instagramDirectUrl: site.instagramDirectUrl || "",
-  colorMode: qa.colorMode === "dual" ? "dual" : "single",
+  colorMode: useColorsInAssistant ? resolvedColorMode : "none",
   messageNameFirst: Boolean(qa.messageNameFirst),
-  models: (product.models || []).map((m) => ({
-    id: m.id,
-    name: m.name,
-    image: m.image,
-    transparentBg: Boolean(m.transparentBg)
-  })),
-  sizes: (product.sizes || []).map((s) => ({
-    id: s.id,
-    name: s.name,
-    dimension: s.dimension
-  })),
-  colors: (product.colors || []).map((c) => ({
-    id: c.id,
-    name: c.name,
-    hex: c.hex,
-    secondaryHex: c.secondaryHex || ""
-  })),
+  models: useModelsInAssistant
+    ? (product.models || []).map((m) => ({
+        id: m.id,
+        name: m.name,
+        image: m.image,
+        transparentBg: Boolean(m.transparentBg)
+      }))
+    : [],
+  sizes: useSizesInAssistant
+    ? (product.sizes || []).map((s) => ({
+        id: s.id,
+        name: s.name,
+        dimension: s.dimension
+      }))
+    : [],
+  colors: useColorsInAssistant
+    ? (product.colors || []).map((c) => ({
+        id: c.id,
+        name: c.name,
+        hex: c.hex,
+        secondaryHex: c.secondaryHex || ""
+      }))
+    : [],
   itemSingular: qa.itemSingular || "peça",
   itemPlural: qa.itemPlural || "peças",
   addLabel: qa.addLabel || "Adicionar outra peça",
@@ -151,6 +166,7 @@ const clientConfig = {
   document.querySelectorAll("[data-quote-assistant]").forEach((root) => {
     const config = JSON.parse(root.getAttribute("data-quote-config") || "{}");
     const isDualColor = config.colorMode === "dual";
+    const isColorEnabled = config.colorMode !== "none" && Array.isArray(config.colors) && config.colors.length > 0;
     const hasModelSelector = Array.isArray(config.models) && config.models.length > 1;
     const dialog = root.querySelector("[data-quote-dialog]");
     const openBtn = root.querySelector("[data-quote-open]");
@@ -279,11 +295,13 @@ const clientConfig = {
         if (size) {
           lines.push(`Tamanho: ${size.name} — ${size.dimension}`);
         }
-        if (isDualColor) {
-          if (color) lines.push(`Cor principal: ${color.name}`);
-          if (secondaryColor) lines.push(`Cor secundária: ${secondaryColor.name}`);
-        } else if (color) {
-          lines.push(`Cor: ${color.name}`);
+        if (isColorEnabled) {
+          if (isDualColor) {
+            if (color) lines.push(`Cor principal: ${color.name}`);
+            if (secondaryColor) lines.push(`Cor secundária: ${secondaryColor.name}`);
+          } else if (color) {
+            lines.push(`Cor: ${color.name}`);
+          }
         }
         if (!config.messageNameFirst && config.nameField?.enabled !== false) {
           lines.push(`Nome: ${cleanName || "(por preencher)"}`);

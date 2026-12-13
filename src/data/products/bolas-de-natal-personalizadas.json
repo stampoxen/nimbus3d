@@ -58,8 +58,22 @@
   "finishesText": "Liso acetinado ou com brilho subtil (glitter), conforme a cor.",
   "materialText": "Produzidas em PLA, um plástico de origem renovável, leve, resistente e duradouro, ideal para peças decorativas que podem ser reutilizadas ano após ano.",
   "customizationText": "Nome, modelo, tamanho e cor à escolha. Os nomes presentes nas imagens são exemplos de personalização.",
+  "sections": {
+    "models": { "enabled": true, "title": "Modelos disponíveis" },
+    "sizes": { "enabled": true, "title": "Tamanhos disponíveis" },
+    "colors": { "enabled": true, "title": "Cores disponíveis" },
+    "finishes": { "enabled": true, "title": "Acabamentos" },
+    "material": { "enabled": true, "title": "Material" },
+    "customization": { "enabled": true, "title": "Personalização" },
+    "quote": { "enabled": true },
+    "reviews": { "enabled": false, "title": "Avaliações" },
+    "related": { "enabled": true, "title": "Produtos relacionados" }
+  },
   "quoteAssistant": {
     "enabled": true,
+    "enableModelSelection": true,
+    "enableSizeSelection": true,
+    "colorMode": "single",
     "itemSingular": "bola",
     "itemPlural": "bolas",
     "addLabel": "Adicionar outra bola",

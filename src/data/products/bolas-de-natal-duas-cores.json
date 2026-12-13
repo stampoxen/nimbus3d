@@ -34,8 +34,21 @@
   "finishesText": "Base lisa acetinada combinada com letras em relevo brilhante.",
   "materialText": "Produzidas em PLA, um plástico de origem renovável, leve, resistente e duradouro, ideal para peças decorativas que podem ser reutilizadas ano após ano.",
   "customizationText": "Nome personalizado em relevo com combinação de duas cores.",
+  "sections": {
+    "models": { "enabled": false, "title": "Modelos disponíveis" },
+    "sizes": { "enabled": true, "title": "Tamanhos disponíveis" },
+    "colors": { "enabled": true, "title": "Cores disponíveis" },
+    "finishes": { "enabled": true, "title": "Acabamentos" },
+    "material": { "enabled": true, "title": "Material" },
+    "customization": { "enabled": true, "title": "Personalização" },
+    "quote": { "enabled": true },
+    "reviews": { "enabled": false, "title": "Avaliações" },
+    "related": { "enabled": true, "title": "Produtos relacionados" }
+  },
   "quoteAssistant": {
     "enabled": true,
+    "enableModelSelection": false,
+    "enableSizeSelection": true,
     "colorMode": "dual",
     "singleItemTitle": "Bola de Natal de duas cores",
     "itemSingular": "bola",

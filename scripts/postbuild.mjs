@@ -33,7 +33,7 @@ for (const orig of EXPECTED_ORIGINALS) {
 }
 
 const forbidden = relPaths.filter((p) =>
-  /(RELATORIO|\.md$|\.zip$|^documentacao\/|^scripts\/|netlify\.toml$|LEIA-ME)/i.test(p)
+  /(RELATORIO|AGENTS|\.md$|\.zip$|\.env|^documentacao\/|^scripts\/|netlify\.toml$|LEIA-ME)/i.test(p)
 );
 if (forbidden.length > 0) {
   throw new Error(`Ficheiros internos detetados em dist/: ${forbidden.join(", ")}`);

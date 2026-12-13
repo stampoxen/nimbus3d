@@ -24,7 +24,38 @@
     { "id": "dourado", "name": "Dourado", "hex": "#c9a456" }
   ],
   "finishesText": "Ornamentos suspensos em filamento liso ou com brilho subtil sobre suporte decorativo.",
+  "materialText": "",
   "customizationText": "Combinação livre de bolas e patinhas personalizadas com cada nome e cor à escolha.",
+  "sections": {
+    "models": { "enabled": false, "title": "Modelos disponíveis" },
+    "sizes": { "enabled": false, "title": "Tamanhos disponíveis" },
+    "colors": { "enabled": true, "title": "Cores disponíveis" },
+    "finishes": { "enabled": true, "title": "Acabamentos" },
+    "material": { "enabled": false, "title": "Material" },
+    "customization": { "enabled": true, "title": "Personalização" },
+    "quote": { "enabled": true },
+    "reviews": { "enabled": false, "title": "Avaliações" },
+    "related": { "enabled": true, "title": "Produtos relacionados" }
+  },
+  "quoteAssistant": {
+    "enabled": false,
+    "enableModelSelection": false,
+    "enableSizeSelection": false,
+    "colorMode": "single",
+    "itemSingular": "conjunto",
+    "itemPlural": "conjuntos",
+    "addLabel": "Adicionar outro conjunto",
+    "duplicateLabel": "Duplicar esta configuração",
+    "removeLabel": "Remover conjunto",
+    "messageNameFirst": true,
+    "nameField": {
+      "enabled": true,
+      "label": "Nomes a incluir",
+      "placeholder": "Ex.: Ana, João, Mel",
+      "maxLength": 60
+    },
+    "messageIntro": "Gostaria de solicitar um orçamento para a seguinte Árvore da Família:"
+  },
   "gallery": [
     { "src": "/assets/foto-11.webp", "preview": "/assets/capa-foto-11.webp", "mini": "/assets/mini-foto-11.webp", "width": 1114, "height": 1500, "kind": "principal", "alt": "Conjunto Árvore da Família em branco" },
     { "src": "/assets/foto-09.webp", "preview": "/assets/capa-foto-09.webp", "mini": "/assets/mini-foto-09.webp", "width": 1114, "height": 1500, "kind": "detalhe", "alt": "Detalhe da bola e patinha suspensas em branco cintilante" },

@@ -20,8 +20,19 @@ export function getStaticPaths() {
 
 const site = getSiteConfig();
 const { product } = Astro.props;
+const sec = product.sections;
 const category = getCategoryById(product.category);
-const related = getRelatedProducts(product);
+const related = sec.related.enabled ? getRelatedProducts(product) : [];
+
+const showModels = sec.models.enabled && product.models?.length > 0;
+const showSizes = sec.sizes.enabled && product.sizes?.length > 0;
+const showColors = sec.colors.enabled && product.colors?.length > 0;
+const showFinishes = sec.finishes.enabled && Boolean(product.finishesText?.trim());
+const showMaterial = sec.material.enabled && Boolean(product.materialText?.trim());
+const showCustomization = sec.customization.enabled && Boolean(product.customizationText?.trim());
+const showQuoteArea = sec.quote.enabled;
+const showReviews = sec.reviews.enabled && product.reviews?.length > 0;
+const showRelated = sec.related.enabled && related.length > 0;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -35,7 +46,7 @@ const jsonLd = {
 ---
 <BaseLayout
   title={`${product.title} — ${site.brandName}`}
-  description={product.shortDescription}
+  description={product.shortDescription || product.description}
   ogImage={product.coverImage.preview || product.coverImage.src}
   ogType="product"
   jsonLd={jsonLd}
@@ -56,19 +67,19 @@ const jsonLd = {
       <ProductGallery gallery={product.gallery} productTitle={product.title} />
 
       <div class="pdp-info">
-        <!-- 2. Nome do produto (+ slot de preço preparado) -->
+        <!-- 2. Nome do produto (+ slot de preço opcional) -->
         <div class="pdp-header">
           <h1 class="pdp-title">{product.title}</h1>
           {product.price && <p class="pdp-price">{product.price}</p>}
         </div>
 
         <!-- 3. Descrição comercial curta -->
-        <p class="pdp-desc">{product.description}</p>
+        {product.description?.trim() && <p class="pdp-desc">{product.description}</p>}
 
         <!-- 4. Modelos disponíveis -->
-        {product.models?.length > 0 && (
+        {showModels && (
           <section class="pdp-block" aria-labelledby="pdp-modelos">
-            <h2 id="pdp-modelos" class="pdp-label">Modelos disponíveis</h2>
+            <h2 id="pdp-modelos" class="pdp-label">{sec.models.title}</h2>
             <div class="pdp-models" data-count={product.models.length}>
               {product.models.map((model) => (
                 <figure class="pdp-model-item">
@@ -90,9 +101,9 @@ const jsonLd = {
         )}
 
         <!-- 5. Tamanhos disponíveis -->
-        {product.sizes?.length > 0 && (
+        {showSizes && (
           <section class="pdp-block" aria-labelledby="pdp-tamanhos">
-            <h2 id="pdp-tamanhos" class="pdp-label">Tamanhos disponíveis</h2>
+            <h2 id="pdp-tamanhos" class="pdp-label">{sec.sizes.title}</h2>
             <div class="pdp-sizes">
               {product.sizes.map((sz) => (
                 <div class="pdp-size-box">
@@ -101,14 +112,14 @@ const jsonLd = {
                 </div>
               ))}
             </div>
-            {product.sizeNote && <p class="pdp-hint">{product.sizeNote}</p>}
+            {product.sizeNote?.trim() && <p class="pdp-hint">{product.sizeNote}</p>}
           </section>
         )}
 
         <!-- 6. Cores disponíveis (amostras visuais informativas) -->
-        {product.colors?.length > 0 && (
+        {showColors && (
           <section class="pdp-block" aria-labelledby="pdp-cores">
-            <h2 id="pdp-cores" class="pdp-label">Cores disponíveis</h2>
+            <h2 id="pdp-cores" class="pdp-label">{sec.colors.title}</h2>
             <ul class="pdp-colors">
               {product.colors.map((c) => (
                 <li class="pdp-color-item">
@@ -121,50 +132,73 @@ const jsonLd = {
                 </li>
               ))}
             </ul>
-            {product.colorNote && <p class="pdp-hint">{product.colorNote}</p>}
+            {product.colorNote?.trim() && <p class="pdp-hint">{product.colorNote}</p>}
           </section>
         )}
 
         <!-- 7. Acabamentos disponíveis -->
-        {product.finishesText && (
+        {showFinishes && (
           <section class="pdp-block pdp-text-block" aria-labelledby="pdp-acabamentos">
-            <h2 id="pdp-acabamentos" class="pdp-label">Acabamentos</h2>
+            <h2 id="pdp-acabamentos" class="pdp-label">{sec.finishes.title}</h2>
             <p>{product.finishesText}</p>
           </section>
         )}
 
-        <!-- 7.1. Material (quando definido no produto) -->
-        {product.materialText && (
+        <!-- 7.1. Material -->
+        {showMaterial && (
           <section class="pdp-block pdp-text-block" aria-labelledby="pdp-material">
-            <h2 id="pdp-material" class="pdp-label">Material</h2>
+            <h2 id="pdp-material" class="pdp-label">{sec.material.title}</h2>
             <p>{product.materialText}</p>
           </section>
         )}
 
         <!-- 8. Personalização -->
-        {product.customizationText && (
+        {showCustomization && (
           <section class="pdp-block pdp-text-block" aria-labelledby="pdp-personalizacao">
-            <h2 id="pdp-personalizacao" class="pdp-label">Personalização</h2>
+            <h2 id="pdp-personalizacao" class="pdp-label">{sec.customization.title}</h2>
             <p>{product.customizationText}</p>
           </section>
         )}
 
         <!-- 9. Assistente de orçamento ou Encomendas pelo Instagram -->
-        <div class="pdp-cta-wrap">
-          {product.quoteAssistant?.enabled ? (
-            <QuoteAssistant product={product} />
-          ) : (
-            <InstagramNotice />
-          )}
-        </div>
+        {showQuoteArea && (
+          <div class="pdp-cta-wrap">
+            {product.quoteAssistant?.enabled ? (
+              <QuoteAssistant product={product} />
+            ) : (
+              <InstagramNotice />
+            )}
+          </div>
+        )}
       </div>
     </div>
 
+    <!-- 9.1. Avaliações reais (apenas quando ativadas e existentes) -->
+    {showReviews && (
+      <section class="pdp-reviews" aria-labelledby="avaliacoes-title">
+        <h2 id="avaliacoes-title">{sec.reviews.title}</h2>
+        <div class="reviews-grid">
+          {product.reviews.map((rev) => (
+            <blockquote class="review-card">
+              <p>«{rev.text}»</p>
+              {rev.author && <footer>— {rev.author}</footer>}
+            </blockquote>
+          ))}
+        </div>
+      </section>
+    )}
+
     <!-- 10. Produtos relacionados -->
-    {related.length > 0 && (
+    {showRelated && (
       <section class="pdp-related" aria-labelledby="relacionados-title">
         <div class="pdp-related-head">
-          <h2 id="relacionados-title">Produtos <em>relacionados.</em></h2>
+          <h2 id="relacionados-title">
+            {sec.related.title === "Produtos relacionados" ? (
+              <>Produtos <em>relacionados.</em></>
+            ) : (
+              sec.related.title
+            )}
+          </h2>
           <a href="/#colecao">Ver coleção →</a>
         </div>
         <div class="related-grid">

@@ -1386,6 +1386,41 @@ em {
   line-height: 1.42;
 }
 
+/* 9.1. Avaliações reais (quando ativadas) */
+.pdp-reviews {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #ffffff1f;
+  display: grid;
+  gap: 14px;
+}
+.pdp-reviews h2 {
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.08;
+}
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+.review-card {
+  margin: 0;
+  padding: 15px 18px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid #e8c77d38;
+  display: grid;
+  gap: 8px;
+}
+.review-card p {
+  font-size: 14.5px;
+  color: var(--ivory);
+}
+.review-card footer {
+  font-size: 12.5px;
+  color: var(--champagne);
+}
+
 /* 10. Produtos relacionados */
 .pdp-related {
   margin-top: 36px;

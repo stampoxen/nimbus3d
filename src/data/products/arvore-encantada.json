@@ -24,7 +24,38 @@
     { "id": "branco-dourado", "name": "Branco + Dourado", "hex": "#c9a456", "secondaryHex": "#f5f2eb" }
   ],
   "finishesText": "Estrutura rígida de mesa em filamento branco com laço em tecido e bola central.",
+  "materialText": "",
   "customizationText": "Nome ou identificação na bola suspensa e inscrição opcional na base.",
+  "sections": {
+    "models": { "enabled": false, "title": "Modelos disponíveis" },
+    "sizes": { "enabled": false, "title": "Tamanhos disponíveis" },
+    "colors": { "enabled": true, "title": "Cores disponíveis" },
+    "finishes": { "enabled": true, "title": "Acabamentos" },
+    "material": { "enabled": false, "title": "Material" },
+    "customization": { "enabled": true, "title": "Personalização" },
+    "quote": { "enabled": true },
+    "reviews": { "enabled": false, "title": "Avaliações" },
+    "related": { "enabled": true, "title": "Produtos relacionados" }
+  },
+  "quoteAssistant": {
+    "enabled": false,
+    "enableModelSelection": false,
+    "enableSizeSelection": false,
+    "colorMode": "single",
+    "itemSingular": "árvore",
+    "itemPlural": "árvores",
+    "addLabel": "Adicionar outra árvore",
+    "duplicateLabel": "Duplicar esta configuração",
+    "removeLabel": "Remover árvore",
+    "messageNameFirst": true,
+    "nameField": {
+      "enabled": true,
+      "label": "Nome ou inscrição",
+      "placeholder": "Ex.: Família Silva",
+      "maxLength": 40
+    },
+    "messageIntro": "Gostaria de solicitar um orçamento para as seguintes Árvores Encantadas:"
+  },
   "gallery": [
     { "src": "/assets/arvore-05.webp", "preview": "/assets/arvore-05.webp", "mini": "/assets/mini-arvore-05.webp", "width": 1080, "height": 1350, "kind": "principal", "alt": "Árvore Encantada branca com laço vermelho" },
     { "src": "/assets/arvore-02.webp", "preview": "/assets/capa-arvore-02.webp", "mini": "/assets/mini-arvore-02.webp", "width": 1080, "height": 1350, "kind": "ambiente", "alt": "Árvore Encantada com bola e laço dourados" },
