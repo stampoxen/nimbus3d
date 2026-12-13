@@ -1,0 +1,460 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@5.7.5/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: stampoxen/nimbus3d
+  branch: development
+  commit_messages:
+    create: "Admin: criar {{collection}} «{{slug}}»"
+    update: "Admin: atualizar {{collection}} «{{slug}}»"
+    delete: "Admin: remover {{collection}} «{{slug}}»"
+    uploadMedia: "Admin: carregar imagem «{{path}}»"
+    deleteMedia: "Admin: remover imagem «{{path}}»"
+
+locale: pt
+
+media_folder: public/assets/catalogo/uploads
+public_folder: /assets/catalogo/uploads
+
+media_libraries:
+  default:
+    config:
+      max_file_size: 8388608
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 86
+          width: 1600
+          height: 1600
+
+collections:
+  - name: produtos
+    label: Produtos
+    label_singular: Produto
+    folder: src/data/products
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: slug
+    slug: "{{fields.slug}}"
+    summary: "{{title}} ({{category}}) — Ordem: {{order}}"
+    sortable_fields:
+      fields: ["order", "title", "category", "published"]
+      default:
+        field: order
+        direction: Ascending
+    fields:
+      - label: Nome do produto
+        name: title
+        widget: string
+        required: true
+
+      - label: Identificador do URL (slug)
+        name: slug
+        widget: string
+        required: true
+        hint: "Usar apenas letras minúsculas, números e hífenes (ex.: porta-chaves-personalizado). Define o endereço /produtos/<slug>/."
+        pattern:
+          - "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          - "Usar apenas letras minúsculas sem acentos, números e hífenes."
+
+      - label: Publicado no catálogo público
+        name: published
+        widget: boolean
+        default: false
+        hint: "Desativar para guardar como rascunho/oculto sem aparecer no site público."
+
+      - label: Destaque
+        name: featured
+        widget: boolean
+        default: true
+        required: false
+
+      - label: Ordem de apresentação
+        name: order
+        widget: number
+        value_type: int
+        min: 1
+        default: 10
+
+      - label: Categoria
+        name: category
+        widget: relation
+        collection: configuracoes
+        file: categorias
+        value_field: "items.*.id"
+        display_fields: ["items.*.title"]
+        search_fields: ["items.*.title", "items.*.id"]
+
+      - label: Preço (opcional)
+        name: price
+        widget: string
+        required: false
+        default: ""
+        hint: "Deixar em branco enquanto não houver preço público (ex.: 8,50 € ou Desde 6,00 €)."
+
+      - label: Descrição curta (cartão no catálogo)
+        name: shortDescription
+        widget: string
+        required: false
+        default: ""
+
+      - label: Descrição na página do produto
+        name: description
+        widget: text
+        required: false
+        default: ""
+        hint: "Recomendado até 2 frases objetivas."
+
+      - label: Fotografia principal (capa)
+        name: coverImage
+        widget: object
+        collapsed: false
+        fields:
+          - label: Imagem principal
+            name: src
+            widget: image
+            required: false
+          - label: Texto alternativo (descrição da imagem)
+            name: alt
+            widget: string
+            required: false
+            default: ""
+          - { name: preview, widget: hidden, required: false }
+          - { name: mini, widget: hidden, required: false }
+          - { name: width, widget: hidden, required: false }
+          - { name: height, widget: hidden, required: false }
+
+      - label: Galeria de fotografias
+        name: gallery
+        widget: list
+        collapsed: false
+        hint: "Arrasta os itens para alterar a ordem das fotografias na página do produto."
+        fields:
+          - label: Fotografia
+            name: src
+            widget: image
+            required: true
+          - label: Texto alternativo
+            name: alt
+            widget: string
+            required: false
+            default: ""
+          - label: Tipo
+            name: kind
+            widget: select
+            options: ["principal", "ambiente", "detalhe"]
+            default: "ambiente"
+            required: false
+          - { name: preview, widget: hidden, required: false }
+          - { name: mini, widget: hidden, required: false }
+          - { name: width, widget: hidden, required: false }
+          - { name: height, widget: hidden, required: false }
+
+      - label: Secções visíveis na página do produto
+        name: sections
+        widget: object
+        collapsed: true
+        hint: "Ativa ou desativa individualmente cada secção informativa na página pública deste produto."
+        fields:
+          - label: Secção Modelos
+            name: models
+            widget: object
+            fields:
+              - { label: Ativa, name: enabled, widget: boolean, default: true }
+              - { label: Título, name: title, widget: string, default: "Modelos disponíveis" }
+          - label: Secção Tamanhos
+            name: sizes
+            widget: object
+            fields:
+              - { label: Ativa, name: enabled, widget: boolean, default: true }
+              - { label: Título, name: title, widget: string, default: "Tamanhos disponíveis" }
+          - label: Secção Cores
+            name: colors
+            widget: object
+            fields:
+              - { label: Ativa, name: enabled, widget: boolean, default: true }
+              - { label: Título, name: title, widget: string, default: "Cores disponíveis" }
+          - label: Secção Acabamentos
+            name: finishes
+            widget: object
+            fields:
+              - { label: Ativa, name: enabled, widget: boolean, default: true }
+              - { label: Título, name: title, widget: string, default: "Acabamentos" }
+          - label: Secção Material
+            name: material
+            widget: object
+            fields:
+              - { label: Ativa, name: enabled, widget: boolean, default: true }
+              - { label: Título, name: title, widget: string, default: "Material" }
+          - label: Secção Personalização
+            name: customization
+            widget: object
+            fields:
+              - { label: Ativa, name: enabled, widget: boolean, default: true }
+              - { label: Título, name: title, widget: string, default: "Personalização" }
+          - label: Secção Pedido / Instagram
+            name: quote
+            widget: object
+            fields:
+              - { label: Ativa, name: enabled, widget: boolean, default: true }
+          - label: Secção Avaliações
+            name: reviews
+            widget: object
+            fields:
+              - { label: Ativa, name: enabled, widget: boolean, default: false }
+              - { label: Título, name: title, widget: string, default: "Avaliações" }
+          - label: Secção Produtos relacionados
+            name: related
+            widget: object
+            fields:
+              - { label: Ativa, name: enabled, widget: boolean, default: true }
+              - { label: Título, name: title, widget: string, default: "Produtos relacionados" }
+
+      - label: Modelos disponíveis
+        name: models
+        widget: list
+        collapsed: true
+        required: false
+        fields:
+          - label: Nome do modelo
+            name: name
+            widget: string
+            required: true
+          - label: Imagem ilustrativa do modelo
+            name: image
+            widget: image
+            required: true
+            hint: "Recomendado ficheiro WebP ou PNG com fundo transparente."
+          - label: Fundo transparente sobre azul-noturno
+            name: transparentBg
+            widget: boolean
+            default: true
+            required: false
+          - label: Modelo ativo
+            name: active
+            widget: boolean
+            default: true
+            required: false
+          - { label: "ID técnico (opcional)", name: id, widget: string, required: false }
+          - { name: width, widget: hidden, required: false }
+          - { name: height, widget: hidden, required: false }
+
+      - label: Tamanhos disponíveis
+        name: sizes
+        widget: list
+        collapsed: true
+        required: false
+        fields:
+          - label: Nome (ex. Normal, Mini)
+            name: name
+            widget: string
+            required: true
+          - label: Dimensão (ex. 8 cm)
+            name: dimension
+            widget: string
+            required: true
+          - label: Tamanho ativo
+            name: active
+            widget: boolean
+            default: true
+            required: false
+          - { label: "ID técnico (opcional)", name: id, widget: string, required: false }
+
+      - label: Nota opcional sobre tamanhos
+        name: sizeNote
+        widget: string
+        required: false
+        default: ""
+
+      - label: Cores disponíveis
+        name: colors
+        widget: list
+        collapsed: true
+        required: false
+        fields:
+          - label: Nome da cor
+            name: name
+            widget: string
+            required: true
+          - label: Código da cor (hex)
+            name: hex
+            widget: color
+            default: "#f5f2eb"
+          - label: Segunda cor opcional (amostra bipartida hex)
+            name: secondaryHex
+            widget: string
+            required: false
+            default: ""
+          - label: Cor ativa
+            name: active
+            widget: boolean
+            default: true
+            required: false
+          - { label: "ID técnico (opcional)", name: id, widget: string, required: false }
+
+      - label: Nota opcional sobre cores
+        name: colorNote
+        widget: string
+        required: false
+        default: ""
+
+      - label: Texto de Acabamentos
+        name: finishesText
+        widget: text
+        required: false
+        default: ""
+
+      - label: Texto de Material
+        name: materialText
+        widget: text
+        required: false
+        default: "Produzidas em PLA, um plástico de origem renovável, leve, resistente e duradouro, ideal para peças decorativas que podem ser reutilizadas ano após ano."
+
+      - label: Texto de Personalização
+        name: customizationText
+        widget: text
+        required: false
+        default: ""
+
+      - label: Assistente de Pedido de Orçamento
+        name: quoteAssistant
+        widget: object
+        collapsed: true
+        hint: "Controla o assistente interativo «Cria o teu pedido» de forma independente das secções informativas da página."
+        fields:
+          - label: Ativar assistente interativo neste produto
+            name: enabled
+            widget: boolean
+            default: false
+          - label: Permitir escolher modelo no assistente
+            name: enableModelSelection
+            widget: boolean
+            default: true
+          - label: Permitir escolher tamanho no assistente
+            name: enableSizeSelection
+            widget: boolean
+            default: true
+          - label: Modo de seleção de cores no assistente
+            name: colorMode
+            widget: select
+            default: "single"
+            options:
+              - { label: "Uma cor", value: "single" }
+              - { label: "Duas cores (principal + secundária)", value: "dual" }
+              - { label: "Sem seleção de cor", value: "none" }
+          - label: Designação unitária na mensagem (quando sem seletor de modelos)
+            name: singleItemTitle
+            widget: string
+            required: false
+            default: ""
+          - label: Nome do item no singular
+            name: itemSingular
+            widget: string
+            default: "peça"
+          - label: Nome do item no plural
+            name: itemPlural
+            widget: string
+            default: "peças"
+          - label: Texto do botão Adicionar
+            name: addLabel
+            widget: string
+            default: "Adicionar outra peça"
+          - label: Texto do botão Duplicar
+            name: duplicateLabel
+            widget: string
+            default: "Duplicar esta configuração"
+          - label: Texto do botão Remover
+            name: removeLabel
+            widget: string
+            default: "Remover"
+          - label: Apresentar nome logo após a quantidade na mensagem
+            name: messageNameFirst
+            widget: boolean
+            default: true
+            required: false
+          - label: Campo de personalização (nome/inscrição)
+            name: nameField
+            widget: object
+            fields:
+              - { label: Ativo, name: enabled, widget: boolean, default: true }
+              - { label: Rótulo do campo, name: label, widget: string, default: "Nome personalizado" }
+              - { label: Exemplo (placeholder), name: placeholder, widget: string, default: "Ex.: Maria" }
+              - { label: Limite de caracteres, name: maxLength, widget: number, value_type: int, default: 36 }
+          - label: Frase introdutória da mensagem de orçamento
+            name: messageIntro
+            widget: string
+            default: "Gostaria de solicitar um orçamento para as seguintes peças personalizadas:"
+
+      - label: Produtos relacionados
+        name: relatedSlugs
+        widget: relation
+        collection: produtos
+        value_field: slug
+        display_fields: ["title"]
+        search_fields: ["title", "slug"]
+        multiple: true
+        required: false
+
+      - label: Avaliações reais
+        name: reviews
+        widget: list
+        collapsed: true
+        required: false
+        fields:
+          - { label: Autor, name: author, widget: string, required: false }
+          - { label: Testemunho, name: text, widget: text, required: true }
+
+      - { name: legacyHashes, widget: hidden, required: false }
+
+  - name: configuracoes
+    label: Configurações e Categorias
+    files:
+      - name: categorias
+        label: Categorias do Catálogo
+        file: src/data/categories.json
+        fields:
+          - label: Categorias
+            name: items
+            widget: list
+            collapsed: false
+            fields:
+              - { label: "ID interno (ex.: bolas-personalizadas)", name: id, widget: string, required: true }
+              - { label: "Slug do URL (ex.: bolas-de-natal-personalizadas)", name: slug, widget: string, required: true }
+              - { label: Nome completo, name: title, widget: string, required: true }
+              - { label: Nome curto (filtros e cartões), name: shortTitle, widget: string, required: true }
+              - { label: Descrição, name: description, widget: text, required: true }
+              - { label: Publicada, name: published, widget: boolean, default: true }
+              - { label: Ordem, name: order, widget: number, value_type: int, default: 1 }
+
+      - name: geral
+        label: Dados Gerais e Instagram
+        file: src/data/site.json
+        fields:
+          - { label: Nome da marca, name: brandName, widget: string, required: true }
+          - { label: Subtítulo curto, name: shortSubtitle, widget: string, required: true }
+          - label: Época do logótipo
+            name: season
+            widget: select
+            options: ["natal", "anual"]
+            default: "natal"
+          - label: Utilizador oficial do Instagram (sem @)
+            name: instagramUsername
+            widget: string
+            required: false
+            default: ""
+            hint: "Quando preenchido, ativa automaticamente os botões de envio direto via https://ig.me/m/<utilizador>."
+          - label: URL completo do Instagram (opcional)
+            name: instagramUrl
+            widget: string
+            required: false
+            default: ""
+          - label: Nota exibida enquanto o Instagram não está configurado
+            name: instagramPendingNote
+            widget: string
+            required: false
+          - { name: heroTitle, widget: hidden, required: false }
+          - { name: heroLead, widget: hidden, required: false }
+          - { name: orderSteps, widget: hidden, required: false }
