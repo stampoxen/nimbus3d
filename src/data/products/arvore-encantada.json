@@ -141,21 +141,42 @@
   "sizeNote": "",
   "colors": [
     {
-      "name": "Branco + Vermelho",
-      "hex": "#c93338",
-      "secondaryHex": "#f5f2eb",
+      "name": "Branco",
+      "hex": "#f5f2eb",
+      "secondaryHex": "",
       "active": true,
-      "id": "branco-vermelho"
+      "id": "branco"
     },
     {
-      "name": "Branco + Dourado",
+      "name": "Dourado",
       "hex": "#c9a456",
-      "secondaryHex": "#f5f2eb",
+      "secondaryHex": "",
       "active": true,
-      "id": "branco-dourado"
+      "id": "dourado"
+    },
+    {
+      "name": "Verde",
+      "hex": "#1f6f4a",
+      "secondaryHex": "",
+      "active": true,
+      "id": "verde"
+    },
+    {
+      "name": "Vermelho",
+      "hex": "#c93338",
+      "secondaryHex": "",
+      "active": true,
+      "id": "vermelho"
+    },
+    {
+      "name": "Cinzento",
+      "hex": "#8e95a0",
+      "secondaryHex": "",
+      "active": true,
+      "id": "cinzento"
     }
   ],
-  "colorNote": "",
+  "colorNote": "Possibilidade de escolher a cor da árvore",
   "finishesText": "Estrutura rígida de mesa em filamento branco com laço em tecido e bola central.",
   "materialText": "",
   "customizationText": "Nome ou identificação na bola suspensa e inscrição opcional na base.",
