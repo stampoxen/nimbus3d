@@ -1,7 +1,11 @@
 ---
+import { getSiteConfig } from "../lib/catalog.js";
+const annual = getSiteConfig().season === "anual";
 ---
 <header class="site-header">
-  <a class="logo" href="/">Nimbus<span>3Dprint</span></a>
+  <a class="logo" href="/" aria-label="Nimbus3Dprint — página inicial">
+    <img src={annual ? "/assets/logo-nimbus.webp" : "/assets/logo-nimbus-natal.webp"} alt="Nimbus3Dprint" width={annual ? 428 : 460} height={annual ? 225 : 224} />
+  </a>
   <nav aria-label="Principal">
     <a href="/#colecao">Coleção</a>
     <a href="/#atelier">Atelier</a>
