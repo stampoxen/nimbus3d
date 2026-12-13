@@ -7,7 +7,7 @@
   "category": "arvores-natal",
   "price": "",
   "shortDescription": "Árvore de mesa com laço, bola central personalizada e base opcional.",
-  "description": "Árvore decorativa de mesa impressa em 3D com bola suspensa personalizada e laço. Adequada para famílias, empresas ou clínicas.",
+  "description": "Árvore decorativa com base para mesa impressa em 3D com bola suspensa personalizada e laço.",
   "coverImage": {
     "src": "/assets/arvore-05.webp",
     "alt": "Árvore Encantada branca com laço vermelho e bola suspensa personalizada",
@@ -178,7 +178,7 @@
   ],
   "colorNote": "Combina as cores da árvore, bola personalizada e do laço à tua escolha entre as opções disponíveis.",
   "finishesText": "Estrutura rígida de mesa em filamento branco com laço em tecido e bola central.",
-  "materialText": "",
+  "materialText": "Produzidas em PLA, um plástico de origem renovável, leve, resistente e duradouro, ideal para peças decorativas que podem ser reutilizadas ano após ano.",
   "customizationText": "Nome na bola suspensa e possibilidade de adicionar algo na base!",
   "quoteAssistant": {
     "enabled": true,
