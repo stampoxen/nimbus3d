@@ -140,7 +140,7 @@
       "title": "Cores disponíveis"
     },
     "finishes": {
-      "enabled": true,
+      "enabled": false,
       "title": "Acabamentos"
     },
     "material": {
