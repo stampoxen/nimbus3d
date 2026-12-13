@@ -1,12 +1,12 @@
 {
   "brandName": "Nimbus3Dprint",
   "shortSubtitle": "Objetos com significado · Criados em Portugal",
+  "season": "natal",
+  "instagramUsername": "nimbus3dprint",
+  "instagramUrl": "https://www.instagram.com/nimbus3dprint/",
+  "instagramPendingNote": "Encomendas por mensagem direta no Instagram oficial da Nimbus3Dprint.",
   "heroTitle": "Onde a magia ganha forma.",
   "heroLead": "Objetos extraordinários para momentos especiais. Criados camada a camada, com um toque de magia.",
-  "season": "natal",
-  "instagramUsername": "",
-  "instagramUrl": "",
-  "instagramPendingNote": "Encomendas por mensagem direta no Instagram oficial da Nimbus3Dprint.",
   "orderSteps": [
     {
       "number": "1",
