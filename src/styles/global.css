@@ -1716,3 +1716,15 @@ em {
 @media (max-width: 370px) {
   .site-header .logo img { height: 40px; }
 }
+
+/* Correção do botão Copiar mensagem */
+[data-quote-copy]:not(.primary) {
+  background: #ffffff0d;
+  color: #ffffff;
+  border: 1px solid #ffffff55;
+}
+
+[data-quote-copy]:not(.primary):hover {
+  background: #ffffff18;
+  color: #ffffff;
+}
