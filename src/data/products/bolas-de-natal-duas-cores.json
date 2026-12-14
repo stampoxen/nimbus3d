@@ -1,50 +1,114 @@
 {
+  "title": "Bolas de Natal de Duas Cores",
   "slug": "bolas-de-natal-duas-cores",
-  "legacyHashes": [],
   "published": true,
   "featured": true,
   "order": 2,
   "category": "bolas-duas-cores",
-  "title": "Bolas de Natal de Duas Cores",
+  "price": null,
   "shortDescription": "Aro decorativo numa cor base com o nome destacado em relevo noutra cor.",
   "description": "Bola de Natal impressa em 3D que combina a moldura natalícia com o nome personalizado sobreposto numa segunda cor em relevo.",
-  "price": null,
   "coverImage": {
     "src": "/assets/foto-18.webp",
+    "alt": "Bola de Natal de duas cores em branco com nome dourado em relevo",
     "preview": "/assets/capa-foto-18.webp",
     "mini": "/assets/mini-foto-18.webp",
     "width": 1000,
-    "height": 1500,
-    "alt": "Bola de Natal de duas cores em branco com nome dourado em relevo"
+    "height": 1500
+  },
+  "gallery": [
+    {
+      "src": "/assets/foto-18.webp",
+      "alt": "Bola de Natal de duas cores branca e dourada",
+      "kind": "principal",
+      "preview": "/assets/capa-foto-18.webp",
+      "mini": "/assets/mini-foto-18.webp",
+      "width": 1000,
+      "height": 1500
+    }
+  ],
+  "sections": {
+    "models": {
+      "enabled": false,
+      "title": "Modelos disponíveis"
+    },
+    "sizes": {
+      "enabled": true,
+      "title": "Tamanhos disponíveis"
+    },
+    "colors": {
+      "enabled": true,
+      "title": "Cores disponíveis"
+    },
+    "finishes": {
+      "enabled": true,
+      "title": "Acabamentos"
+    },
+    "material": {
+      "enabled": true,
+      "title": "Material"
+    },
+    "customization": {
+      "enabled": true,
+      "title": "Personalização"
+    },
+    "quote": {
+      "enabled": true
+    },
+    "reviews": {
+      "enabled": false,
+      "title": "Avaliações"
+    },
+    "related": {
+      "enabled": true,
+      "title": "Produtos relacionados"
+    }
   },
   "models": [],
   "sizes": [
-    { "id": "normal", "name": "Normal", "dimension": "8 cm" },
-    { "id": "mini", "name": "Mini", "dimension": "5,5 cm" }
+    {
+      "name": "Normal",
+      "dimension": "8 cm",
+      "id": "normal"
+    },
+    {
+      "name": "Mini",
+      "dimension": "5,5 cm",
+      "id": "mini"
+    }
   ],
   "sizeNote": "O tamanho Mini (5,5 cm) é ideal para árvores de Natal mais pequenas.",
   "colors": [
-    { "id": "branco", "name": "Branco", "hex": "#f5f2eb" },
-    { "id": "dourado", "name": "Dourado", "hex": "#c9a456" },
-    { "id": "verde", "name": "Verde", "hex": "#1f6f4a" },
-    { "id": "vermelho", "name": "Vermelho", "hex": "#c93338" },
-    { "id": "cinzento", "name": "Cinzento", "hex": "#8e95a0" }
+    {
+      "name": "Branco",
+      "hex": "#f5f2eb",
+      "id": "branco"
+    },
+    {
+      "name": "Dourado",
+      "hex": "#c9a456",
+      "id": "dourado"
+    },
+    {
+      "name": "Verde",
+      "hex": "#1f6f4a",
+      "id": "verde"
+    },
+    {
+      "name": "Vermelho",
+      "hex": "#c93338",
+      "id": "vermelho"
+    },
+    {
+      "name": "Cinzento",
+      "hex": "#8e95a0",
+      "id": "cinzento"
+    }
   ],
   "colorNote": "Combina duas cores à tua escolha entre as opções disponíveis.",
   "finishesText": "Base lisa acetinada combinada com letras em relevo brilhante.",
   "materialText": "Produzidas em PLA, um plástico de origem renovável, leve, resistente e duradouro, ideal para peças decorativas que podem ser reutilizadas ano após ano.",
   "customizationText": "Nome personalizado em relevo com combinação de duas cores.",
-  "sections": {
-    "models": { "enabled": false, "title": "Modelos disponíveis" },
-    "sizes": { "enabled": true, "title": "Tamanhos disponíveis" },
-    "colors": { "enabled": true, "title": "Cores disponíveis" },
-    "finishes": { "enabled": true, "title": "Acabamentos" },
-    "material": { "enabled": true, "title": "Material" },
-    "customization": { "enabled": true, "title": "Personalização" },
-    "quote": { "enabled": true },
-    "reviews": { "enabled": false, "title": "Avaliações" },
-    "related": { "enabled": true, "title": "Produtos relacionados" }
-  },
   "quoteAssistant": {
     "enabled": true,
     "enableModelSelection": false,
@@ -65,9 +129,10 @@
     },
     "messageIntro": "Gostaria de solicitar um orçamento para as seguintes bolas de Natal de duas cores:"
   },
-  "gallery": [
-    { "src": "/assets/foto-18.webp", "preview": "/assets/capa-foto-18.webp", "mini": "/assets/mini-foto-18.webp", "width": 1000, "height": 1500, "kind": "principal", "alt": "Bola de Natal de duas cores branca e dourada" }
+  "relatedSlugs": [
+    "bolas-de-natal-personalizadas",
+    "patinhas-personalizadas"
   ],
   "reviews": [],
-  "relatedSlugs": ["bolas-de-natal-personalizadas", "patinhas-personalizadas", "arvore-da-familia"]
+  "legacyHashes": []
 }

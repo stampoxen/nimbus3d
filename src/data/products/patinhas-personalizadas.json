@@ -1,66 +1,139 @@
 {
+  "title": "Patinhas Personalizadas",
   "slug": "patinhas-personalizadas",
-  "legacyHashes": ["peca-patinhas-magicas"],
   "published": true,
   "featured": true,
   "order": 3,
   "category": "patinhas",
-  "title": "Patinhas Personalizadas",
+  "price": null,
   "shortDescription": "Modelos específicos para cão e gato, disponíveis em 8 cm e 5,5 cm.",
   "description": "Dedicados aos animais de estimação, com formatos distintos para cão e gato e nome integrado na peça.",
-  "price": null,
   "coverImage": {
     "src": "/assets/foto-03.webp",
+    "alt": "Duas patinhas personalizadas brancas suspensas na árvore de Natal",
     "preview": "/assets/capa-foto-03.webp",
     "mini": "/assets/mini-foto-03.webp",
     "width": 1114,
-    "height": 1500,
-    "alt": "Duas patinhas personalizadas brancas suspensas na árvore de Natal"
+    "height": 1500
+  },
+  "gallery": [
+    {
+      "src": "/assets/foto-03.webp",
+      "alt": "Patinhas personalizadas em branco na árvore de Natal",
+      "kind": "principal",
+      "preview": "/assets/capa-foto-03.webp",
+      "mini": "/assets/mini-foto-03.webp",
+      "width": 1114,
+      "height": 1500
+    },
+    {
+      "src": "/assets/foto-16.webp",
+      "alt": "Três patinhas personalizadas em dourado na árvore",
+      "kind": "ambiente",
+      "preview": "/assets/capa-foto-16.webp",
+      "mini": "/assets/mini-foto-16.webp",
+      "width": 1500,
+      "height": 1000
+    }
+  ],
+  "sections": {
+    "models": {
+      "enabled": true,
+      "title": "Modelos disponíveis"
+    },
+    "sizes": {
+      "enabled": true,
+      "title": "Tamanhos disponíveis"
+    },
+    "colors": {
+      "enabled": true,
+      "title": "Cores disponíveis"
+    },
+    "finishes": {
+      "enabled": true,
+      "title": "Acabamentos"
+    },
+    "material": {
+      "enabled": true,
+      "title": "Material"
+    },
+    "customization": {
+      "enabled": true,
+      "title": "Personalização"
+    },
+    "quote": {
+      "enabled": true
+    },
+    "reviews": {
+      "enabled": false,
+      "title": "Avaliações"
+    },
+    "related": {
+      "enabled": true,
+      "title": "Produtos relacionados"
+    }
   },
   "models": [
     {
-      "id": "patinha-cao",
       "name": "Patinha de Cão",
       "image": "/assets/catalogo/patinhas/modelos/patinha-cao.webp",
+      "transparentBg": true,
+      "id": "patinha-cao",
       "width": 1254,
-      "height": 1254,
-      "transparentBg": true
+      "height": 1254
     },
     {
-      "id": "patinha-gato",
       "name": "Patinha de Gato",
       "image": "/assets/catalogo/patinhas/modelos/patinha-gato.webp",
+      "transparentBg": true,
+      "id": "patinha-gato",
       "width": 1254,
-      "height": 1254,
-      "transparentBg": true
+      "height": 1254
     }
   ],
   "sizes": [
-    { "id": "normal", "name": "Normal", "dimension": "8 cm" },
-    { "id": "mini", "name": "Mini", "dimension": "5,5 cm" }
+    {
+      "name": "Normal",
+      "dimension": "8 cm",
+      "id": "normal"
+    },
+    {
+      "name": "Mini",
+      "dimension": "5,5 cm",
+      "id": "mini"
+    }
   ],
   "sizeNote": "O tamanho Mini (5,5 cm) é ideal para árvores de Natal mais pequenas.",
   "colors": [
-    { "id": "branco", "name": "Branco", "hex": "#f5f2eb" },
-    { "id": "dourado", "name": "Dourado", "hex": "#c9a456" },
-    { "id": "verde", "name": "Verde", "hex": "#1f6f4a" },
-    { "id": "vermelho", "name": "Vermelho", "hex": "#c93338" },
-    { "id": "cinzento", "name": "Cinzento", "hex": "#8e95a0" }
+    {
+      "name": "Branco",
+      "hex": "#f5f2eb",
+      "id": "branco"
+    },
+    {
+      "name": "Dourado",
+      "hex": "#c9a456",
+      "id": "dourado"
+    },
+    {
+      "name": "Verde",
+      "hex": "#1f6f4a",
+      "id": "verde"
+    },
+    {
+      "name": "Vermelho",
+      "hex": "#c93338",
+      "id": "vermelho"
+    },
+    {
+      "name": "Cinzento",
+      "hex": "#8e95a0",
+      "id": "cinzento"
+    }
   ],
   "finishesText": "Liso acetinado ou com brilho subtil (glitter), conforme a cor.",
   "materialText": "Produzidas em PLA, um plástico de origem renovável, leve, resistente e duradouro, ideal para peças decorativas que podem ser reutilizadas ano após ano.",
   "customizationText": "Nome do animal, modelo (cão ou gato), tamanho e cor à escolha.",
-  "sections": {
-    "models": { "enabled": true, "title": "Modelos disponíveis" },
-    "sizes": { "enabled": true, "title": "Tamanhos disponíveis" },
-    "colors": { "enabled": true, "title": "Cores disponíveis" },
-    "finishes": { "enabled": true, "title": "Acabamentos" },
-    "material": { "enabled": true, "title": "Material" },
-    "customization": { "enabled": true, "title": "Personalização" },
-    "quote": { "enabled": true },
-    "reviews": { "enabled": false, "title": "Avaliações" },
-    "related": { "enabled": true, "title": "Produtos relacionados" }
-  },
   "quoteAssistant": {
     "enabled": true,
     "enableModelSelection": true,
@@ -80,10 +153,12 @@
     },
     "messageIntro": "Gostaria de solicitar um orçamento para as seguintes patinhas personalizadas:"
   },
-  "gallery": [
-    { "src": "/assets/foto-03.webp", "preview": "/assets/capa-foto-03.webp", "mini": "/assets/mini-foto-03.webp", "width": 1114, "height": 1500, "kind": "principal", "alt": "Patinhas personalizadas em branco na árvore de Natal" },
-    { "src": "/assets/foto-16.webp", "preview": "/assets/capa-foto-16.webp", "mini": "/assets/mini-foto-16.webp", "width": 1500, "height": 1000, "kind": "ambiente", "alt": "Três patinhas personalizadas em dourado na árvore" }
+  "relatedSlugs": [
+    "bolas-de-natal-personalizadas",
+    "arvore-encantada"
   ],
   "reviews": [],
-  "relatedSlugs": ["arvore-da-familia", "bolas-de-natal-personalizadas", "arvore-encantada"]
+  "legacyHashes": [
+    "peca-patinhas-magicas"
+  ]
 }
