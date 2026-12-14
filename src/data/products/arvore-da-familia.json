@@ -6,11 +6,11 @@
   "order": 5,
   "category": "arvores-natal",
   "price": "",
-  "shortDescription": "Suporte de mesa que reúne bolas com nomes da família e patinhas dos animais.",
-  "description": "Composição decorativa de mesa que junta num único suporte bolas com os nomes dos familiares e patinhas dos cães ou gatos.",
+  "shortDescription": "",
+  "description": "",
   "coverImage": {
     "src": "/assets/catalogo/uploads/627252893_17869648080541883_9153329246080673201_n-2.webp",
-    "alt": "Suporte decorativo com bola personalizada e duas patinhas com nomes",
+    "alt": "",
     "preview": "/assets/capa-foto-11.webp",
     "mini": "/assets/mini-foto-11.webp",
     "width": 1114,
@@ -19,7 +19,7 @@
   "gallery": [
     {
       "src": "/assets/catalogo/uploads/627667138_17869648089541883_2953603167873254264_n-1.webp",
-      "alt": "Conjunto Árvore da Família em branco",
+      "alt": "",
       "kind": "ambiente",
       "preview": "/assets/capa-foto-11.webp",
       "mini": "/assets/mini-foto-11.webp",
@@ -28,7 +28,7 @@
     },
     {
       "src": "/assets/catalogo/uploads/627685743_17869648068541883_7151850607636189776_n-1.webp",
-      "alt": "Detalhe da bola e patinha suspensas em branco cintilante",
+      "alt": "",
       "kind": "detalhe",
       "preview": "/assets/capa-foto-09.webp",
       "mini": "/assets/mini-foto-09.webp",
@@ -93,14 +93,14 @@
     }
   ],
   "colorNote": "",
-  "finishesText": "Ornamentos suspensos em filamento liso ou com brilho subtil sobre suporte decorativo.",
+  "finishesText": "",
   "materialText": "",
-  "customizationText": "Combinação livre de bolas e patinhas personalizadas com cada nome e cor à escolha.",
+  "customizationText": "",
   "quoteAssistant": {
     "enabled": false,
     "enableModelSelection": false,
     "enableSizeSelection": false,
-    "colorMode": "single",
+    "colorMode": "dual",
     "singleItemTitle": "",
     "itemSingular": "conjunto",
     "itemPlural": "conjuntos",
