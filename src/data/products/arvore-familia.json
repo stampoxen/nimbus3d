@@ -1,0 +1,102 @@
+{
+  "title": "Árvore da família",
+  "slug": "arvore-familia",
+  "published": true,
+  "featured": true,
+  "order": 10,
+  "category": "arvores-natal",
+  "price": "",
+  "shortDescription": "",
+  "description": "",
+  "coverImage": {
+    "src": "/assets/catalogo/uploads/627252893_17869648080541883_9153329246080673201_n-2.webp",
+    "alt": ""
+  },
+  "gallery": [
+    {
+      "src": "/assets/catalogo/uploads/627685743_17869648068541883_7151850607636189776_n-1.webp",
+      "alt": "",
+      "kind": "ambiente"
+    },
+    {
+      "src": "/assets/catalogo/uploads/627667138_17869648089541883_2953603167873254264_n-1.webp",
+      "alt": "",
+      "kind": "ambiente"
+    }
+  ],
+  "sections": {
+    "models": {
+      "enabled": false,
+      "title": "Modelos disponíveis"
+    },
+    "sizes": {
+      "enabled": false,
+      "title": "Tamanhos disponíveis"
+    },
+    "colors": {
+      "enabled": true,
+      "title": "Cores disponíveis"
+    },
+    "finishes": {
+      "enabled": true,
+      "title": "Acabamentos"
+    },
+    "material": {
+      "enabled": true,
+      "title": "Material"
+    },
+    "customization": {
+      "enabled": true,
+      "title": "Personalização"
+    },
+    "quote": {
+      "enabled": true
+    },
+    "reviews": {
+      "enabled": false,
+      "title": "Avaliações"
+    },
+    "related": {
+      "enabled": true,
+      "title": "Produtos relacionados"
+    }
+  },
+  "models": [],
+  "sizes": [],
+  "sizeNote": "",
+  "colors": [
+    {
+      "name": "Branco",
+      "hex": "#f5f2eb",
+      "secondaryHex": "",
+      "active": true,
+      "id": ""
+    }
+  ],
+  "colorNote": "",
+  "finishesText": "",
+  "materialText": "Produzidas em PLA, um plástico de origem renovável, leve, resistente e duradouro, ideal para peças decorativas que podem ser reutilizadas ano após ano.",
+  "customizationText": "",
+  "quoteAssistant": {
+    "enabled": false,
+    "enableModelSelection": true,
+    "enableSizeSelection": true,
+    "colorMode": "dual",
+    "singleItemTitle": "",
+    "itemSingular": "peça",
+    "itemPlural": "peças",
+    "addLabel": "Adicionar outra peça",
+    "duplicateLabel": "Duplicar esta configuração",
+    "removeLabel": "Remover",
+    "messageNameFirst": true,
+    "nameField": {
+      "enabled": true,
+      "label": "Nome personalizado",
+      "placeholder": "Ex.: Maria",
+      "maxLength": 36
+    },
+    "messageIntro": "Gostaria de solicitar um orçamento para as seguintes peças personalizadas:"
+  },
+  "relatedSlugs": [],
+  "reviews": []
+}
