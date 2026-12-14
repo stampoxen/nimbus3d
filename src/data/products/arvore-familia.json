@@ -111,9 +111,9 @@
   "materialText": "Produzidas em PLA, um plástico de origem renovável, leve, resistente e duradouro, ideal para peças decorativas que podem ser reutilizadas ano após ano.",
   "customizationText": "",
   "quoteAssistant": {
-    "enabled": false,
-    "enableModelSelection": true,
-    "enableSizeSelection": true,
+    "enabled": true,
+    "enableModelSelection": false,
+    "enableSizeSelection": false,
     "colorMode": "dual",
     "singleItemTitle": "",
     "itemSingular": "peça",
@@ -124,7 +124,7 @@
     "messageNameFirst": true,
     "nameField": {
       "enabled": true,
-      "label": "Nome personalizado",
+      "label": "Nomes",
       "placeholder": "Ex.: Maria",
       "maxLength": 36
     },
