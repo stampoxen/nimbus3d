@@ -1,47 +1,107 @@
 {
+  "title": "Árvore da Família",
   "slug": "arvore-da-familia",
-  "legacyHashes": ["peca-arvore-da-familia"],
   "published": true,
   "featured": true,
   "order": 5,
   "category": "arvores-natal",
-  "title": "Árvore da Família",
+  "price": "",
   "shortDescription": "Suporte de mesa que reúne bolas com nomes da família e patinhas dos animais.",
   "description": "Composição decorativa de mesa que junta num único suporte bolas com os nomes dos familiares e patinhas dos cães ou gatos.",
-  "price": null,
   "coverImage": {
-    "src": "/assets/foto-11.webp",
+    "src": "/assets/catalogo/uploads/627252893_17869648080541883_9153329246080673201_n-2.webp",
+    "alt": "Suporte decorativo com bola personalizada e duas patinhas com nomes",
     "preview": "/assets/capa-foto-11.webp",
     "mini": "/assets/mini-foto-11.webp",
     "width": 1114,
-    "height": 1500,
-    "alt": "Suporte decorativo com bola personalizada e duas patinhas com nomes"
+    "height": 1500
+  },
+  "gallery": [
+    {
+      "src": "/assets/catalogo/uploads/627667138_17869648089541883_2953603167873254264_n-1.webp",
+      "alt": "Conjunto Árvore da Família em branco",
+      "kind": "principal",
+      "preview": "/assets/capa-foto-11.webp",
+      "mini": "/assets/mini-foto-11.webp",
+      "width": 1114,
+      "height": 1500
+    },
+    {
+      "src": "/assets/catalogo/uploads/627685743_17869648068541883_7151850607636189776_n-1.webp",
+      "alt": "Detalhe da bola e patinha suspensas em branco cintilante",
+      "kind": "detalhe",
+      "preview": "/assets/capa-foto-09.webp",
+      "mini": "/assets/mini-foto-09.webp",
+      "width": 1114,
+      "height": 1500
+    }
+  ],
+  "sections": {
+    "models": {
+      "enabled": false,
+      "title": "Modelos disponíveis"
+    },
+    "sizes": {
+      "enabled": false,
+      "title": "Tamanhos disponíveis"
+    },
+    "colors": {
+      "enabled": true,
+      "title": "Cores disponíveis"
+    },
+    "finishes": {
+      "enabled": true,
+      "title": "Acabamentos"
+    },
+    "material": {
+      "enabled": false,
+      "title": "Material"
+    },
+    "customization": {
+      "enabled": true,
+      "title": "Personalização"
+    },
+    "quote": {
+      "enabled": true
+    },
+    "reviews": {
+      "enabled": false,
+      "title": "Avaliações"
+    },
+    "related": {
+      "enabled": true,
+      "title": "Produtos relacionados"
+    }
   },
   "models": [],
   "sizes": [],
+  "sizeNote": "",
   "colors": [
-    { "id": "branco", "name": "Branco", "hex": "#f5f2eb" },
-    { "id": "dourado", "name": "Dourado", "hex": "#c9a456" }
+    {
+      "name": "Branco",
+      "hex": "#f5f2eb",
+      "secondaryHex": "",
+      "active": true,
+      "id": "branco"
+    },
+    {
+      "name": "Dourado",
+      "hex": "#c9a456",
+      "secondaryHex": "",
+      "active": true,
+      "id": "dourado"
+    }
   ],
+  "colorNote": "",
   "finishesText": "Ornamentos suspensos em filamento liso ou com brilho subtil sobre suporte decorativo.",
   "materialText": "",
   "customizationText": "Combinação livre de bolas e patinhas personalizadas com cada nome e cor à escolha.",
-  "sections": {
-    "models": { "enabled": false, "title": "Modelos disponíveis" },
-    "sizes": { "enabled": false, "title": "Tamanhos disponíveis" },
-    "colors": { "enabled": true, "title": "Cores disponíveis" },
-    "finishes": { "enabled": true, "title": "Acabamentos" },
-    "material": { "enabled": false, "title": "Material" },
-    "customization": { "enabled": true, "title": "Personalização" },
-    "quote": { "enabled": true },
-    "reviews": { "enabled": false, "title": "Avaliações" },
-    "related": { "enabled": true, "title": "Produtos relacionados" }
-  },
   "quoteAssistant": {
     "enabled": false,
     "enableModelSelection": false,
     "enableSizeSelection": false,
     "colorMode": "single",
+    "singleItemTitle": "",
     "itemSingular": "conjunto",
     "itemPlural": "conjuntos",
     "addLabel": "Adicionar outro conjunto",
@@ -56,11 +116,13 @@
     },
     "messageIntro": "Gostaria de solicitar um orçamento para a seguinte Árvore da Família:"
   },
-  "gallery": [
-    { "src": "/assets/foto-11.webp", "preview": "/assets/capa-foto-11.webp", "mini": "/assets/mini-foto-11.webp", "width": 1114, "height": 1500, "kind": "principal", "alt": "Conjunto Árvore da Família em branco" },
-    { "src": "/assets/foto-09.webp", "preview": "/assets/capa-foto-09.webp", "mini": "/assets/mini-foto-09.webp", "width": 1114, "height": 1500, "kind": "detalhe", "alt": "Detalhe da bola e patinha suspensas em branco cintilante" },
-    { "src": "/assets/foto-17.webp", "preview": "/assets/capa-foto-17.webp", "mini": "/assets/mini-foto-17.webp", "width": 1000, "height": 1500, "kind": "detalhe", "alt": "Detalhe do conjunto em filamento dourado" }
+  "relatedSlugs": [
+    "arvore-encantada",
+    "patinhas-personalizadas",
+    "bolas-de-natal-personalizadas"
   ],
   "reviews": [],
-  "relatedSlugs": ["arvore-encantada", "patinhas-personalizadas", "bolas-de-natal-personalizadas"]
+  "legacyHashes": [
+    "peca-arvore-da-familia"
+  ]
 }
