@@ -35,7 +35,7 @@
       "title": "Modelos disponíveis"
     },
     "sizes": {
-      "enabled": false,
+      "enabled": true,
       "title": "Tamanhos disponíveis"
     },
     "colors": {
@@ -73,6 +73,34 @@
     {
       "name": "Branco",
       "hex": "#f5f2eb",
+      "secondaryHex": "",
+      "active": true,
+      "id": ""
+    },
+    {
+      "name": "Dourado",
+      "hex": "#c9a456",
+      "secondaryHex": "",
+      "active": true,
+      "id": ""
+    },
+    {
+      "name": "Verde",
+      "hex": "#1f6f4a",
+      "secondaryHex": "",
+      "active": true,
+      "id": ""
+    },
+    {
+      "name": "Vermelho",
+      "hex": "#c93338",
+      "secondaryHex": "",
+      "active": true,
+      "id": ""
+    },
+    {
+      "name": "Prateado",
+      "hex": "#8e95a0",
       "secondaryHex": "",
       "active": true,
       "id": ""
