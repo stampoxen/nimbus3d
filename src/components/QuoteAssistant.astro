@@ -794,25 +794,38 @@ const clientConfig = {
     sendIgBtn?.addEventListener("click", async () => {
       const liveUrl = sendIgBtn.getAttribute("data-override-ig-url") || config.instagramDirectUrl;
       if (!liveUrl || !validateOrder()) return;
-
       const text = buildMessage();
-      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      let url;
+      try { url = new URL(liveUrl); } catch { return; }
+      if (url.protocol !== "https:") return;
+      const isAndroid = /Android/i.test(navigator.userAgent);
+      const isMobile = isAndroid || /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
         (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-      // Open the desktop tab during the click to avoid popup blocking.
-      const tab = isMobile ? null : window.open("about:blank", "_blank");
-      if (tab) tab.opener = null;
-      const result = await copyToClipboardWithFallback(text);
-      if (result !== "copied") {
-        tab?.close();
-        setFeedback("Não foi possível copiar automaticamente. Copia a mensagem selecionada acima e volta a tentar.", "info");
-        return;
+      const isDirect = url.hostname === "ig.me" && /^\/m\/[A-Za-z0-9._]+\/?$/.test(url.pathname);
+      const destination = isAndroid && isDirect
+        ? `intent://ig.me${url.pathname}#Intent;scheme=https;package=com.instagram.android;S.browser_fallback_url=${encodeURIComponent(url.href)};end`
+        : url.href;
+
+      // Try copying synchronously to preserve the original user gesture.
+      let copied = false;
+      try {
+        messageEl.focus();
+        messageEl.select();
+        messageEl.setSelectionRange(0, text.length);
+        copied = Boolean(document.execCommand && document.execCommand("copy"));
+      } catch {}
+      if (!copied) {
+        const result = await copyToClipboardWithFallback(text);
+        if (result !== "copied") {
+          setFeedback("Não foi possível copiar automaticamente. Copia a mensagem selecionada acima antes de abrir o Instagram.", "info");
+          return;
+        }
       }
       setFeedback("Mensagem copiada! Cola-a na conversa do Instagram e envia-a.", "success");
-      if (tab) {
-        tab.location.replace(liveUrl);
+      if (isMobile || !copied) {
+        window.location.assign(destination);
       } else {
-        // HTTPS app links let Android/iOS choose the installed app or web fallback.
-        window.location.assign(liveUrl);
+        window.open(url.href, "_blank", "noopener,noreferrer");
       }
     });
 
@@ -837,4 +850,3 @@ const clientConfig = {
     renderItems();
   });
 </script>
- 
